@@ -1,0 +1,107 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { FormProvider, useForm } from "react-hook-form";
+import { useDictionary } from "@/hooks/use-dictionary";
+import { useAllProducts } from "@/hooks/use-products";
+import { apiSend } from "@/lib/api-client";
+import { computeCartTotals } from "@/lib/cart";
+import { PROMO_CODE } from "@/lib/i18n";
+import { buildCheckoutSchema, type CheckoutFormValues } from "@/lib/validation";
+import type { Order, OrderLocation } from "@/lib/types";
+import { useCartStore } from "@/stores/cart-store";
+import { useOrderStore } from "@/stores/order-store";
+import { useToastStore } from "@/stores/toast-store";
+import { CheckoutForm } from "./checkout-form";
+import { OrderSummaryPanel } from "./order-summary-panel";
+
+export function CheckoutContent() {
+  const { lang, t } = useDictionary();
+  const router = useRouter();
+  const products = useAllProducts();
+  const items = useCartStore((state) => state.items);
+  const promoApplied = useCartStore((state) => state.promoApplied);
+  const clearCart = useCartStore((state) => state.clear);
+  const setLastOrderNo = useOrderStore((state) => state.setLastOrderNo);
+  const showToast = useToastStore((state) => state.showToast);
+  const [submitting, setSubmitting] = useState(false);
+  const [location, setLocation] = useState<OrderLocation | null>(null);
+
+  const schema = useMemo(() => buildCheckoutSchema(t), [t]);
+  const form = useForm<CheckoutFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      name: "",
+      phone: "",
+      email: "",
+      city: t.cities[0],
+      address: "",
+      notes: "",
+      payment: "cod",
+      cardNumber: "",
+      cardExpiry: "",
+      cardCvv: "",
+    },
+  });
+
+  const totals = computeCartTotals(items, products, promoApplied);
+
+  const onSubmit = async (values: CheckoutFormValues) => {
+    if (items.length === 0) {
+      router.push("/cart");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const order = await apiSend<Order>("/api/orders", "POST", {
+        payment: values.payment,
+        promoCode: promoApplied ? PROMO_CODE : "",
+        lang,
+        customer: {
+          name: values.name,
+          phone: values.phone,
+          email: values.email ?? "",
+          city: values.city,
+          address: values.address,
+          notes: values.notes ?? "",
+        },
+        location,
+        items: items.map((item) => ({
+          productId: item.productId,
+          qty: item.qty,
+          note: item.note,
+        })),
+      });
+      setLastOrderNo(order.no);
+      clearCart();
+      router.push("/success");
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Request failed");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <main className="mx-auto max-w-[1240px] px-6 pb-25 pt-16">
+      <h1 className="mb-9 font-display text-[clamp(38px,5vw,58px)] font-semibold">
+        {t.checkoutTitle}
+      </h1>
+      <FormProvider {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="grid grid-cols-[repeat(auto-fit,minmax(330px,1fr))] items-start gap-10"
+        >
+          <CheckoutForm location={location} onLocationChange={setLocation} />
+          <OrderSummaryPanel
+            totals={totals}
+            cartEmpty={items.length === 0}
+            submitting={submitting}
+          />
+        </form>
+      </FormProvider>
+    </main>
+  );
+}

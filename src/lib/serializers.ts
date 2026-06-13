@@ -1,0 +1,101 @@
+import type {
+  Category as DbCategory,
+  Order as DbOrder,
+  OrderItem as DbOrderItem,
+  Post as DbPost,
+  Product as DbProduct,
+} from "@/generated/prisma/client";
+import type { Category, Order, Post, Product } from "@/lib/types";
+
+/** Maps DB rows to the localized shapes the frontend renders. */
+
+export function toCategoryDto(
+  row: DbCategory & { _count?: { products: number } },
+): Category {
+  return {
+    id: row.id,
+    name: { en: row.nameEn, ar: row.nameAr || row.nameEn },
+    builtin: row.builtin,
+    productCount: row._count?.products ?? 0,
+  };
+}
+
+export function toProductDto(
+  row: DbProduct & { category: DbCategory },
+): Product {
+  return {
+    id: row.id,
+    img: row.img,
+    categoryId: row.categoryId,
+    category: {
+      id: row.category.id,
+      name: { en: row.category.nameEn, ar: row.category.nameAr || row.category.nameEn },
+    },
+    price: row.price,
+    customizable: row.customizable,
+    builtin: row.builtin,
+    badge: row.badgeEn
+      ? { en: row.badgeEn, ar: row.badgeAr ?? row.badgeEn }
+      : null,
+    name: { en: row.nameEn, ar: row.nameAr || row.nameEn },
+    desc: { en: row.descEn, ar: row.descAr || row.descEn },
+    specs: {
+      material: { en: row.materialEn, ar: row.materialAr || row.materialEn },
+      finish: { en: row.finishEn, ar: row.finishAr || row.finishEn },
+      care: { en: row.careEn, ar: row.careAr || row.careEn },
+      delivery: { en: row.deliveryEn, ar: row.deliveryAr || row.deliveryEn },
+    },
+  };
+}
+
+export function toPostDto(row: DbPost): Post {
+  return {
+    id: row.id,
+    img: row.img,
+    builtin: row.builtin,
+    tag: { en: row.tagEn, ar: row.tagAr || row.tagEn },
+    date: { en: row.dateEn, ar: row.dateAr || row.dateEn },
+    title: { en: row.titleEn, ar: row.titleAr || row.titleEn },
+    excerpt: { en: row.excerptEn, ar: row.excerptAr || row.excerptEn },
+    paras: {
+      en: row.parasEn,
+      ar: row.parasAr.length > 0 ? row.parasAr : row.parasEn,
+    },
+  };
+}
+
+export function toOrderDto(row: DbOrder & { items: DbOrderItem[] }): Order {
+  return {
+    no: row.no,
+    date: row.createdAt.toISOString(),
+    status: row.status,
+    payment: row.payment,
+    subtotal: row.subtotal,
+    discount: row.discount,
+    delivery: row.delivery,
+    total: row.total,
+    items: row.items.map((item) => ({
+      productId: item.productId ?? "",
+      name: item.name,
+      qty: item.qty,
+      price: item.price,
+      note: item.note,
+    })),
+    customer: {
+      name: row.name,
+      phone: row.phone,
+      email: row.email,
+      city: row.city,
+      address: row.address,
+      notes: row.notes,
+    },
+    location:
+      row.locationLat !== null && row.locationLng !== null
+        ? {
+            lat: row.locationLat,
+            lng: row.locationLng,
+            label: row.locationLabel,
+          }
+        : null,
+  };
+}

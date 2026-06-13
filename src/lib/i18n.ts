@@ -1,0 +1,694 @@
+import type { Lang } from "@/lib/types";
+
+export interface LegalSection {
+  heading: string;
+  body: string;
+}
+
+export interface Dictionary {
+  tagline: string;
+  offerBar: string;
+  navHome: string;
+  navShop: string;
+  navBlog: string;
+  navAbout: string;
+  navContact: string;
+  cart: string;
+  langLabel: string;
+  heroKicker: string;
+  heroTitle: string;
+  heroSub: string;
+  heroCta: string;
+  heroCta2: string;
+  heroDrag: string;
+  addBtn: string;
+  featuredKicker: string;
+  featuredTitle: string;
+  viewAll: string;
+  storyBadge: string;
+  storyKicker: string;
+  storyTitle: string;
+  storyP1: string;
+  storyP2: string;
+  storyCta: string;
+  offerKicker: string;
+  offerTitle: string;
+  offerSub: string;
+  offerSmall: string;
+  blogKicker: string;
+  blogTitle: string;
+  viewAllPosts: string;
+  readPost: string;
+  ctaKicker: string;
+  ctaTitle: string;
+  ctaSub: string;
+  ctaBtn: string;
+  ctaWhats: string;
+  shopKicker: string;
+  shopTitle: string;
+  shopSub: string;
+  productBack: string;
+  personalLabel: string;
+  personalPh: string;
+  addToCartBtn: string;
+  relatedTitle: string;
+  meta: { key: string; value: string }[];
+  cartTitle: string;
+  emptyCart: string;
+  emptyCartCta: string;
+  summary: string;
+  subtotal: string;
+  delivery: string;
+  deliveryFreeWord: string;
+  discount: string;
+  total: string;
+  promoPh: string;
+  apply: string;
+  promoOkMsg: string;
+  promoBadMsg: string;
+  checkoutBtn: string;
+  continueShopping: string;
+  remove: string;
+  freeShipNote: string;
+  checkoutTitle: string;
+  contactInfo: string;
+  fullName: string;
+  phone: string;
+  emailOpt: string;
+  shippingInfo: string;
+  city: string;
+  address: string;
+  notes: string;
+  locationTitle: string;
+  locationHint: string;
+  useMyLocation: string;
+  removePin: string;
+  locationDenied: string;
+  viewOnMap: string;
+  paymentTitle: string;
+  payCodLabel: string;
+  payCodDesc: string;
+  payCardLabel: string;
+  payCardDesc: string;
+  cardNum: string;
+  cardNote: string;
+  orderSummary: string;
+  placeOrder: string;
+  errRequired: string;
+  errPhone: string;
+  errEmail: string;
+  errCard: string;
+  successTitle: string;
+  successOrderPrefix: string;
+  successSub: string;
+  keepShopping: string;
+  backHome: string;
+  blogPageTitle: string;
+  blogPageSub: string;
+  postBack: string;
+  postCtaTitle: string;
+  aboutKicker: string;
+  aboutTitle: string;
+  aboutP1: string;
+  aboutP2: string;
+  aboutP3: string;
+  valuesTitle: string;
+  contactKicker: string;
+  contactTitle: string;
+  contactSub: string;
+  cWhats: string;
+  cEmail: string;
+  cLoc: string;
+  cLocV: string;
+  cHours: string;
+  cHoursV: string;
+  followUs: string;
+  formTitle: string;
+  formMsg: string;
+  send: string;
+  msgSent: string;
+  errMessage: string;
+  termsTitle: string;
+  lastUpdated: string;
+  privacyTitle: string;
+  footerTag: string;
+  footShop: string;
+  footPages: string;
+  footContact: string;
+  footDelivery: string;
+  footRights: string;
+  footTerms: string;
+  footPrivacy: string;
+  adminLink: string;
+  added: string;
+  pieces: string;
+  allPieces: string;
+  cities: string[];
+  heroStats: { n: string; label: string }[];
+  marquee: string[];
+  /** Subtitles for the home category cards, keyed by category id. */
+  catCardSubs: Record<string, string>;
+  quotes: { quote: string; by: string }[];
+  values: { n: string; title: string; desc: string }[];
+  terms: LegalSection[];
+  privacy: LegalSection[];
+}
+
+export const EMAIL_ADDRESS = ["hello", "kadous.shop"].join("@");
+export const WHATSAPP_URL = "https://wa.me/201027561605";
+export const PHONE_DISPLAY = "+20 10 27561605";
+export const PROMO_CODE = "KADOUS10";
+export const FREE_DELIVERY_THRESHOLD = 1500;
+export const DELIVERY_FEE = 60;
+
+export const SOCIAL_LINKS = [
+  { label: "Instagram", href: "https://instagram.com/kadous.eg" },
+  { label: "Facebook", href: "https://facebook.com/kadous.eg" },
+  { label: "TikTok", href: "https://tiktok.com/@kadous.eg" },
+];
+
+export const DICTIONARIES: Record<Lang, Dictionary> = {
+  en: {
+    tagline: "Handmade Gypsum",
+    offerBar:
+      "Free delivery on orders over 1,500 EGP · 10% off your first order with code KADOUS10",
+    navHome: "Home",
+    navShop: "Shop",
+    navBlog: "Blog",
+    navAbout: "About",
+    navContact: "Contact",
+    cart: "Cart",
+    langLabel: "العربية",
+    heroKicker: "Handmade gypsum studio · Cairo",
+    heroTitle: "Sculpted by hand. Cast for your home.",
+    heroSub:
+      "Custom name trays, sculptural vases and bukhoor sets — hand-cast in small batches from natural gypsum and finished with our signature splatter.",
+    heroCta: "Shop the collection",
+    heroCta2: "Our story",
+    heroDrag: "Drag to spin the set",
+    addBtn: "Add",
+    featuredKicker: "The edit",
+    featuredTitle: "Most loved pieces",
+    viewAll: "View all products",
+    storyBadge: "Since 2023",
+    storyKicker: "Our story",
+    storyTitle: "From a kitchen table in Cairo to homes across Egypt",
+    storyP1:
+      "Kadous began with one silicone mould and a sack of gypsum. Today every tray, vase and letter is still mixed, cast, sanded and splattered by hand in our Cairo workshop — in small batches, never on a production line.",
+    storyP2:
+      "Because each splatter is thrown by hand, no two pieces are ever identical. Yours is the only one like it in the world.",
+    storyCta: "Read more about us",
+    offerKicker: "Special offer",
+    offerTitle: "10% off your first order",
+    offerSub:
+      "Use the code at checkout. Plus free delivery anywhere in Egypt on orders over 1,500 EGP.",
+    offerSmall: "Valid for first orders · one use per customer",
+    blogKicker: "Journal",
+    blogTitle: "From the workshop",
+    viewAllPosts: "View all posts",
+    readPost: "Read the post →",
+    ctaKicker: "Custom orders",
+    ctaTitle: "Your name, sculpted in gypsum",
+    ctaSub:
+      "Name trays for homes, weddings, babies and brands. Tell us the name — we cast, paint and deliver it to your door.",
+    ctaBtn: "Order a name tray",
+    ctaWhats: "WhatsApp us",
+    shopKicker: "The collection",
+    shopTitle: "All pieces",
+    shopSub:
+      "Hand-cast gypsum décor, made to order in 3–7 days. Every piece is splattered by hand and signed by the maker.",
+    productBack: "← Back to shop",
+    personalLabel: "Personalization — name to cast (optional)",
+    personalPh: "e.g. KADOUS",
+    addToCartBtn: "Add to cart",
+    relatedTitle: "You may also like",
+    meta: [
+      { key: "Material", value: "Natural gypsum stone, hand-cast" },
+      { key: "Finish", value: "Hand-painted splatter, matte seal" },
+      { key: "Care", value: "Dry cloth only · dried flowers" },
+      { key: "Delivery", value: "3–7 days across Egypt" },
+    ],
+    cartTitle: "Your cart",
+    emptyCart: "Your cart is empty — for now.",
+    emptyCartCta: "Browse the collection",
+    summary: "Summary",
+    subtotal: "Subtotal",
+    delivery: "Delivery",
+    deliveryFreeWord: "Free",
+    discount: "Discount (KADOUS10)",
+    total: "Total",
+    promoPh: "Promo code",
+    apply: "Apply",
+    promoOkMsg: "Code applied — 10% off!",
+    promoBadMsg: "This code is not valid.",
+    checkoutBtn: "Proceed to checkout",
+    continueShopping: "← Continue shopping",
+    remove: "Remove",
+    freeShipNote: "Free delivery on orders over 1,500 EGP",
+    checkoutTitle: "Checkout",
+    contactInfo: "Contact",
+    fullName: "Full name",
+    phone: "Phone number *",
+    emailOpt: "Email (optional)",
+    shippingInfo: "Delivery address",
+    city: "City",
+    address: "Street, building, apartment",
+    notes: "Delivery notes (optional)",
+    locationTitle: "Pin your location on the map (optional)",
+    locationHint:
+      "Tap the map or drag the pin to your door — it helps the courier find you faster.",
+    useMyLocation: "Use my location",
+    removePin: "Remove pin",
+    locationDenied: "Could not access your location.",
+    viewOnMap: "View on map",
+    paymentTitle: "Payment",
+    payCodLabel: "Cash on delivery",
+    payCodDesc: "Pay the courier when your order arrives",
+    payCardLabel: "Card",
+    payCardDesc: "Visa · Mastercard · Meeza",
+    cardNum: "Card number",
+    cardNote: "This is a design prototype — no real payment is processed.",
+    orderSummary: "Order summary",
+    placeOrder: "Place order",
+    errRequired: "This field is required.",
+    errPhone: "Enter a valid Egyptian mobile number (e.g. 01012345678).",
+    errEmail: "Please enter a valid email address.",
+    errCard: "Please complete your card details.",
+    successTitle: "Order received!",
+    successOrderPrefix: "Order ",
+    successSub:
+      "Thank you — we have started casting your pieces. We will call you to confirm delivery details within 24 hours.",
+    keepShopping: "Keep shopping",
+    backHome: "Back to home",
+    blogPageTitle: "The Kadous journal",
+    blogPageSub:
+      "Workshop stories, styling ideas and care guides for handmade gypsum.",
+    postBack: "← All posts",
+    postCtaTitle: "Bring a piece of the workshop home",
+    aboutKicker: "About Kadous",
+    aboutTitle: "Made of stone, patience and a little chaos",
+    aboutP1:
+      "Kadous is a small handmade gypsum studio in Cairo. We started in 2023 with a single mould on a kitchen table, casting name trays for friends’ weddings. The trays kept getting photographed, the photos kept getting shared, and the kitchen table became a workshop.",
+    aboutP2:
+      "Everything we sell is cast from natural gypsum stone, rested, sanded and sealed by hand. The splatter — our signature — is thrown freehand with a loaded brush, which means every piece carries one unrepeatable moment.",
+    aboutP3:
+      "We make to order in small batches and deliver across all of Egypt. If you can name it, we can probably cast it.",
+    valuesTitle: "What we believe",
+    contactKicker: "Get in touch",
+    contactTitle: "Talk to us",
+    contactSub:
+      "Custom orders, wholesale, collaborations or just a question about a piece — we answer everything, usually within hours.",
+    cWhats: "WhatsApp",
+    cEmail: "Email",
+    cLoc: "Workshop",
+    cLocV: "Nasr City, Cairo, Egypt",
+    cHours: "Hours",
+    cHoursV: "Sat–Thu · 10am–8pm",
+    followUs: "Follow us",
+    formTitle: "Send a message",
+    formMsg: "Your message",
+    send: "Send message",
+    msgSent: "Message sent — we will get back to you soon!",
+    errMessage: "Please write a message first.",
+    termsTitle: "Terms & Conditions",
+    lastUpdated: "Last updated: June 2026",
+    privacyTitle: "Privacy Policy",
+    footerTag:
+      "Handmade gypsum décor, cast in Cairo and delivered across Egypt.",
+    footShop: "Shop",
+    footPages: "Pages",
+    footContact: "Contact",
+    footDelivery: "Delivery across all 27 governorates",
+    footRights: "© 2026 Kadous. All rights reserved.",
+    footTerms: "Terms",
+    footPrivacy: "Privacy",
+    adminLink: "Admin",
+    added: "Added to cart ✓",
+    pieces: "pieces",
+    allPieces: "All pieces",
+    cities: [
+      "Cairo",
+      "Giza",
+      "Alexandria",
+      "Mansoura",
+      "Tanta",
+      "Zagazig",
+      "Asyut",
+      "Other",
+    ],
+    heroStats: [
+      { n: "100%", label: "handmade" },
+      { n: "2,400+", label: "pieces delivered" },
+      { n: "27", label: "governorates covered" },
+    ],
+    marquee: [
+      "Handmade in Egypt",
+      "Custom name trays",
+      "Natural gypsum",
+      "Free delivery over 1,500 EGP",
+      "Hand-painted splatter",
+    ],
+    catCardSubs: {
+      names: "Your name, in sculpted letters",
+      vases: "Sculptural, one of a kind",
+      sets: "Ready-to-gift compositions",
+    },
+    quotes: [
+      {
+        quote:
+          "The name tray was the star of our engagement table. Guests would not stop photographing it.",
+        by: "Mariam A. · Cairo",
+      },
+      {
+        quote:
+          "You can feel the handwork. The splatter makes it feel like art, not décor.",
+        by: "Omar S. · Alexandria",
+      },
+    ],
+    values: [
+      {
+        n: "01",
+        title: "Slow over fast",
+        desc: "Two days of resting, an hour of sanding. We never skip the boring steps — they are what make pieces last.",
+      },
+      {
+        n: "02",
+        title: "One of one",
+        desc: "Splatter cannot be repeated. Every piece that leaves the workshop is the only one of its kind.",
+      },
+      {
+        n: "03",
+        title: "Gifts that stay out",
+        desc: "We make objects that live on tables and shelves for years — not in drawers.",
+      },
+    ],
+    terms: [
+      {
+        heading: "Orders & customization",
+        body: "All Kadous pieces are made to order. Custom name pieces enter production once the name and colors are confirmed over WhatsApp or at checkout. Please double-check spelling — names are cast exactly as written in your order.",
+      },
+      {
+        heading: "Production & delivery times",
+        body: "Standard pieces ship within 3–5 business days; custom name pieces within 5–7 business days. Delivery is available across all Egyptian governorates via our courier partners. Delivery fees are 60 EGP, free for orders above 1,500 EGP.",
+      },
+      {
+        heading: "Payment",
+        body: "We accept cash on delivery and card payments (Visa, Mastercard, Meeza). For custom orders above 2,000 EGP, a 50% deposit may be requested before production begins.",
+      },
+      {
+        heading: "Returns & damages",
+        body: "Because each piece is handmade to order, we accept returns only for items damaged in transit. Please film the unboxing; report damage with photos within 48 hours of delivery and we will recast and reship your piece free of charge.",
+      },
+      {
+        heading: "Handmade nature",
+        body: "Minor variations in splatter, tone and texture are not defects — they are the signature of a hand-cast piece and the reason yours is unique.",
+      },
+      {
+        heading: "Custom designs",
+        body: "We may photograph commissioned pieces for our portfolio and social media. If your order is a surprise gift, tell us and we will keep it off our pages until your chosen date.",
+      },
+    ],
+    privacy: [
+      {
+        heading: "What we collect",
+        body: "When you place an order we collect your name, phone number, delivery address and optionally your email. When you message us we keep the conversation history to serve you better.",
+      },
+      {
+        heading: "How we use it",
+        body: "Your details are used only to produce your order, deliver it, and contact you about it. With your consent, we may send occasional offers — you can opt out with one message.",
+      },
+      {
+        heading: "Payment data",
+        body: "Card payments are processed by our certified payment provider. Kadous never sees or stores your full card number.",
+      },
+      {
+        heading: "Sharing",
+        body: "We share your delivery details with our courier partners solely to deliver your order. We never sell or rent your data to anyone.",
+      },
+      {
+        heading: "Your rights",
+        body: "You may request a copy of your data or ask us to delete it at any time by emailing hello@kadous.shop or messaging us on WhatsApp.",
+      },
+    ],
+  },
+  ar: {
+    tagline: "جبس يدوي",
+    offerBar:
+      "توصيل مجاني للطلبات فوق ١٥٠٠ ج.م · خصم ١٠٪ على أول طلب بكود KADOUS10",
+    navHome: "الرئيسية",
+    navShop: "المتجر",
+    navBlog: "المدونة",
+    navAbout: "من نحن",
+    navContact: "تواصل معنا",
+    cart: "السلة",
+    langLabel: "English",
+    heroKicker: "استوديو جبس يدوي · القاهرة",
+    heroTitle: "منحوتة بأيدينا. مصبوبة لبيتك.",
+    heroSub:
+      "صواني أسماء حسب الطلب، فازات نحتية وأطقم مباخر — مصبوبة يدويًا بكميات صغيرة من الجبس الطبيعي، بلمسة السبلاش المميزة لنا.",
+    heroCta: "تسوّق المجموعة",
+    heroCta2: "قصتنا",
+    heroDrag: "اسحب لتدوير الطقم",
+    addBtn: "أضف",
+    featuredKicker: "المختارات",
+    featuredTitle: "القطع الأكثر حبًا",
+    viewAll: "كل المنتجات",
+    storyBadge: "منذ ٢٠٢٣",
+    storyKicker: "قصتنا",
+    storyTitle: "من طاولة مطبخ في القاهرة إلى بيوت في كل مصر",
+    storyP1:
+      "بدأت كادوس بقالب سيليكون واحد وكيس جبس. واليوم ما زالت كل صينية وفازة وحرف تُخلط وتُصب وتُصنفر وتُرش يدويًا في ورشتنا بالقاهرة — بكميات صغيرة، وليس على خط إنتاج.",
+    storyP2:
+      "لأن كل سبلاش يُرمى باليد، لا توجد قطعتان متطابقتان أبدًا. قطعتك هي الوحيدة من نوعها في العالم.",
+    storyCta: "اقرأ المزيد عنا",
+    offerKicker: "عرض خاص",
+    offerTitle: "خصم ١٠٪ على أول طلب",
+    offerSub:
+      "استخدم الكود عند الدفع. بالإضافة لتوصيل مجاني لأي مكان في مصر للطلبات فوق ١٥٠٠ ج.م.",
+    offerSmall: "صالح لأول طلب · مرة واحدة لكل عميل",
+    blogKicker: "المدونة",
+    blogTitle: "من داخل الورشة",
+    viewAllPosts: "كل المقالات",
+    readPost: "← اقرأ المقال",
+    ctaKicker: "طلبات خاصة",
+    ctaTitle: "اسمك، منحوت في الجبس",
+    ctaSub:
+      "صواني أسماء للبيوت والأفراح والمواليد والبراندات. قل لنا الاسم — ونحن نصب وندهن ونوصل لباب بيتك.",
+    ctaBtn: "اطلب صينية باسمك",
+    ctaWhats: "كلمنا واتساب",
+    shopKicker: "المجموعة",
+    shopTitle: "كل القطع",
+    shopSub:
+      "ديكور جبس مصبوب يدويًا، يُصنع حسب الطلب خلال ٣–٧ أيام. كل قطعة تُرش يدويًا وتحمل توقيع صانعها.",
+    productBack: "→ الرجوع للمتجر",
+    personalLabel: "التخصيص — الاسم المطلوب (اختياري)",
+    personalPh: "مثال: كادوس",
+    addToCartBtn: "أضف إلى السلة",
+    relatedTitle: "قد يعجبك أيضًا",
+    meta: [
+      { key: "الخامة", value: "حجر جبس طبيعي، مصبوب يدويًا" },
+      { key: "التشطيب", value: "سبلاش مرسوم يدويًا، عازل مطفي" },
+      { key: "العناية", value: "قماشة جافة فقط · ورد مجفف" },
+      { key: "التوصيل", value: "٣–٧ أيام لكل مصر" },
+    ],
+    cartTitle: "سلتك",
+    emptyCart: "سلتك فارغة — حتى الآن.",
+    emptyCartCta: "تصفح المجموعة",
+    summary: "الملخص",
+    subtotal: "المجموع الفرعي",
+    delivery: "التوصيل",
+    deliveryFreeWord: "مجاني",
+    discount: "الخصم (KADOUS10)",
+    total: "الإجمالي",
+    promoPh: "كود الخصم",
+    apply: "تطبيق",
+    promoOkMsg: "تم تطبيق الكود — خصم ١٠٪!",
+    promoBadMsg: "هذا الكود غير صالح.",
+    checkoutBtn: "إتمام الطلب",
+    continueShopping: "→ مواصلة التسوق",
+    remove: "حذف",
+    freeShipNote: "توصيل مجاني للطلبات فوق ١٥٠٠ ج.م",
+    checkoutTitle: "إتمام الطلب",
+    contactInfo: "بيانات التواصل",
+    fullName: "الاسم بالكامل",
+    phone: "رقم الموبايل *",
+    emailOpt: "البريد الإلكتروني (اختياري)",
+    shippingInfo: "عنوان التوصيل",
+    city: "المدينة",
+    address: "الشارع، العمارة، الشقة",
+    notes: "ملاحظات للتوصيل (اختياري)",
+    locationTitle: "حدد موقعك على الخريطة (اختياري)",
+    locationHint:
+      "اضغط على الخريطة أو اسحب الدبوس لباب بيتك — يساعد المندوب يوصلك أسرع.",
+    useMyLocation: "حدد موقعي الحالي",
+    removePin: "إزالة الدبوس",
+    locationDenied: "تعذر الوصول إلى موقعك.",
+    viewOnMap: "عرض على الخريطة",
+    paymentTitle: "الدفع",
+    payCodLabel: "الدفع عند الاستلام",
+    payCodDesc: "ادفع للمندوب عند وصول طلبك",
+    payCardLabel: "بطاقة بنكية",
+    payCardDesc: "فيزا · ماستركارد · ميزة",
+    cardNum: "رقم البطاقة",
+    cardNote: "هذا نموذج تصميمي — لا يتم تنفيذ أي دفع حقيقي.",
+    orderSummary: "ملخص الطلب",
+    placeOrder: "تأكيد الطلب",
+    errRequired: "هذا الحقل مطلوب.",
+    errPhone: "من فضلك أدخل رقم موبايل مصري صحيح (مثل 01012345678).",
+    errEmail: "من فضلك أدخل بريدًا إلكترونيًا صحيحًا.",
+    errCard: "من فضلك أكمل بيانات البطاقة.",
+    successTitle: "تم استلام طلبك!",
+    successOrderPrefix: "طلب رقم ",
+    successSub:
+      "شكرًا لك — بدأنا في صب قطعك. سنتصل بك لتأكيد تفاصيل التوصيل خلال ٢٤ ساعة.",
+    keepShopping: "مواصلة التسوق",
+    backHome: "الرئيسية",
+    blogPageTitle: "مدونة كادوس",
+    blogPageSub: "حكايات الورشة، أفكار التنسيق، وأدلة العناية بالجبس اليدوي.",
+    postBack: "→ كل المقالات",
+    postCtaTitle: "خذ قطعة من الورشة لبيتك",
+    aboutKicker: "عن كادوس",
+    aboutTitle: "مصنوعة من حجر وصبر وقليل من الفوضى",
+    aboutP1:
+      "كادوس استوديو صغير للجبس اليدوي في القاهرة. بدأنا في ٢٠٢٣ بقالب واحد على طاولة المطبخ، نصب صواني أسماء لأفراح الأصدقاء. الصواني استمرت في الظهور بالصور، والصور استمرت في الانتشار، وتحولت طاولة المطبخ إلى ورشة.",
+    aboutP2:
+      "كل ما نبيعه مصبوب من حجر الجبس الطبيعي، يرتاح ويُصنفر ويُعزل يدويًا. السبلاش — توقيعنا — يُرمى بحرية بفرشاة محملة باللون، ما يعني أن كل قطعة تحمل لحظة لا تتكرر.",
+    aboutP3:
+      "نصنع حسب الطلب بكميات صغيرة ونوصل لكل محافظات مصر. لو تقدر تسميه، غالبًا نقدر نصبه.",
+    valuesTitle: "ما نؤمن به",
+    contactKicker: "تواصل معنا",
+    contactTitle: "كلمنا",
+    contactSub:
+      "طلبات خاصة، جملة، تعاون، أو حتى سؤال عن قطعة — نرد على كل شيء، وغالبًا خلال ساعات.",
+    cWhats: "واتساب",
+    cEmail: "البريد",
+    cLoc: "الورشة",
+    cLocV: "مدينة نصر، القاهرة، مصر",
+    cHours: "مواعيد العمل",
+    cHoursV: "السبت–الخميس · ١٠ص–٨م",
+    followUs: "تابعنا",
+    formTitle: "أرسل رسالة",
+    formMsg: "رسالتك",
+    send: "إرسال",
+    msgSent: "تم إرسال رسالتك — سنرد عليك قريبًا!",
+    errMessage: "من فضلك اكتب رسالتك أولًا.",
+    termsTitle: "الشروط والأحكام",
+    lastUpdated: "آخر تحديث: يونيو ٢٠٢٦",
+    privacyTitle: "سياسة الخصوصية",
+    footerTag: "ديكور جبس يدوي، يُصب في القاهرة ويُوصَّل لكل مصر.",
+    footShop: "المتجر",
+    footPages: "الصفحات",
+    footContact: "تواصل",
+    footDelivery: "التوصيل لجميع المحافظات الـ٢٧",
+    footRights: "© ٢٠٢٦ كادوس. جميع الحقوق محفوظة.",
+    footTerms: "الشروط",
+    footPrivacy: "الخصوصية",
+    adminLink: "الإدارة",
+    added: "تمت الإضافة للسلة ✓",
+    pieces: "قطعة",
+    allPieces: "كل القطع",
+    cities: [
+      "القاهرة",
+      "الجيزة",
+      "الإسكندرية",
+      "المنصورة",
+      "طنطا",
+      "الزقازيق",
+      "أسيوط",
+      "أخرى",
+    ],
+    heroStats: [
+      { n: "100%", label: "صناعة يدوية" },
+      { n: "+٢٤٠٠", label: "قطعة وصلت لعملائنا" },
+      { n: "٢٧", label: "محافظة نوصل لها" },
+    ],
+    marquee: [
+      "صنع في مصر بأيدينا",
+      "صواني أسماء حسب الطلب",
+      "جبس طبيعي",
+      "توصيل مجاني فوق ١٥٠٠ ج.م",
+      "سبلاش مرسوم يدويًا",
+    ],
+    catCardSubs: {
+      names: "اسمك، بحروف منحوتة",
+      vases: "نحتية، لا تتكرر",
+      sets: "تنسيقات جاهزة للإهداء",
+    },
+    quotes: [
+      {
+        quote:
+          "صينية الاسم كانت نجمة طاولة خطوبتنا. الضيوف ما توقفوش عن تصويرها.",
+        by: "مريم أ. · القاهرة",
+      },
+      {
+        quote: "تحس بالشغل اليدوي. السبلاش يخليها قطعة فن مش مجرد ديكور.",
+        by: "عمر س. · الإسكندرية",
+      },
+    ],
+    values: [
+      {
+        n: "٠١",
+        title: "البطء قبل السرعة",
+        desc: "يومان من الراحة وساعة صنفرة. لا نتخطى الخطوات المملة أبدًا — فهي ما يجعل القطع تدوم.",
+      },
+      {
+        n: "٠٢",
+        title: "واحدة من واحدة",
+        desc: "السبلاش لا يمكن تكراره. كل قطعة تخرج من الورشة هي الوحيدة من نوعها.",
+      },
+      {
+        n: "٠٣",
+        title: "هدايا تبقى ظاهرة",
+        desc: "نصنع قطعًا تعيش على الطاولات والأرفف لسنوات — لا في الأدراج.",
+      },
+    ],
+    terms: [
+      {
+        heading: "الطلبات والتخصيص",
+        body: "كل قطع كادوس تُصنع حسب الطلب. قطع الأسماء تدخل الإنتاج بعد تأكيد الاسم والألوان عبر واتساب أو عند الدفع. من فضلك راجع الإملاء جيدًا — تُصب الأسماء تمامًا كما كُتبت في طلبك.",
+      },
+      {
+        heading: "مدة التنفيذ والتوصيل",
+        body: "القطع الجاهزة تُشحن خلال ٣–٥ أيام عمل؛ وقطع الأسماء خلال ٥–٧ أيام عمل. التوصيل متاح لجميع محافظات مصر عبر شركاء الشحن. رسوم التوصيل ٦٠ ج.م، ومجانية للطلبات فوق ١٥٠٠ ج.م.",
+      },
+      {
+        heading: "الدفع",
+        body: "نقبل الدفع عند الاستلام والبطاقات البنكية (فيزا، ماستركارد، ميزة). للطلبات الخاصة فوق ٢٠٠٠ ج.م قد نطلب عربون ٥٠٪ قبل بدء الإنتاج.",
+      },
+      {
+        heading: "الاسترجاع والتلفيات",
+        body: "لأن كل قطعة تُصنع يدويًا حسب الطلب، نقبل الاسترجاع فقط للقطع التالفة أثناء الشحن. من فضلك صوّر فتح الطرد؛ وأبلغنا بالتلف مع الصور خلال ٤٨ ساعة من الاستلام وسنعيد صب القطعة وشحنها مجانًا.",
+      },
+      {
+        heading: "طبيعة المنتج اليدوي",
+        body: "الاختلافات البسيطة في السبلاش والدرجة والملمس ليست عيوبًا — بل هي توقيع القطعة المصبوبة يدويًا وسبب تفرّد قطعتك.",
+      },
+      {
+        heading: "التصاميم الخاصة",
+        body: "قد نصور القطع المخصصة لمعرض أعمالنا وصفحاتنا. إذا كان طلبك هدية مفاجأة، أخبرنا وسنؤجل نشره حتى التاريخ الذي تحدده.",
+      },
+    ],
+    privacy: [
+      {
+        heading: "ما نجمعه",
+        body: "عند إتمام الطلب نجمع اسمك ورقم موبايلك وعنوان التوصيل، واختياريًا بريدك الإلكتروني. وعند مراسلتنا نحتفظ بسجل المحادثة لخدمتك بشكل أفضل.",
+      },
+      {
+        heading: "كيف نستخدمها",
+        body: "تُستخدم بياناتك فقط لتنفيذ طلبك وتوصيله والتواصل معك بشأنه. وبموافقتك قد نرسل عروضًا من حين لآخر — يمكنك إيقافها برسالة واحدة.",
+      },
+      {
+        heading: "بيانات الدفع",
+        body: "مدفوعات البطاقات تتم عبر مزود دفع معتمد. كادوس لا ترى ولا تخزن رقم بطاقتك الكامل أبدًا.",
+      },
+      {
+        heading: "المشاركة",
+        body: "نشارك بيانات التوصيل مع شركاء الشحن فقط لغرض توصيل طلبك. لا نبيع ولا نؤجر بياناتك لأي جهة.",
+      },
+      {
+        heading: "حقوقك",
+        body: "يمكنك طلب نسخة من بياناتك أو حذفها في أي وقت عبر hello@kadous.shop أو واتساب.",
+      },
+    ],
+  },
+};

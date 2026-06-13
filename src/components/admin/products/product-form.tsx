@@ -1,0 +1,286 @@
+"use client";
+
+import { Fragment } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import Button from "@mui/material/Button";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Switch from "@mui/material/Switch";
+import TextField from "@mui/material/TextField";
+import { mutate } from "swr";
+import { ImagePicker } from "@/components/admin/image-picker";
+import { useCategories } from "@/hooks/use-products";
+import { apiSend } from "@/lib/api-client";
+import { productFormSchema, type ProductFormValues } from "@/lib/validation";
+import type { Product } from "@/lib/types";
+import { useToastStore } from "@/stores/toast-store";
+
+/** The four spec rows, bound to the matching EN/AR form fields. */
+const SPEC_ROWS = [
+  {
+    label: "Material",
+    en: "materialEn",
+    ar: "materialAr",
+    placeholderEn: "Natural gypsum stone, hand-cast",
+    placeholderAr: "حجر جبس طبيعي، مصبوب يدويًا",
+  },
+  {
+    label: "Finish",
+    en: "finishEn",
+    ar: "finishAr",
+    placeholderEn: "Hand-painted splatter, matte seal",
+    placeholderAr: "سبلاش مرسوم يدويًا، عازل مطفي",
+  },
+  {
+    label: "Care",
+    en: "careEn",
+    ar: "careAr",
+    placeholderEn: "Dry cloth only · dried flowers",
+    placeholderAr: "قماشة جافة فقط · ورد مجفف",
+  },
+  {
+    label: "Delivery",
+    en: "deliveryEn",
+    ar: "deliveryAr",
+    placeholderEn: "3–7 days across Egypt",
+    placeholderAr: "٣–٧ أيام لكل مصر",
+  },
+] as const satisfies {
+  label: string;
+  en: keyof ProductFormValues;
+  ar: keyof ProductFormValues;
+  placeholderEn: string;
+  placeholderAr: string;
+}[];
+
+interface ProductFormProps {
+  /** When set, the form edits an existing custom product. */
+  product?: Product;
+}
+
+export function ProductForm({ product }: ProductFormProps) {
+  const router = useRouter();
+  const showToast = useToastStore((state) => state.showToast);
+  const categories = useCategories();
+  const editing = Boolean(product);
+
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ProductFormValues>({
+    resolver: zodResolver(productFormSchema),
+    defaultValues: {
+      nameEn: product?.name.en ?? "",
+      nameAr: product?.name.ar ?? "",
+      price: product?.price,
+      categoryId: product?.categoryId ?? "names",
+      descEn: product?.desc.en ?? "",
+      descAr: product?.desc.ar ?? "",
+      img: product?.img ?? "/images/p01.png",
+      customizable: product?.customizable ?? false,
+      materialEn: product?.specs.material.en ?? "",
+      materialAr: product?.specs.material.ar ?? "",
+      finishEn: product?.specs.finish.en ?? "",
+      finishAr: product?.specs.finish.ar ?? "",
+      careEn: product?.specs.care.en ?? "",
+      careAr: product?.specs.care.ar ?? "",
+      deliveryEn: product?.specs.delivery.en ?? "",
+      deliveryAr: product?.specs.delivery.ar ?? "",
+    },
+  });
+
+  const onSubmit = async (values: ProductFormValues) => {
+    const body = {
+      nameEn: values.nameEn,
+      nameAr: values.nameAr ?? "",
+      price: values.price,
+      categoryId: values.categoryId,
+      descEn: values.descEn ?? "",
+      descAr: values.descAr ?? "",
+      img: values.img,
+      customizable: values.customizable,
+      materialEn: values.materialEn ?? "",
+      materialAr: values.materialAr ?? "",
+      finishEn: values.finishEn ?? "",
+      finishAr: values.finishAr ?? "",
+      careEn: values.careEn ?? "",
+      careAr: values.careAr ?? "",
+      deliveryEn: values.deliveryEn ?? "",
+      deliveryAr: values.deliveryAr ?? "",
+    };
+    try {
+      if (editing && product) {
+        await apiSend(`/api/products/${product.id}`, "PUT", body);
+        showToast("Product updated ✓");
+      } else {
+        await apiSend("/api/products", "POST", body);
+        showToast("Product published to the store ✓");
+      }
+      await mutate("/api/products");
+      router.push("/admin/products");
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Save failed");
+    }
+  };
+
+  return (
+    <main className="max-w-[860px]">
+      <Link href="/admin/products" className="text-[13.5px] font-medium text-stone">
+        ← Back to products
+      </Link>
+      <h1 className="mt-3.5 font-display text-[34px] font-semibold">
+        {editing ? "Edit product" : "New product"}
+      </h1>
+
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="mt-6 rounded-[20px] border border-line bg-paper p-7.5"
+        noValidate
+      >
+        <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2">
+          <TextField
+            label="Name (English) *"
+            placeholder="e.g. Heart Name Tray"
+            error={Boolean(errors.nameEn)}
+            helperText={errors.nameEn?.message}
+            {...register("nameEn")}
+          />
+          <TextField
+            label="Name (Arabic)"
+            placeholder="مثال: صينية قلب بالاسم"
+            slotProps={{ htmlInput: { dir: "rtl" } }}
+            {...register("nameAr")}
+          />
+          <TextField
+            label="Price (EGP) *"
+            placeholder="950"
+            slotProps={{ htmlInput: { inputMode: "numeric" } }}
+            error={Boolean(errors.price)}
+            helperText={errors.price?.message}
+            {...register("price", { valueAsNumber: true })}
+          />
+          <Controller
+            name="categoryId"
+            control={control}
+            render={({ field, fieldState }) => (
+              <TextField
+                select
+                label="Category"
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+                {...field}
+              >
+                {categories.map((category) => (
+                  <MenuItem key={category.id} value={category.id}>
+                    {category.name.en}
+                  </MenuItem>
+                ))}
+              </TextField>
+            )}
+          />
+          <TextField
+            label="Description (English)"
+            placeholder="Hand-cast gypsum piece…"
+            multiline
+            rows={3}
+            className="sm:col-span-2"
+            {...register("descEn")}
+          />
+          <TextField
+            label="Description (Arabic)"
+            placeholder="قطعة جبس مصبوبة يدويًا…"
+            multiline
+            rows={3}
+            className="sm:col-span-2"
+            slotProps={{ htmlInput: { dir: "rtl" } }}
+            {...register("descAr")}
+          />
+
+          <div className="sm:col-span-2">
+            <div className="mb-2.5 text-[13px] text-mocha">Product photo</div>
+            <Controller
+              name="img"
+              control={control}
+              render={({ field }) => (
+                <ImagePicker value={field.value} onChange={field.onChange} />
+              )}
+            />
+            <div className="mt-2 text-[12.5px] text-taupe">
+              Upload a new photo or pick one from your gallery.
+            </div>
+          </div>
+
+          <div className="sm:col-span-2">
+            <Controller
+              name="customizable"
+              control={control}
+              render={({ field }) => (
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={field.value}
+                      onChange={field.onChange}
+                      color="secondary"
+                    />
+                  }
+                  label="Customizable (buyer can enter a name to cast)"
+                />
+              )}
+            />
+          </div>
+
+          <div className="mt-2 border-t border-line pt-5 sm:col-span-2">
+            <div className="font-display text-lg font-semibold">
+              Product details
+            </div>
+            <div className="mt-1 text-[12.5px] text-taupe">
+              The four spec rows shown on the product page. Leave a row empty to
+              use the site default.
+            </div>
+          </div>
+
+          {SPEC_ROWS.map((row) => (
+            <Fragment key={row.label}>
+              <TextField
+                label={`${row.label} (English)`}
+                placeholder={row.placeholderEn}
+                {...register(row.en)}
+              />
+              <TextField
+                label={`${row.label} (Arabic)`}
+                placeholder={row.placeholderAr}
+                slotProps={{ htmlInput: { dir: "rtl" } }}
+                {...register(row.ar)}
+              />
+            </Fragment>
+          ))}
+        </div>
+
+        <div className="mt-6.5 flex gap-3">
+          <Button
+            type="submit"
+            variant="contained"
+            disableElevation
+            disabled={isSubmitting}
+            sx={{ px: 3.5, py: 1.5 }}
+          >
+            {editing ? "Save changes" : "Publish to store"}
+          </Button>
+          <Button
+            component={Link}
+            href="/admin/products"
+            variant="outlined"
+            sx={{ px: 3, py: 1.5, borderColor: "#DCCFBC", color: "#5B5247" }}
+          >
+            Cancel
+          </Button>
+        </div>
+      </form>
+    </main>
+  );
+}

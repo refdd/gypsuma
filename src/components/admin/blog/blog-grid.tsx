@@ -1,0 +1,86 @@
+"use client";
+
+import Link from "next/link";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import { mutate } from "swr";
+import { useAllPosts } from "@/hooks/use-products";
+import { apiSend } from "@/lib/api-client";
+import { useToastStore } from "@/stores/toast-store";
+
+export function BlogGrid() {
+  const posts = useAllPosts();
+  const showToast = useToastStore((state) => state.showToast);
+
+  const handleDelete = async (id: string) => {
+    try {
+      await apiSend(`/api/posts/${id}`, "DELETE");
+      await mutate("/api/posts");
+      showToast("Post deleted");
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Delete failed");
+    }
+  };
+
+  return (
+    <main>
+      <div className="flex flex-wrap items-center justify-between gap-4.5">
+        <h1 className="font-display text-[34px] font-semibold">Blog posts</h1>
+        <Button
+          component={Link}
+          href="/admin/blog/new"
+          variant="contained"
+          disableElevation
+          sx={{ px: 3, py: 1.4 }}
+        >
+          + New post
+        </Button>
+      </div>
+
+      <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4">
+        {posts.map((post) => (
+          <div
+            key={post.id}
+            className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-paper"
+          >
+            <div className="aspect-video overflow-hidden bg-linen">
+              <img
+                src={post.img}
+                alt={post.title.en}
+                className="block h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex flex-1 flex-col gap-2 px-5 pb-5 pt-4.5">
+              <div className="flex items-center gap-2.5 text-xs text-taupe">
+                <Chip
+                  label={post.tag.en}
+                  size="small"
+                  sx={{ bgcolor: "#F0E7D9", color: "#6E6357", fontWeight: 500 }}
+                />
+                <span>{post.date.en}</span>
+              </div>
+              <div className="font-display text-lg font-semibold leading-[1.3]">
+                {post.title.en}
+              </div>
+              <div className="mt-auto pt-2">
+                {post.builtin ? (
+                  <span className="text-xs text-[#B9AC9A]">Built-in post</span>
+                ) : (
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    color="error"
+                    sx={{ borderColor: "#E0D5C5" }}
+                    onClick={() => handleDelete(post.id)}
+                  >
+                    Delete
+                  </Button>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+}

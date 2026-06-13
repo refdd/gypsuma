@@ -1,0 +1,102 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useOrders } from "@/hooks/use-products";
+import { apiSend } from "@/lib/api-client";
+import { cn } from "@/lib/utils";
+
+const NAV_ITEMS = [
+  { href: "/admin", label: "Dashboard" },
+  { href: "/admin/products", label: "Products" },
+  { href: "/admin/products/new", label: "Add product" },
+  { href: "/admin/categories", label: "Categories" },
+  { href: "/admin/orders", label: "Orders" },
+  { href: "/admin/blog", label: "Blog posts" },
+  { href: "/admin/blog/new", label: "Add blog post" },
+];
+
+export function Sidebar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { orders } = useOrders();
+  const newOrders = orders.filter((o) => o.status === "new").length;
+
+  const handleLogout = async () => {
+    try {
+      await apiSend("/api/auth/logout", "POST");
+    } finally {
+      router.push("/admin/login");
+      router.refresh();
+    }
+  };
+
+  return (
+    <aside className="sticky top-0 flex h-screen w-[248px] shrink-0 flex-col bg-ink px-4.5 py-7 text-gold-soft">
+      <div className="px-3 pb-6.5">
+        <div className="font-display text-[22px] font-bold tracking-[0.2em] text-cream">
+          KADOUS
+        </div>
+        <div className="mt-1 text-[10.5px] uppercase tracking-[0.28em] text-stone">
+          Admin Panel
+        </div>
+      </div>
+
+      <nav className="flex flex-col gap-1">
+        {NAV_ITEMS.map(({ href, label }) => {
+          const active = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={cn(
+                "flex items-center gap-3 rounded-xl px-3.5 py-3 text-[14.5px] font-medium transition-colors hover:bg-[#3A3128]",
+                active ? "bg-[#3A3128] text-cream" : "text-gold-soft",
+              )}
+            >
+              <span
+                className={cn(
+                  "h-[7px] w-[7px] rounded-full",
+                  active ? "bg-clay" : "bg-ink-soft",
+                )}
+              />
+              <span className="flex-1">{label}</span>
+              {href === "/admin/orders" && newOrders > 0 && (
+                <span className="rounded-full bg-clay px-2 py-0.5 text-[11px] font-semibold text-white">
+                  {newOrders}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="mt-auto flex flex-col gap-2.5">
+        <Link
+          href="/"
+          className="block rounded-xl border border-ink-soft p-3 text-center text-[13.5px] transition-colors hover:border-clay hover:text-[#F0CDB3]"
+        >
+          ↗ View storefront
+        </Link>
+        <div className="flex items-center gap-2.5 rounded-xl bg-ink-mute px-3 py-2.5">
+          <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-clay text-sm font-semibold text-white">
+            K
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="text-[13.5px] font-medium text-cream">
+              Kadous Team
+            </div>
+            <div className="text-[11.5px] text-stone">Owner</div>
+          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="rounded-lg px-2 py-1 text-[11.5px] text-stone transition-colors hover:bg-[#3A3128] hover:text-cream"
+          >
+            Log out
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}

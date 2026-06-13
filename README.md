@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kadous — Handmade Gypsum Store
 
-## Getting Started
+Bilingual (English/Arabic, full RTL) e-commerce storefront + admin panel for the
+Kadous handmade gypsum studio, converted from the original single-file
+prototypes into a clean Next.js App Router project.
 
-First, run the development server:
+## Stack
+
+| Concern    | Choice                                                       |
+| ---------- | ------------------------------------------------------------ |
+| Framework  | Next.js (App Router, TypeScript, `src/` layout)               |
+| Database   | PostgreSQL + Prisma 7 (`@prisma/adapter-pg`)                  |
+| API        | Next.js route handlers under `src/app/api` + Zod validation   |
+| Store UI   | Tailwind CSS v4 + shadcn-style primitives (`components/ui`)   |
+| Admin UI   | MUI (inputs, selects, switches, tables, chips)                |
+| Data fetch | SWR hooks (`src/hooks/use-products.ts`)                       |
+| State      | Zustand with `persist` (cart, language, last order)           |
+| Forms      | react-hook-form + Zod (checkout, contact, product, blog post) |
+| Animation  | Framer Motion (section fade-ups, toast, success check)        |
+| 3D hero    | Three.js (drag-to-spin gypsum set, procedural splatter)       |
+| Fonts      | Cormorant Garamond, Jost, Tajawal, Amiri via `next/font`      |
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+# set DATABASE_URL in .env (PostgreSQL, database "tohfa"), then:
+npx prisma db push      # create tables
+npx prisma db seed      # built-in catalog + admin user
+npm run dev             # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Method               | Route                | Notes                                  |
+| -------------------- | -------------------- | -------------------------------------- |
+| GET / POST           | `/api/categories`    | list / create categories               |
+| GET / PUT / DELETE   | `/api/categories/[id]` | delete blocked while products exist  |
+| GET / POST           | `/api/products`      | list catalog / create custom product   |
+| GET / PUT / DELETE   | `/api/products/[id]` | built-in products are read-only        |
+| GET / POST           | `/api/posts`         | list posts / publish post              |
+| GET / DELETE         | `/api/posts/[id]`    | built-in posts are read-only           |
+| GET / POST           | `/api/orders`        | totals & promo computed server-side    |
+| GET / PATCH          | `/api/orders/[no]`   | PATCH `{ status }` for the workflow    |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A `users` table exists (seeded with `admin@kadous.shop`, bcrypt-hashed
+password `kadous-admin`) for admin login at `/admin/login`.
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+**Storefront** — `/`, `/shop` (`?cat=names|vases|sets|custom`),
+`/product/[id]`, `/cart`, `/checkout`, `/success`, `/blog`, `/blog/[id]`,
+`/about`, `/contact`, `/terms`, `/privacy`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Admin** — `/admin/login`, `/admin` (dashboard), `/admin/products`, `/admin/products/new`,
+`/admin/products/[id]/edit`, `/admin/orders`, `/admin/blog`, `/admin/blog/new`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How it fits together
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The catalog lives in PostgreSQL. `src/lib/data` holds the seed data only
+  (`prisma/seed.ts` upserts it). Products/posts created in the admin panel go
+  through the API and appear in the storefront on the next SWR fetch.
+- Checkout POSTs the cart to `/api/orders`; prices, the `KADOUS10` discount
+  and delivery (free above 1,500 EGP) are recomputed server-side from the DB.
+  The admin orders page drives the status workflow
+  (`new → casting → shipped → delivered`) via PATCH.
+- Language is toggled in the header and persisted; the whole storefront flips
+  to RTL with the Arabic dictionary in `src/lib/i18n.ts`. The admin panel is
+  English/LTR.
+- The cart and language stay client-side in Zustand (persisted); card payment
+  is still simulated.

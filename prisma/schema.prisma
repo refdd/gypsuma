@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  nameEn    String
+  nameAr    String
+  builtin   Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+
+  @@map("categories")
+}
+
+enum PaymentMethod {
+  cod
+  card
+}
+
+enum OrderStatus {
+  new
+  casting
+  shipped
+  delivered
+}
+
+enum UserRole {
+  admin
+  staff
+}
+
+model Product {
+  id           String      @id @default(cuid())
+  nameEn       String
+  nameAr       String
+  descEn       String      @default("")
+  descAr       String      @default("")
+  badgeEn      String?
+  badgeAr      String?
+  img          String
+  categoryId   String
+  category     Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  price        Int
+  customizable Boolean     @default(false)
+  /// Per-product spec rows shown on the detail page (empty = use site default).
+  materialEn   String      @default("")
+  materialAr   String      @default("")
+  finishEn     String      @default("")
+  finishAr     String      @default("")
+  careEn       String      @default("")
+  careAr       String      @default("")
+  deliveryEn   String      @default("")
+  deliveryAr   String      @default("")
+  builtin      Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  orderItems   OrderItem[]
+
+  @@map("products")
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  titleEn   String
+  titleAr   String
+  tagEn     String   @default("News")
+  tagAr     String   @default("أخبار")
+  /// Display label, e.g. "May 28, 2026" / "٢٨ مايو ٢٠٢٦".
+  dateEn    String
+  dateAr    String
+  excerptEn String   @default("")
+  excerptAr String   @default("")
+  parasEn   String[]
+  parasAr   String[]
+  img       String
+  builtin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("posts")
+}
+
+model Order {
+  id        String        @id @default(cuid())
+  no        String        @unique
+  status    OrderStatus   @default(new)
+  payment   PaymentMethod @default(cod)
+  subtotal  Int
+  discount  Int           @default(0)
+  delivery  Int           @default(0)
+  total     Int
+  name      String
+  phone     String
+  email     String        @default("")
+  city      String
+  address   String
+  notes     String        @default("")
+  /// Optional pinned delivery location from the checkout map.
+  locationLat   Float?
+  locationLng   Float?
+  locationLabel String  @default("")
+  items     OrderItem[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  /// Snapshot of the product name/price at order time.
+  name      String
+  price     Int
+  qty       Int
+  note      String   @default("")
+
+  @@map("order_items")
+}
+
+/// Admin users — table only for now; login comes later.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         UserRole @default(admin)
+  createdAt    DateTime @default(now())
+
+  @@map("users")
+}

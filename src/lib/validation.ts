@@ -1,0 +1,102 @@
+import { z } from "zod";
+import type { Dictionary } from "@/lib/i18n";
+import { egyptPhoneField } from "@/lib/phone";
+
+export function buildCheckoutSchema(t: Dictionary) {
+  return z
+    .object({
+      name: z.string().trim().min(2, t.errRequired),
+      phone: egyptPhoneField(t.errRequired, t.errPhone),
+      email: z
+        .string()
+        .trim()
+        .email(t.errEmail)
+        .optional()
+        .or(z.literal("")),
+      city: z.string().min(1, t.errRequired),
+      address: z.string().trim().min(5, t.errRequired),
+      notes: z.string().trim().optional(),
+      payment: z.enum(["cod", "card"]),
+      cardNumber: z.string().trim().optional(),
+      cardExpiry: z.string().trim().optional(),
+      cardCvv: z.string().trim().optional(),
+    })
+    .superRefine((data, ctx) => {
+      if (data.payment !== "card") return;
+      if (!data.cardNumber || data.cardNumber.replace(/\s/g, "").length < 13) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["cardNumber"],
+          message: t.errCard,
+        });
+      }
+      if (!data.cardExpiry || !/^\d{2}\/\d{2}$/.test(data.cardExpiry)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["cardExpiry"],
+          message: t.errCard,
+        });
+      }
+      if (!data.cardCvv || !/^\d{3,4}$/.test(data.cardCvv)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["cardCvv"],
+          message: t.errCard,
+        });
+      }
+    });
+}
+
+export type CheckoutFormValues = z.infer<ReturnType<typeof buildCheckoutSchema>>;
+
+export function buildContactSchema(t: Dictionary) {
+  return z.object({
+    name: z.string().trim().min(2, t.errRequired),
+    phone: egyptPhoneField(t.errRequired, t.errPhone),
+    message: z.string().trim().min(5, t.errMessage),
+  });
+}
+
+export type ContactFormValues = z.infer<ReturnType<typeof buildContactSchema>>;
+
+export const productFormSchema = z.object({
+  nameEn: z.string().trim().min(1, "English name is required."),
+  nameAr: z.string().trim().optional(),
+  price: z
+    .number({ message: "Enter a valid price." })
+    .positive("Enter a valid price."),
+  categoryId: z.string().min(1, "Pick a category."),
+  descEn: z.string().trim().optional(),
+  descAr: z.string().trim().optional(),
+  img: z.string().min(1, "Pick a product photo."),
+  customizable: z.boolean(),
+  materialEn: z.string().trim().optional(),
+  materialAr: z.string().trim().optional(),
+  finishEn: z.string().trim().optional(),
+  finishAr: z.string().trim().optional(),
+  careEn: z.string().trim().optional(),
+  careAr: z.string().trim().optional(),
+  deliveryEn: z.string().trim().optional(),
+  deliveryAr: z.string().trim().optional(),
+});
+
+export type ProductFormValues = z.infer<typeof productFormSchema>;
+
+export const blogFormSchema = z.object({
+  titleEn: z.string().trim().min(1, "English title is required."),
+  titleAr: z.string().trim().optional(),
+  tag: z.string().trim().optional(),
+  date: z.string().trim().optional(),
+  bodyEn: z.string().trim().min(1, "English body is required."),
+  bodyAr: z.string().trim().optional(),
+  img: z.string().min(1, "Pick a cover photo."),
+});
+
+export type BlogFormValues = z.infer<typeof blogFormSchema>;
+
+export const loginFormSchema = z.object({
+  email: z.string().trim().email("Enter a valid email."),
+  password: z.string().min(1, "Password is required."),
+});
+
+export type LoginFormValues = z.infer<typeof loginFormSchema>;
