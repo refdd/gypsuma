@@ -15,7 +15,7 @@ export async function sendEmail(options: {
   subject: string;
   html: string;
 }) {
-  const fromName = process.env.SMTP_FROM_NAME ?? "Kadous";
+  const fromName = process.env.SMTP_FROM_NAME ?? "Gypsuma";
   await transporter.sendMail({
     from: `"${fromName}" <${process.env.SMTP_USER}>`,
     ...options,

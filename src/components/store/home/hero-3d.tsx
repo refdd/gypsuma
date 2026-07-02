@@ -8,7 +8,7 @@ interface Hero3DProps {
   side: 1 | -1;
 }
 
-/** Procedural splatter texture matching the Kadous hand-splatter finish. */
+/** Procedural splatter texture matching the Gypsuma hand-splatter finish. */
 function makeSplatterTexture(
   base: string,
   fleck: string,

@@ -6,7 +6,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-/** All Kadous uploads live in one Cloudinary folder. */
-export const CLOUDINARY_FOLDER = "kadous";
+/** All Gypsuma uploads live in one Cloudinary folder. */
+export const CLOUDINARY_FOLDER = "gypsuma";
 
 export { cloudinary };

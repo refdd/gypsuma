@@ -11,11 +11,11 @@ interface LangState {
 export const useLangStore = create<LangState>()(
   persist(
     (set) => ({
-      lang: "en",
+      lang: "ar",
       toggleLang: () =>
         set((state) => ({ lang: state.lang === "en" ? "ar" : "en" })),
       setLang: (lang) => set({ lang }),
     }),
-    { name: "kadous-lang", skipHydration: true },
+    { name: "gypsuma-lang", skipHydration: true },
   ),
 );

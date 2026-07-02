@@ -1,0 +1,62 @@
+import { EMAIL_ADDRESS, PHONE_TEL, SOCIAL_LINKS } from "@/lib/i18n";
+
+/** Canonical production origin — used for metadataBase, sitemap and JSON-LD. */
+export const SITE_URL = "https://www.gypsuma.com";
+export const SITE_NAME = "Gypsuma";
+export const SITE_TITLE = "Gypsuma — Handmade Gypsum Décor";
+export const SITE_DESCRIPTION =
+  "Custom name trays, sculptural vases and bukhoor sets — hand-cast in small batches from natural gypsum in our Cairo workshop and delivered across Egypt.";
+export const OG_IMAGE = "/images/logo.png";
+
+export const SITE_KEYWORDS = [
+  "Gypsuma",
+  "handmade gypsum",
+  "gypsum décor",
+  "custom name tray",
+  "name tray Egypt",
+  "gypsum vase",
+  "bukhoor set",
+  "handmade gifts Egypt",
+  "جيبسوما",
+  "جبس يدوي",
+  "صواني أسماء",
+  "ديكور جبس",
+];
+
+/** Organization + WebSite structured data rendered once in the root layout. */
+export function buildSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}${OG_IMAGE}`,
+        email: EMAIL_ADDRESS,
+        telephone: PHONE_TEL,
+        sameAs: SOCIAL_LINKS.map((s) => s.href),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Cairo",
+          addressCountry: "EG",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: PHONE_TEL,
+          contactType: "customer service",
+          availableLanguage: ["en", "ar"],
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: ["en", "ar"],
+      },
+    ],
+  };
+}

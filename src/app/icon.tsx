@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Favicon: ink rounded square with a terracotta-accented serif "K".
+// Favicon: warm white rounded square with the gold Gypsuma serif "G".
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
@@ -14,16 +14,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#221E1A",
+          background: "#FFFDF6",
           borderRadius: 14,
-          color: "#F7F2EB",
+          color: "#D4A22C",
           fontSize: 44,
           fontWeight: 700,
           fontFamily: "Georgia, 'Times New Roman', serif",
-          borderBottom: "4px solid #C4805E",
+          border: "3px solid #D4A22C",
         }}
       >
-        K
+        G
       </div>
     ),
     size,

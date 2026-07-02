@@ -14,7 +14,7 @@ export function StorySection() {
       <FadeIn className="relative">
         <img
           src="/images/p11.png"
-          alt="Inside the Kadous workshop"
+          alt="Inside the Gypsuma workshop"
           className="block aspect-square w-full rounded-[28px] object-cover"
         />
         <div className="absolute -bottom-4.5 -end-3 rounded-2xl bg-clay px-5.5 py-4 font-display text-base font-semibold text-[#FFF8EF] shadow-[0_16px_36px_rgba(34,30,26,0.18)]">

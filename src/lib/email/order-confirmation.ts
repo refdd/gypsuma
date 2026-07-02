@@ -9,7 +9,7 @@ import type { Lang, Order } from "@/lib/types";
 
 const STRINGS = {
   en: {
-    subject: (no: string) => `Order ${no} received — Kadous`,
+    subject: (no: string) => `Order ${no} received — Gypsuma`,
     preheader: "We have started casting your pieces.",
     tagline: "HANDMADE GYPSUM",
     title: "Order received!",
@@ -20,7 +20,7 @@ const STRINGS = {
     itemsTitle: "Your pieces",
     qty: "Qty",
     subtotal: "Subtotal",
-    discount: "Discount (KADOUS10)",
+    discount: "Discount (GYPSUMA10)",
     delivery: "Delivery",
     free: "Free",
     total: "Total",
@@ -30,10 +30,10 @@ const STRINGS = {
     payCard: "Card",
     noteLabel: "Name to cast",
     footerTag: "Handmade gypsum décor, cast in Cairo and delivered across Egypt.",
-    footerRights: "© 2026 Kadous. All rights reserved.",
+    footerRights: "© 2026 Gypsuma. All rights reserved.",
   },
   ar: {
-    subject: (no: string) => `تم استلام طلبك ${no} — كادوس`,
+    subject: (no: string) => `تم استلام طلبك ${no} — جيبسوما`,
     preheader: "بدأنا في صب قطعك.",
     tagline: "جبس يدوي",
     title: "تم استلام طلبك!",
@@ -44,7 +44,7 @@ const STRINGS = {
     itemsTitle: "قطعك",
     qty: "الكمية",
     subtotal: "المجموع الفرعي",
-    discount: "الخصم (KADOUS10)",
+    discount: "الخصم (GYPSUMA10)",
     delivery: "التوصيل",
     free: "مجاني",
     total: "الإجمالي",
@@ -54,7 +54,7 @@ const STRINGS = {
     payCard: "بطاقة بنكية",
     noteLabel: "الاسم المطلوب",
     footerTag: "ديكور جبس يدوي، يُصب في القاهرة ويُوصَّل لكل مصر.",
-    footerRights: "© ٢٠٢٦ كادوس. جميع الحقوق محفوظة.",
+    footerRights: "© ٢٠٢٦ جيبسوما. جميع الحقوق محفوظة.",
   },
 } as const;
 
@@ -136,7 +136,7 @@ export function orderConfirmationHtml(order: Order, lang: Lang): string {
 
         <!-- header -->
         <tr><td style="background:#221E1A;border-radius:22px 22px 0 0;padding:34px 40px;text-align:center;">
-          <div style="font:700 26px ${SERIF};letter-spacing:8px;color:#F7F2EB;">KADOUS</div>
+          <div style="font:700 26px ${SERIF};letter-spacing:8px;color:#F7F2EB;">GYPSUMA</div>
           <div style="font:11px ${SANS};letter-spacing:4px;color:#A18E7B;margin-top:6px;">${s.tagline}</div>
         </td></tr>
         <tr><td style="height:4px;background:#C4805E;"></td></tr>

@@ -1,7 +1,7 @@
-# Kadous — Handmade Gypsum Store
+# Gypsuma — Handmade Gypsum Store
 
 Bilingual (English/Arabic, full RTL) e-commerce storefront + admin panel for the
-Kadous handmade gypsum studio, converted from the original single-file
+Gypsuma handmade gypsum studio, converted from the original single-file
 prototypes into a clean Next.js App Router project.
 
 ## Stack
@@ -43,8 +43,8 @@ npm run dev             # http://localhost:3000
 | GET / POST           | `/api/orders`        | totals & promo computed server-side    |
 | GET / PATCH          | `/api/orders/[no]`   | PATCH `{ status }` for the workflow    |
 
-A `users` table exists (seeded with `admin@kadous.shop`, bcrypt-hashed
-password `kadous-admin`) for admin login at `/admin/login`.
+A `users` table exists (seeded with `admin@gypsuma.com`, bcrypt-hashed
+password `gypsuma-admin`) for admin login at `/admin/login`.
 
 ## Routes
 
@@ -60,7 +60,7 @@ password `kadous-admin`) for admin login at `/admin/login`.
 - The catalog lives in PostgreSQL. `src/lib/data` holds the seed data only
   (`prisma/seed.ts` upserts it). Products/posts created in the admin panel go
   through the API and appear in the storefront on the next SWR fetch.
-- Checkout POSTs the cart to `/api/orders`; prices, the `KADOUS10` discount
+- Checkout POSTs the cart to `/api/orders`; prices, the `GYPSUMA10` discount
   and delivery (free above 1,500 EGP) are recomputed server-side from the DB.
   The admin orders page drives the status workflow
   (`new → casting → shipped → delivered`) via PATCH.

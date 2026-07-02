@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
-export const SESSION_COOKIE = "kadous-admin-session";
+export const SESSION_COOKIE = "gypsuma-admin-session";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 
 export type SessionPayload = {
@@ -16,7 +16,7 @@ function getAuthSecret() {
   if (!secret && process.env.NODE_ENV === "production") {
     throw new Error("AUTH_SECRET is required in production.");
   }
-  return secret ?? "kadous-dev-secret-change-me";
+  return secret ?? "gypsuma-dev-secret-change-me";
 }
 
 function signPayload(data: string) {

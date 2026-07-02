@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useCategories } from "@/hooks/use-products";
-import { EMAIL_ADDRESS, PHONE_DISPLAY, SOCIAL_LINKS } from "@/lib/i18n";
+import {
+  EMAIL_ADDRESS,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  SOCIAL_LINKS,
+} from "@/lib/i18n";
 
 export function Footer() {
   const { lang, t } = useDictionary();
@@ -31,7 +36,7 @@ export function Footer() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-10">
           <div>
             <div className="font-display text-2xl font-bold tracking-[0.22em] text-cream">
-              KADOUS
+              GYPSUMA
             </div>
             <p className="mt-3.5 max-w-[280px] text-sm leading-[1.75]">
               {t.footerTag}
@@ -90,10 +95,19 @@ export function Footer() {
               {t.footContact}
             </div>
             <div className="flex flex-col gap-2.5 text-[14.5px]">
-              <span dir="ltr" className="text-start">
+              <a
+                dir="ltr"
+                href={`tel:${PHONE_TEL}`}
+                className="text-start transition-colors hover:text-cream"
+              >
                 {PHONE_DISPLAY}
-              </span>
-              <span>{EMAIL_ADDRESS}</span>
+              </a>
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                className="transition-colors hover:text-cream"
+              >
+                {EMAIL_ADDRESS}
+              </a>
               <span>{t.cLocV}</span>
               <span className="text-[13px] text-stone">{t.footDelivery}</span>
             </div>

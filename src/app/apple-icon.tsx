@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Apple touch icon: brand "K" monogram with the KADOUS wordmark.
+// Apple touch icon: gold "G" monogram with the GYPSUMA wordmark.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
@@ -15,21 +15,21 @@ export default function AppleIcon() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#221E1A",
-          color: "#F7F2EB",
+          background: "#FFFDF6",
+          color: "#D4A22C",
           fontFamily: "Georgia, 'Times New Roman', serif",
         }}
       >
-        <div style={{ fontSize: 108, fontWeight: 700, lineHeight: 1 }}>K</div>
+        <div style={{ fontSize: 108, fontWeight: 700, lineHeight: 1 }}>G</div>
         <div
           style={{
             marginTop: 8,
             fontSize: 16,
             letterSpacing: 6,
-            color: "#C4805E",
+            color: "#B8891F",
           }}
         >
-          KADOUS
+          GYPSUMA
         </div>
       </div>
     ),

@@ -35,7 +35,7 @@ export function Sidebar() {
     <aside className="sticky top-0 flex h-screen w-[248px] shrink-0 flex-col bg-ink px-4.5 py-7 text-gold-soft">
       <div className="px-3 pb-6.5">
         <div className="font-display text-[22px] font-bold tracking-[0.2em] text-cream">
-          KADOUS
+          GYPSUMA
         </div>
         <div className="mt-1 text-[10.5px] uppercase tracking-[0.28em] text-stone">
           Admin Panel
@@ -84,7 +84,7 @@ export function Sidebar() {
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-[13.5px] font-medium text-cream">
-              Kadous Team
+              Gypsuma Team
             </div>
             <div className="text-[11.5px] text-stone">Owner</div>
           </div>

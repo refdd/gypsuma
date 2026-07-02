@@ -13,6 +13,6 @@ export const useOrderStore = create<OrderState>()(
       lastOrderNo: null,
       setLastOrderNo: (no) => set({ lastOrderNo: no }),
     }),
-    { name: "kadous-last-order", skipHydration: true },
+    { name: "gypsuma-last-order", skipHydration: true },
   ),
 );

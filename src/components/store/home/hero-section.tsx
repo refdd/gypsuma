@@ -7,10 +7,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { cn } from "@/lib/utils";
 
-const Hero3D = dynamic(
-  () => import("./hero-3d").then((mod) => mod.Hero3D),
-  { ssr: false },
-);
+const Hero3D = dynamic(() => import("./hero-3d").then((mod) => mod.Hero3D), {
+  ssr: false,
+});
 
 export function HeroSection() {
   const { lang, t } = useDictionary();
@@ -83,16 +82,5 @@ export function Marquee() {
   const { t } = useDictionary();
   const text = t.marquee.join("   ·   ") + "   ·   ";
 
-  return (
-    <div className="kd-marquee overflow-hidden whitespace-nowrap bg-ink py-[15px] text-gold">
-      <div className="inline-flex animate-marquee">
-        <span className="pe-12 text-[13.5px] uppercase tracking-[0.24em]">
-          {text}
-        </span>
-        <span className="pe-12 text-[13.5px] uppercase tracking-[0.24em]">
-          {text}
-        </span>
-      </div>
-    </div>
-  );
+  return <></>;
 }

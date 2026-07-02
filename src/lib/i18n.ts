@@ -154,24 +154,25 @@ export interface Dictionary {
   privacy: LegalSection[];
 }
 
-export const EMAIL_ADDRESS = ["hello", "kadous.shop"].join("@");
-export const WHATSAPP_URL = "https://wa.me/201027561605";
-export const PHONE_DISPLAY = "+20 10 27561605";
-export const PROMO_CODE = "KADOUS10";
+export const EMAIL_ADDRESS = ["hello", "gypsuma.com"].join("@");
+export const WHATSAPP_URL = "https://wa.me/201012088779";
+export const PHONE_DISPLAY = "+20 10 12088779";
+export const PHONE_TEL = "+201012088779";
+export const PROMO_CODE = "GYPSUMA10";
 export const FREE_DELIVERY_THRESHOLD = 1500;
 export const DELIVERY_FEE = 60;
 
 export const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://instagram.com/kadous.eg" },
-  { label: "Facebook", href: "https://facebook.com/kadous.eg" },
-  { label: "TikTok", href: "https://tiktok.com/@kadous.eg" },
+  { label: "Instagram", href: "https://instagram.com/gypsuma" },
+  { label: "Facebook", href: "https://facebook.com/gypsuma" },
+  { label: "TikTok", href: "https://tiktok.com/@gypsuma" },
 ];
 
 export const DICTIONARIES: Record<Lang, Dictionary> = {
   en: {
     tagline: "Handmade Gypsum",
     offerBar:
-      "Free delivery on orders over 1,500 EGP · 10% off your first order with code KADOUS10",
+      "Free delivery on orders over 1,500 EGP · 10% off your first order with code GYPSUMA10",
     navHome: "Home",
     navShop: "Shop",
     navBlog: "Blog",
@@ -194,7 +195,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     storyKicker: "Our story",
     storyTitle: "From a kitchen table in Cairo to homes across Egypt",
     storyP1:
-      "Kadous began with one silicone mould and a sack of gypsum. Today every tray, vase and letter is still mixed, cast, sanded and splattered by hand in our Cairo workshop — in small batches, never on a production line.",
+      "Gypsuma began with one silicone mould and a sack of gypsum. Today every tray, vase and letter is still mixed, cast, sanded and splattered by hand in our Cairo workshop — in small batches, never on a production line.",
     storyP2:
       "Because each splatter is thrown by hand, no two pieces are ever identical. Yours is the only one like it in the world.",
     storyCta: "Read more about us",
@@ -219,7 +220,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       "Hand-cast gypsum décor, made to order in 3–7 days. Every piece is splattered by hand and signed by the maker.",
     productBack: "← Back to shop",
     personalLabel: "Personalization — name to cast (optional)",
-    personalPh: "e.g. KADOUS",
+    personalPh: "e.g. GYPSUMA",
     addToCartBtn: "Add to cart",
     relatedTitle: "You may also like",
     meta: [
@@ -235,7 +236,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     subtotal: "Subtotal",
     delivery: "Delivery",
     deliveryFreeWord: "Free",
-    discount: "Discount (KADOUS10)",
+    discount: "Discount (GYPSUMA10)",
     total: "Total",
     promoPh: "Promo code",
     apply: "Apply",
@@ -280,15 +281,15 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       "Thank you — we have started casting your pieces. We will call you to confirm delivery details within 24 hours.",
     keepShopping: "Keep shopping",
     backHome: "Back to home",
-    blogPageTitle: "The Kadous journal",
+    blogPageTitle: "The Gypsuma journal",
     blogPageSub:
       "Workshop stories, styling ideas and care guides for handmade gypsum.",
     postBack: "← All posts",
     postCtaTitle: "Bring a piece of the workshop home",
-    aboutKicker: "About Kadous",
+    aboutKicker: "About Gypsuma",
     aboutTitle: "Made of stone, patience and a little chaos",
     aboutP1:
-      "Kadous is a small handmade gypsum studio in Cairo. We started in 2023 with a single mould on a kitchen table, casting name trays for friends’ weddings. The trays kept getting photographed, the photos kept getting shared, and the kitchen table became a workshop.",
+      "Gypsuma is a small handmade gypsum studio in Cairo. We started in 2023 with a single mould on a kitchen table, casting name trays for friends’ weddings. The trays kept getting photographed, the photos kept getting shared, and the kitchen table became a workshop.",
     aboutP2:
       "Everything we sell is cast from natural gypsum stone, rested, sanded and sealed by hand. The splatter — our signature — is thrown freehand with a loaded brush, which means every piece carries one unrepeatable moment.",
     aboutP3:
@@ -319,7 +320,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     footPages: "Pages",
     footContact: "Contact",
     footDelivery: "Delivery across all 27 governorates",
-    footRights: "© 2026 Kadous. All rights reserved.",
+    footRights: "© 2026 Gypsuma. All rights reserved.",
     footTerms: "Terms",
     footPrivacy: "Privacy",
     adminLink: "Admin",
@@ -385,7 +386,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     terms: [
       {
         heading: "Orders & customization",
-        body: "All Kadous pieces are made to order. Custom name pieces enter production once the name and colors are confirmed over WhatsApp or at checkout. Please double-check spelling — names are cast exactly as written in your order.",
+        body: "All Gypsuma pieces are made to order. Custom name pieces enter production once the name and colors are confirmed over WhatsApp or at checkout. Please double-check spelling — names are cast exactly as written in your order.",
       },
       {
         heading: "Production & delivery times",
@@ -419,7 +420,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       },
       {
         heading: "Payment data",
-        body: "Card payments are processed by our certified payment provider. Kadous never sees or stores your full card number.",
+        body: "Card payments are processed by our certified payment provider. Gypsuma never sees or stores your full card number.",
       },
       {
         heading: "Sharing",
@@ -427,14 +428,14 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       },
       {
         heading: "Your rights",
-        body: "You may request a copy of your data or ask us to delete it at any time by emailing hello@kadous.shop or messaging us on WhatsApp.",
+        body: "You may request a copy of your data or ask us to delete it at any time by emailing hello@gypsuma.com or messaging us on WhatsApp.",
       },
     ],
   },
   ar: {
     tagline: "جبس يدوي",
     offerBar:
-      "توصيل مجاني للطلبات فوق ١٥٠٠ ج.م · خصم ١٠٪ على أول طلب بكود KADOUS10",
+      "توصيل مجاني للطلبات فوق ١٥٠٠ ج.م · خصم ١٠٪ على أول طلب بكود GYPSUMA10",
     navHome: "الرئيسية",
     navShop: "المتجر",
     navBlog: "المدونة",
@@ -457,7 +458,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     storyKicker: "قصتنا",
     storyTitle: "من طاولة مطبخ في القاهرة إلى بيوت في كل مصر",
     storyP1:
-      "بدأت كادوس بقالب سيليكون واحد وكيس جبس. واليوم ما زالت كل صينية وفازة وحرف تُخلط وتُصب وتُصنفر وتُرش يدويًا في ورشتنا بالقاهرة — بكميات صغيرة، وليس على خط إنتاج.",
+      "بدأت جيبسوما بقالب سيليكون واحد وكيس جبس. واليوم ما زالت كل صينية وفازة وحرف تُخلط وتُصب وتُصنفر وتُرش يدويًا في ورشتنا بالقاهرة — بكميات صغيرة، وليس على خط إنتاج.",
     storyP2:
       "لأن كل سبلاش يُرمى باليد، لا توجد قطعتان متطابقتان أبدًا. قطعتك هي الوحيدة من نوعها في العالم.",
     storyCta: "اقرأ المزيد عنا",
@@ -482,7 +483,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       "ديكور جبس مصبوب يدويًا، يُصنع حسب الطلب خلال ٣–٧ أيام. كل قطعة تُرش يدويًا وتحمل توقيع صانعها.",
     productBack: "→ الرجوع للمتجر",
     personalLabel: "التخصيص — الاسم المطلوب (اختياري)",
-    personalPh: "مثال: كادوس",
+    personalPh: "مثال: جيبسوما",
     addToCartBtn: "أضف إلى السلة",
     relatedTitle: "قد يعجبك أيضًا",
     meta: [
@@ -498,7 +499,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     subtotal: "المجموع الفرعي",
     delivery: "التوصيل",
     deliveryFreeWord: "مجاني",
-    discount: "الخصم (KADOUS10)",
+    discount: "الخصم (GYPSUMA10)",
     total: "الإجمالي",
     promoPh: "كود الخصم",
     apply: "تطبيق",
@@ -543,14 +544,14 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       "شكرًا لك — بدأنا في صب قطعك. سنتصل بك لتأكيد تفاصيل التوصيل خلال ٢٤ ساعة.",
     keepShopping: "مواصلة التسوق",
     backHome: "الرئيسية",
-    blogPageTitle: "مدونة كادوس",
+    blogPageTitle: "مدونة جيبسوما",
     blogPageSub: "حكايات الورشة، أفكار التنسيق، وأدلة العناية بالجبس اليدوي.",
     postBack: "→ كل المقالات",
     postCtaTitle: "خذ قطعة من الورشة لبيتك",
-    aboutKicker: "عن كادوس",
+    aboutKicker: "عن جيبسوما",
     aboutTitle: "مصنوعة من حجر وصبر وقليل من الفوضى",
     aboutP1:
-      "كادوس استوديو صغير للجبس اليدوي في القاهرة. بدأنا في ٢٠٢٣ بقالب واحد على طاولة المطبخ، نصب صواني أسماء لأفراح الأصدقاء. الصواني استمرت في الظهور بالصور، والصور استمرت في الانتشار، وتحولت طاولة المطبخ إلى ورشة.",
+      "جيبسوما استوديو صغير للجبس اليدوي في القاهرة. بدأنا في ٢٠٢٣ بقالب واحد على طاولة المطبخ، نصب صواني أسماء لأفراح الأصدقاء. الصواني استمرت في الظهور بالصور، والصور استمرت في الانتشار، وتحولت طاولة المطبخ إلى ورشة.",
     aboutP2:
       "كل ما نبيعه مصبوب من حجر الجبس الطبيعي، يرتاح ويُصنفر ويُعزل يدويًا. السبلاش — توقيعنا — يُرمى بحرية بفرشاة محملة باللون، ما يعني أن كل قطعة تحمل لحظة لا تتكرر.",
     aboutP3:
@@ -580,7 +581,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     footPages: "الصفحات",
     footContact: "تواصل",
     footDelivery: "التوصيل لجميع المحافظات الـ٢٧",
-    footRights: "© ٢٠٢٦ كادوس. جميع الحقوق محفوظة.",
+    footRights: "© ٢٠٢٦ جيبسوما. جميع الحقوق محفوظة.",
     footTerms: "الشروط",
     footPrivacy: "الخصوصية",
     adminLink: "الإدارة",
@@ -645,7 +646,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     terms: [
       {
         heading: "الطلبات والتخصيص",
-        body: "كل قطع كادوس تُصنع حسب الطلب. قطع الأسماء تدخل الإنتاج بعد تأكيد الاسم والألوان عبر واتساب أو عند الدفع. من فضلك راجع الإملاء جيدًا — تُصب الأسماء تمامًا كما كُتبت في طلبك.",
+        body: "كل قطع جيبسوما تُصنع حسب الطلب. قطع الأسماء تدخل الإنتاج بعد تأكيد الاسم والألوان عبر واتساب أو عند الدفع. من فضلك راجع الإملاء جيدًا — تُصب الأسماء تمامًا كما كُتبت في طلبك.",
       },
       {
         heading: "مدة التنفيذ والتوصيل",
@@ -679,7 +680,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       },
       {
         heading: "بيانات الدفع",
-        body: "مدفوعات البطاقات تتم عبر مزود دفع معتمد. كادوس لا ترى ولا تخزن رقم بطاقتك الكامل أبدًا.",
+        body: "مدفوعات البطاقات تتم عبر مزود دفع معتمد. جيبسوما لا ترى ولا تخزن رقم بطاقتك الكامل أبدًا.",
       },
       {
         heading: "المشاركة",
@@ -687,7 +688,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       },
       {
         heading: "حقوقك",
-        body: "يمكنك طلب نسخة من بياناتك أو حذفها في أي وقت عبر hello@kadous.shop أو واتساب.",
+        body: "يمكنك طلب نسخة من بياناتك أو حذفها في أي وقت عبر hello@gypsuma.com أو واتساب.",
       },
     ],
   },

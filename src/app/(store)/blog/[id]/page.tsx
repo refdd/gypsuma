@@ -1,10 +1,83 @@
+import type { Metadata } from "next";
+import { cache } from "react";
 import { PostDetail } from "@/components/store/blog/post-detail";
+import { prisma } from "@/lib/db";
+import { toPostDto } from "@/lib/serializers";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+type Props = { params: Promise<{ id: string }> };
+
+const getPost = cache(async (id: string) => {
+  try {
+    const row = await prisma.post.findUnique({ where: { id } });
+    return row ? toPostDto(row) : null;
+  } catch {
+    return null;
+  }
+});
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  return <PostDetail postId={id} />;
+  const post = await getPost(id);
+  if (!post) {
+    return {
+      title: "Post not found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const title = post.title.en;
+  const description = post.excerpt.en;
+  return {
+    title,
+    description,
+    keywords: [post.tag.en, post.title.en, post.title.ar, SITE_NAME],
+    alternates: { canonical: `/blog/${post.id}` },
+    openGraph: {
+      type: "article",
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      url: `/blog/${post.id}`,
+      images: [{ url: post.img, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      images: [post.img],
+    },
+  };
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { id } = await params;
+  const post = await getPost(id);
+
+  const jsonLd = post
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title.en,
+        alternativeHeadline: post.title.ar,
+        description: post.excerpt.en,
+        image: post.img.startsWith("http")
+          ? post.img
+          : `${SITE_URL}${post.img}`,
+        url: `${SITE_URL}/blog/${post.id}`,
+        author: { "@type": "Organization", name: SITE_NAME },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      }
+    : null;
+
+  return (
+    <>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+      <PostDetail postId={id} />
+    </>
+  );
 }

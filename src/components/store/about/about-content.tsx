@@ -35,7 +35,7 @@ export function AboutContent() {
         <FadeIn delay={0.1}>
           <img
             src="/images/p11.png"
-            alt="Kadous workshop"
+            alt="Gypsuma workshop"
             className="block aspect-[4/5] w-full rounded-[28px] object-cover"
           />
         </FadeIn>
@@ -69,7 +69,7 @@ export function AboutContent() {
           <img
             key={src}
             src={src}
-            alt="Kadous pieces"
+            alt="Gypsuma pieces"
             className="block aspect-square w-full rounded-[22px] object-cover"
           />
         ))}

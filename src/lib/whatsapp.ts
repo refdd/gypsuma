@@ -49,7 +49,7 @@ export function buildOrderReservedMessage(order: Order): string {
     .join(" · ");
 
   const lines = [
-    "🪔 *كادوس · KADOUS*",
+    "🪔 *جيبسوما · GYPSUMA*",
     "━━━━━━━━━━━━━━━━",
     "",
     `مرحبًا *${order.customer.name}* 👋`,
@@ -85,9 +85,9 @@ export function buildOrderReservedMessage(order: Order): string {
     "سيتم التواصل معك قريبًا لتأكيد الطلب وبدء الصب.",
     "We will contact you soon to confirm and start casting your pieces.",
     "",
-    "شكرًا لاختيارك كادوس ✨",
+    "شكرًا لاختيارك جيبسوما ✨",
     "Handmade gypsum · صنع يدوي من الجبس",
-    "— Kadous Team",
+    "— Gypsuma Team",
   );
 
   return lines.join("\n");

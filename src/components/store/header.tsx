@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useDictionary } from "@/hooks/use-dictionary";
@@ -28,17 +29,22 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-ink px-4.5 py-[9px] text-center text-[13px] tracking-[0.06em] text-[#EFE3D2]">
+      {/* <div className="bg-ink px-4.5 py-[9px] text-center text-[13px] tracking-[0.06em] text-[#EFE3D2]">
         {t.offerBar}
-      </div>
+      </div> */}
 
       <header className="sticky top-0 z-60 border-b border-line bg-cream/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-6.5 px-6 py-3.5">
-          <Link href="/" className="flex flex-col leading-none">
-            <span className="font-display text-[26px] font-bold tracking-[0.22em]">
-              KADOUS
-            </span>
-            <span className="mt-1 text-[10px] uppercase tracking-[0.3em] text-taupe">
+          <Link href="/" className="flex flex-col items-start leading-none">
+            <Image
+              src="/images/logo-wordmark.png"
+              alt="Gypsuma"
+              width={804}
+              height={210}
+              priority
+              className="h-8 w-auto mix-blend-multiply"
+            />
+            <span className="mt-1.5 text-[10px] uppercase tracking-[0.3em] text-taupe">
               {t.tagline}
             </span>
           </Link>

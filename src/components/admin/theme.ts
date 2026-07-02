@@ -2,7 +2,7 @@
 
 import { createTheme } from "@mui/material/styles";
 
-/** MUI theme matching the Kadous brand palette and typography. */
+/** MUI theme matching the Gypsuma brand palette and typography. */
 export const adminTheme = createTheme({
   palette: {
     primary: { main: "#221E1A", dark: "#43392E" },

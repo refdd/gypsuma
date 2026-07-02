@@ -37,7 +37,7 @@ export function LoginForm() {
     <div className="rounded-[20px] border border-line bg-paper px-8 py-9 shadow-sm">
       <div className="mb-8 text-center">
         <div className="font-display text-[28px] font-bold tracking-[0.2em] text-ink">
-          KADOUS
+          GYPSUMA
         </div>
         <div className="mt-1 text-[10.5px] uppercase tracking-[0.28em] text-stone">
           Admin Panel
