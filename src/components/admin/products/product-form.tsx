@@ -6,11 +6,13 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import Button from "@mui/material/Button";
+import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Switch from "@mui/material/Switch";
 import TextField from "@mui/material/TextField";
 import { mutate } from "swr";
+import { CustomTextEditor } from "@/components/admin/custom-text-editor";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { useCategories } from "@/hooks/use-products";
 import { apiSend } from "@/lib/api-client";
@@ -83,6 +85,7 @@ export function ProductForm({ product }: ProductFormProps) {
       descAr: product?.desc.ar ?? "",
       img: product?.img ?? "/images/p01.png",
       customizable: product?.customizable ?? false,
+      isFeatured: product?.isFeatured ?? false,
       materialEn: product?.specs.material.en ?? "",
       materialAr: product?.specs.material.ar ?? "",
       finishEn: product?.specs.finish.en ?? "",
@@ -104,6 +107,7 @@ export function ProductForm({ product }: ProductFormProps) {
       descAr: values.descAr ?? "",
       img: values.img,
       customizable: values.customizable,
+      isFeatured: values.isFeatured,
       materialEn: values.materialEn ?? "",
       materialAr: values.materialAr ?? "",
       finishEn: values.finishEn ?? "",
@@ -183,23 +187,23 @@ export function ProductForm({ product }: ProductFormProps) {
               </TextField>
             )}
           />
-          <TextField
-            label="Description (English)"
-            placeholder="Hand-cast gypsum piece…"
-            multiline
-            rows={3}
-            className="sm:col-span-2"
-            {...register("descEn")}
-          />
-          <TextField
-            label="Description (Arabic)"
-            placeholder="قطعة جبس مصبوبة يدويًا…"
-            multiline
-            rows={3}
-            className="sm:col-span-2"
-            slotProps={{ htmlInput: { dir: "rtl" } }}
-            {...register("descAr")}
-          />
+          <div className="sm:col-span-2">
+            <CustomTextEditor
+              name="descEn"
+              control={control}
+              label="Description (English)"
+              placeholder="Hand-cast gypsum piece…"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <CustomTextEditor
+              name="descAr"
+              control={control}
+              label="Description (Arabic)"
+              dir="rtl"
+              placeholder="قطعة جبس مصبوبة يدويًا…"
+            />
+          </div>
 
           <div className="sm:col-span-2">
             <div className="mb-2.5 text-[13px] text-mocha">Product photo</div>
@@ -229,6 +233,25 @@ export function ProductForm({ product }: ProductFormProps) {
                     />
                   }
                   label="Customizable (buyer can enter a name to cast)"
+                />
+              )}
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <Controller
+              name="isFeatured"
+              control={control}
+              render={({ field }) => (
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={field.value}
+                      onChange={field.onChange}
+                      color="secondary"
+                    />
+                  }
+                  label='Featured (show in "Most loved pieces" on the homepage)'
                 />
               )}
             />

@@ -70,6 +70,7 @@ export const productFormSchema = z.object({
   descAr: z.string().trim().optional(),
   img: z.string().min(1, "Pick a product photo."),
   customizable: z.boolean(),
+  isFeatured: z.boolean(),
   materialEn: z.string().trim().optional(),
   materialAr: z.string().trim().optional(),
   finishEn: z.string().trim().optional(),

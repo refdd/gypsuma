@@ -20,6 +20,12 @@ export function useProductsLoading(): boolean {
   return isLoading;
 }
 
+/** Featured products for the homepage "Most loved pieces" section. */
+export function useFeaturedProducts(): Product[] {
+  const { data } = useSWR<Product[]>("/api/products/featured", fetcher);
+  return data ?? EMPTY_PRODUCTS;
+}
+
 export function useAllPosts(): Post[] {
   const { data } = useSWR<Post[]>("/api/posts", fetcher);
   return data ?? EMPTY_POSTS;

@@ -4,6 +4,7 @@ import { ProductDetail } from "@/components/store/product/product-detail";
 import { prisma } from "@/lib/db";
 import { toProductDto } from "@/lib/serializers";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { stripHtml } from "@/lib/utils";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${product.name.en} · ${product.name.ar}`;
-  const description = product.desc.en;
+  const description = stripHtml(product.desc.en);
   return {
     title,
     description,
@@ -67,7 +68,7 @@ export default async function ProductPage({ params }: Props) {
         "@type": "Product",
         name: product.name.en,
         alternateName: product.name.ar,
-        description: product.desc.en,
+        description: stripHtml(product.desc.en),
         image: product.img.startsWith("http")
           ? product.img
           : `${SITE_URL}${product.img}`,

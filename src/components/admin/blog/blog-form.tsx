@@ -7,22 +7,23 @@ import { Controller, useForm } from "react-hook-form";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import { mutate } from "swr";
+import { CustomTextEditor } from "@/components/admin/custom-text-editor";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { apiSend } from "@/lib/api-client";
 import { blogFormSchema, type BlogFormValues } from "@/lib/validation";
-import { todayLabel } from "@/lib/utils";
+import type { Post } from "@/lib/types";
+import { parasToHtml, todayLabel } from "@/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
 
-function toParas(body: string): string[] {
-  return body
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
+interface BlogFormProps {
+  /** When set, the form edits an existing custom post. */
+  post?: Post;
 }
 
-export function BlogForm() {
+export function BlogForm({ post }: BlogFormProps) {
   const router = useRouter();
   const showToast = useToastStore((state) => state.showToast);
+  const editing = Boolean(post);
 
   const {
     register,
@@ -32,13 +33,13 @@ export function BlogForm() {
   } = useForm<BlogFormValues>({
     resolver: zodResolver(blogFormSchema),
     defaultValues: {
-      titleEn: "",
-      titleAr: "",
-      tag: "",
-      date: "",
-      bodyEn: "",
-      bodyAr: "",
-      img: "/images/p03.png",
+      titleEn: post?.title.en ?? "",
+      titleAr: post?.title.ar ?? "",
+      tag: post?.tag.en ?? "",
+      date: post?.date.en ?? "",
+      bodyEn: post ? parasToHtml(post.paras.en) : "",
+      bodyAr: post ? parasToHtml(post.paras.ar) : "",
+      img: post?.img ?? "/images/p03.png",
     },
   });
 
@@ -46,20 +47,26 @@ export function BlogForm() {
     const date =
       values.date ||
       todayLabel({ month: "long", day: "numeric", year: "numeric" });
+    const body = {
+      titleEn: values.titleEn,
+      titleAr: values.titleAr ?? "",
+      tagEn: values.tag || "News",
+      tagAr: values.tag || "أخبار",
+      dateEn: date,
+      dateAr: date,
+      parasEn: values.bodyEn ? [values.bodyEn] : [],
+      parasAr: values.bodyAr ? [values.bodyAr] : [],
+      img: values.img,
+    };
     try {
-      await apiSend("/api/posts", "POST", {
-        titleEn: values.titleEn,
-        titleAr: values.titleAr ?? "",
-        tagEn: values.tag || "News",
-        tagAr: values.tag || "أخبار",
-        dateEn: date,
-        dateAr: date,
-        parasEn: toParas(values.bodyEn),
-        parasAr: toParas(values.bodyAr ?? ""),
-        img: values.img,
-      });
+      if (editing && post) {
+        await apiSend(`/api/posts/${post.id}`, "PUT", body);
+        showToast("Post updated ✓");
+      } else {
+        await apiSend("/api/posts", "POST", body);
+        showToast("Post published ✓");
+      }
       await mutate("/api/posts");
-      showToast("Post published ✓");
       router.push("/admin/blog");
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Save failed");
@@ -72,7 +79,7 @@ export function BlogForm() {
         ← Back to posts
       </Link>
       <h1 className="mt-3.5 font-display text-[34px] font-semibold">
-        New blog post
+        {editing ? "Edit blog post" : "New blog post"}
       </h1>
 
       <form
@@ -100,25 +107,23 @@ export function BlogForm() {
             placeholder="June 13, 2026"
             {...register("date")}
           />
-          <TextField
-            label="Body (English) * — one paragraph per line"
-            placeholder="Write the post…"
-            multiline
-            rows={6}
-            className="sm:col-span-2"
-            error={Boolean(errors.bodyEn)}
-            helperText={errors.bodyEn?.message}
-            {...register("bodyEn")}
-          />
-          <TextField
-            label="Body (Arabic) — one paragraph per line"
-            placeholder="اكتب المقال…"
-            multiline
-            rows={6}
-            className="sm:col-span-2"
-            slotProps={{ htmlInput: { dir: "rtl" } }}
-            {...register("bodyAr")}
-          />
+          <div className="sm:col-span-2">
+            <CustomTextEditor
+              name="bodyEn"
+              control={control}
+              label="Body (English) *"
+              placeholder="Write the post…"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <CustomTextEditor
+              name="bodyAr"
+              control={control}
+              label="Body (Arabic)"
+              dir="rtl"
+              placeholder="اكتب المقال…"
+            />
+          </div>
           <div className="sm:col-span-2">
             <div className="mb-2.5 text-[13px] text-mocha">Cover photo</div>
             <Controller
@@ -139,7 +144,7 @@ export function BlogForm() {
             disabled={isSubmitting}
             sx={{ px: 3.5, py: 1.5 }}
           >
-            Publish post
+            {editing ? "Save changes" : "Publish post"}
           </Button>
           <Button
             component={Link}

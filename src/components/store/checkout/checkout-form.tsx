@@ -10,7 +10,13 @@ import type { CheckoutFormValues } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import { LocationPicker } from "./location-picker";
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
+function Card({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="rounded-3xl border border-line bg-paper p-7.5">
       <div className="mb-4.5 font-display text-[22px] font-semibold">
@@ -26,7 +32,10 @@ interface CheckoutFormProps {
   onLocationChange: (location: OrderLocation | null) => void;
 }
 
-export function CheckoutForm({ location, onLocationChange }: CheckoutFormProps) {
+export function CheckoutForm({
+  location,
+  onLocationChange,
+}: CheckoutFormProps) {
   const { t } = useDictionary();
   const {
     register,
@@ -38,7 +47,7 @@ export function CheckoutForm({ location, onLocationChange }: CheckoutFormProps) 
 
   const payOptions = [
     { id: "cod", label: t.payCodLabel, desc: t.payCodDesc },
-    { id: "card", label: t.payCardLabel, desc: t.payCardDesc },
+    // { id: "card", label: t.payCardLabel, desc: t.payCardDesc },
   ] as const;
 
   return (

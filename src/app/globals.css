@@ -65,3 +65,77 @@ body {
 [dir="rtl"] .kd-marquee {
   direction: ltr;
 }
+
+/* Rendered rich-text (TinyMCE HTML) from products/posts. Restores the
+   spacing and list styling that Tailwind's preflight resets. */
+.rich-content :where(p) {
+  margin-bottom: 1.1em;
+}
+.rich-content :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 1.4em 0 0.5em;
+}
+.rich-content :where(h1) {
+  font-size: 1.9em;
+}
+.rich-content :where(h2) {
+  font-size: 1.55em;
+}
+.rich-content :where(h3) {
+  font-size: 1.3em;
+}
+.rich-content :where(ul, ol) {
+  margin: 0 0 1.1em;
+  padding-inline-start: 1.5em;
+}
+.rich-content :where(ul) {
+  list-style: disc;
+}
+.rich-content :where(ol) {
+  list-style: decimal;
+}
+.rich-content :where(li) {
+  margin-bottom: 0.4em;
+}
+.rich-content :where(a) {
+  color: var(--color-rust);
+  text-decoration: underline;
+}
+.rich-content :where(strong, b) {
+  font-weight: 600;
+}
+.rich-content :where(em, i) {
+  font-style: italic;
+}
+.rich-content :where(u) {
+  text-decoration: underline;
+}
+.rich-content :where(blockquote) {
+  margin: 0 0 1.1em;
+  padding-inline-start: 1em;
+  border-inline-start: 3px solid var(--color-line-warm);
+  color: var(--color-mocha);
+  font-style: italic;
+}
+.rich-content :where(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 0.6em 0;
+}
+.rich-content :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.1em;
+}
+.rich-content :where(th, td) {
+  border: 1px solid var(--color-line);
+  padding: 0.5em 0.7em;
+  text-align: start;
+}
+.rich-content > :last-child,
+.rich-content > :last-child :where(p, ul, ol):last-child {
+  margin-bottom: 0;
+}

@@ -3,6 +3,7 @@ import { handleApiError } from "@/lib/api-helpers";
 import { postBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { toPostDto } from "@/lib/serializers";
+import { stripHtml } from "@/lib/utils";
 
 export async function GET() {
   try {
@@ -23,8 +24,8 @@ export async function POST(request: Request) {
       data: {
         ...body,
         parasAr,
-        excerptEn: body.parasEn.join(" ").slice(0, 110),
-        excerptAr: parasAr.join(" ").slice(0, 110),
+        excerptEn: stripHtml(body.parasEn.join(" ")).slice(0, 110),
+        excerptAr: stripHtml(parasAr.join(" ")).slice(0, 110),
         builtin: false,
       },
     });

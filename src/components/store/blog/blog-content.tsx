@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { PostCard } from "@/components/store/post-card";
 import { Kicker } from "@/components/ui/kicker";
 import { useDictionary } from "@/hooks/use-dictionary";
@@ -20,7 +21,15 @@ export function BlogContent() {
       </p>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(290px,1fr))] gap-5.5">
         {posts.map((post) => (
-          <PostCard key={post.id} post={post} showReadMore />
+          <div key={post.id} className="relative">
+            <Link
+              href={`/admin/blog/${post.id}/edit`}
+              className="absolute right-3 top-3 z-10 rounded-full bg-ink/85 px-3.5 py-1.5 text-xs font-medium text-cream backdrop-blur-sm transition-colors hover:bg-ink"
+            >
+              Edit
+            </Link>
+            <PostCard post={post} showReadMore />
+          </div>
         ))}
       </div>
     </main>

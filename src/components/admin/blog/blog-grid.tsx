@@ -62,20 +62,26 @@ export function BlogGrid() {
               <div className="font-display text-lg font-semibold leading-[1.3]">
                 {post.title.en}
               </div>
-              <div className="mt-auto pt-2">
-                {post.builtin ? (
-                  <span className="text-xs text-[#B9AC9A]">Built-in post</span>
-                ) : (
-                  <Button
-                    size="small"
-                    variant="outlined"
-                    color="error"
-                    sx={{ borderColor: "#E0D5C5" }}
-                    onClick={() => handleDelete(post.id)}
-                  >
-                    Delete
-                  </Button>
-                )}
+              <div className="mt-auto flex items-center gap-1.5 pt-2">
+                <Button
+                  component={Link}
+                  href={`/admin/blog/${post.id}/edit`}
+                  size="small"
+                  variant="contained"
+                  disableElevation
+                  sx={{ px: 2 }}
+                >
+                  Edit
+                </Button>
+                <Button
+                  size="small"
+                  variant="outlined"
+                  color="error"
+                  sx={{ borderColor: "#E0D5C5" }}
+                  onClick={() => handleDelete(post.id)}
+                >
+                  Delete
+                </Button>
               </div>
             </div>
           </div>

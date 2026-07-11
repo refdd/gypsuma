@@ -2,7 +2,11 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import { BUILTIN_CATEGORIES, BUILTIN_PRODUCTS } from "../src/lib/data/products";
+import {
+  BUILTIN_CATEGORIES,
+  BUILTIN_PRODUCTS,
+  FEATURED_IDS,
+} from "../src/lib/data/products";
 import { BUILTIN_POSTS } from "../src/lib/data/posts";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
@@ -32,6 +36,7 @@ async function main() {
       categoryId: p.cat,
       price: p.price,
       customizable: p.customizable,
+      isFeatured: FEATURED_IDS.includes(p.id),
       builtin: true,
     };
     await prisma.product.upsert({
@@ -56,6 +61,10 @@ async function main() {
       img: b.img,
       builtin: true,
     };
+    // If the admin has edited this post (builtin flipped to false), leave it
+    // alone so their changes survive a re-seed. Otherwise refresh/create it.
+    const existing = await prisma.post.findUnique({ where: { id: b.id } });
+    if (existing && !existing.builtin) continue;
     await prisma.post.upsert({
       where: { id: b.id },
       update: data,

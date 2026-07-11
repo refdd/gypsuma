@@ -4,6 +4,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllPosts } from "@/hooks/use-products";
+import { looksLikeHtml } from "@/lib/utils";
 
 export function PostDetail({ postId }: { postId: string }) {
   const { lang, t } = useDictionary();
@@ -36,15 +37,16 @@ export function PostDetail({ postId }: { postId: string }) {
         className="mt-8 block aspect-video w-full rounded-3xl bg-linen object-cover"
       />
 
-      <div className="mt-9">
-        {post.paras[lang].map((para, i) => (
-          <p
-            key={i}
-            className="mb-5.5 text-pretty text-[17px] leading-[1.9] text-ink-soft"
-          >
-            {para}
-          </p>
-        ))}
+      <div className="rich-content mt-9 text-[17px] leading-[1.9] text-ink-soft">
+        {post.paras[lang].map((para, i) =>
+          looksLikeHtml(para) ? (
+            <div key={i} dangerouslySetInnerHTML={{ __html: para }} />
+          ) : (
+            <p key={i} className="mb-5.5 text-pretty">
+              {para}
+            </p>
+          ),
+        )}
       </div>
 
       <div className="mt-12.5 rounded-[22px] border border-line-soft bg-paper/60 p-7.5 text-center">

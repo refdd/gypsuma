@@ -33,6 +33,7 @@ export function toProductDto(
     },
     price: row.price,
     customizable: row.customizable,
+    isFeatured: row.isFeatured,
     builtin: row.builtin,
     badge: row.badgeEn
       ? { en: row.badgeEn, ar: row.badgeAr ?? row.badgeEn }

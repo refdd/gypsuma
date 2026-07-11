@@ -5,15 +5,13 @@ import { FadeIn } from "@/components/store/fade-in";
 import { ProductCard } from "@/components/store/product-card";
 import { Kicker } from "@/components/ui/kicker";
 import { useDictionary } from "@/hooks/use-dictionary";
-import { useAllProducts } from "@/hooks/use-products";
-import { FEATURED_IDS } from "@/lib/data/products";
+import { useFeaturedProducts } from "@/hooks/use-products";
 
 export function FeaturedSection() {
   const { t } = useDictionary();
-  const products = useAllProducts();
-  const featured = FEATURED_IDS.map((id) =>
-    products.find((p) => p.id === id),
-  ).filter((p) => p !== undefined);
+  const featured = useFeaturedProducts();
+
+  if (featured.length === 0) return null;
 
   return (
     <section className="mx-auto max-w-[1240px] px-6 pb-7.5 pt-24">

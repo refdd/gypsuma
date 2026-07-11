@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts } from "@/hooks/use-products";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, looksLikeHtml } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 import { useToastStore } from "@/stores/toast-store";
 
@@ -79,9 +79,16 @@ export function ProductDetail({ productId }: { productId: string }) {
           <div className="mt-4.5 text-[26px] font-semibold text-clay">
             {formatPrice(product.price, lang)}
           </div>
-          <p className="mt-4.5 text-pretty leading-[1.8] text-coffee">
-            {product.desc[lang]}
-          </p>
+          {looksLikeHtml(product.desc[lang]) ? (
+            <div
+              className="rich-content mt-4.5 leading-[1.8] text-coffee"
+              dangerouslySetInnerHTML={{ __html: product.desc[lang] }}
+            />
+          ) : (
+            <p className="mt-4.5 text-pretty leading-[1.8] text-coffee">
+              {product.desc[lang]}
+            </p>
+          )}
 
           {product.customizable && (
             <div className="mt-6">

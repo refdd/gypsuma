@@ -26,6 +26,8 @@ export interface Product {
   price: number;
   /** Buyer can enter a name to cast on the piece. */
   customizable: boolean;
+  /** Highlighted in the homepage "Most loved pieces" section. */
+  isFeatured: boolean;
   badge: Localized | null;
   name: Localized;
   desc: Localized;

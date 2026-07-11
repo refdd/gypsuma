@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { handleApiError, jsonError } from "@/lib/api-helpers";
+import { postBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { toPostDto } from "@/lib/serializers";
+import { stripHtml } from "@/lib/utils";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -16,12 +18,36 @@ export async function GET(_request: Request, { params }: Context) {
   }
 }
 
+export async function PUT(request: Request, { params }: Context) {
+  try {
+    const { id } = await params;
+    const existing = await prisma.post.findUnique({ where: { id } });
+    if (!existing) return jsonError("Post not found.", 404);
+
+    const body = postBodySchema.parse(await request.json());
+    const parasAr = body.parasAr.length > 0 ? body.parasAr : body.parasEn;
+    const post = await prisma.post.update({
+      where: { id },
+      data: {
+        ...body,
+        parasAr,
+        excerptEn: stripHtml(body.parasEn.join(" ")).slice(0, 110),
+        excerptAr: stripHtml(parasAr.join(" ")).slice(0, 110),
+        // Editing a seeded post takes ownership so a re-seed won't overwrite it.
+        builtin: false,
+      },
+    });
+    return NextResponse.json(toPostDto(post));
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
 export async function DELETE(_request: Request, { params }: Context) {
   try {
     const { id } = await params;
     const existing = await prisma.post.findUnique({ where: { id } });
     if (!existing) return jsonError("Post not found.", 404);
-    if (existing.builtin) return jsonError("Built-in posts cannot be deleted.", 403);
 
     await prisma.post.delete({ where: { id } });
     return NextResponse.json({ ok: true });

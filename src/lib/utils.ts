@@ -29,3 +29,29 @@ export function todayLabel(options: Intl.DateTimeFormatOptions): string {
     options,
   );
 }
+
+/** Rich-text fields store HTML; use this for plain-text contexts (SEO, meta). */
+export function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** True when a stored string contains HTML markup (vs legacy plain text). */
+export function looksLikeHtml(value: string): boolean {
+  return /<\/?[a-z][\s\S]*>/i.test(value);
+}
+
+/** Rebuild editor HTML from stored paragraphs, wrapping legacy plain text. */
+export function parasToHtml(paras: string[]): string {
+  return paras
+    .map((para) => (looksLikeHtml(para) ? para : `<p>${para}</p>`))
+    .join("");
+}

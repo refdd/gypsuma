@@ -49,6 +49,8 @@ model Product {
   category     Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   price        Int
   customizable Boolean     @default(false)
+  /// Shown in the "Most loved pieces" section on the homepage.
+  isFeatured   Boolean     @default(false)
   /// Per-product spec rows shown on the detail page (empty = use site default).
   materialEn   String      @default("")
   materialAr   String      @default("")

@@ -19,6 +19,7 @@ export const productBodySchema = z.object({
   descAr: z.string().trim().default(""),
   img: z.string().min(1, "Pick a product photo."),
   customizable: z.boolean().default(false),
+  isFeatured: z.boolean().default(false),
   materialEn: z.string().trim().default(""),
   materialAr: z.string().trim().default(""),
   finishEn: z.string().trim().default(""),
