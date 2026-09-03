@@ -19,7 +19,8 @@ export interface ProductSpecs {
 }
 
 export interface Product {
-  id: string;
+  /** Unique, URL-safe identifier — used in every route and lookup instead of the DB id. */
+  slug: string;
   img: string;
   categoryId: string;
   category: { id: string; name: Localized };
@@ -36,7 +37,8 @@ export interface Product {
 }
 
 export interface Post {
-  id: string;
+  /** Unique, URL-safe identifier — used in every route and lookup instead of the DB id. */
+  slug: string;
   img: string;
   tag: Localized;
   date: Localized;
@@ -47,7 +49,7 @@ export interface Post {
 }
 
 export interface CartItem {
-  productId: string;
+  productSlug: string;
   qty: number;
   /** Personalization note (name to cast). */
   note: string;

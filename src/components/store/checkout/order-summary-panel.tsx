@@ -29,7 +29,7 @@ export function OrderSummaryPanel({
 
       <div className="flex max-h-[260px] flex-col gap-3 overflow-auto">
         {items.map((item, index) => {
-          const product = products.find((p) => p.id === item.productId);
+          const product = products.find((p) => p.slug === item.productSlug);
           if (!product) return null;
           return (
             <div key={index} className="flex items-center gap-3">

@@ -3,8 +3,8 @@ import { EditBlogContent } from "@/components/admin/blog/edit-blog-content";
 export default async function AdminEditBlogPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { id } = await params;
-  return <EditBlogContent postId={id} />;
+  const { slug } = await params;
+  return <EditBlogContent postSlug={slug} />;
 }

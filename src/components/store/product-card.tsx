@@ -15,13 +15,13 @@ export function ProductCard({ product }: { product: Product }) {
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem(product.id);
+    addItem(product.slug);
     showToast(t.added);
   };
 
   return (
     <Link
-      href={`/product/${product.id}`}
+      href={`/product/${product.slug}`}
       className="group flex flex-col overflow-hidden rounded-[22px] border border-line bg-paper text-start transition-all duration-350 hover:-translate-y-[5px] hover:shadow-[0_24px_48px_rgba(34,30,26,0.10)]"
     >
       <div className="relative aspect-square overflow-hidden bg-linen">

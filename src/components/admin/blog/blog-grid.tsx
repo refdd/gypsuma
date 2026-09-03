@@ -12,9 +12,9 @@ export function BlogGrid() {
   const posts = useAllPosts();
   const showToast = useToastStore((state) => state.showToast);
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (slug: string) => {
     try {
-      await apiSend(`/api/posts/${id}`, "DELETE");
+      await apiSend(`/api/posts/${slug}`, "DELETE");
       await mutate("/api/posts");
       showToast("Post deleted");
     } catch (error) {
@@ -40,7 +40,7 @@ export function BlogGrid() {
       <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4">
         {posts.map((post) => (
           <div
-            key={post.id}
+            key={post.slug}
             className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-paper"
           >
             <div className="aspect-video overflow-hidden bg-linen">
@@ -65,7 +65,7 @@ export function BlogGrid() {
               <div className="mt-auto flex items-center gap-1.5 pt-2">
                 <Button
                   component={Link}
-                  href={`/admin/blog/${post.id}/edit`}
+                  href={`/admin/blog/${post.slug}/edit`}
                   size="small"
                   variant="contained"
                   disableElevation
@@ -78,7 +78,7 @@ export function BlogGrid() {
                   variant="outlined"
                   color="error"
                   sx={{ borderColor: "#E0D5C5" }}
-                  onClick={() => handleDelete(post.id)}
+                  onClick={() => handleDelete(post.slug)}
                 >
                   Delete
                 </Button>

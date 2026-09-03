@@ -37,9 +37,9 @@ npm run dev             # http://localhost:3000
 | GET / POST           | `/api/categories`    | list / create categories               |
 | GET / PUT / DELETE   | `/api/categories/[id]` | delete blocked while products exist  |
 | GET / POST           | `/api/products`      | list catalog / create custom product   |
-| GET / PUT / DELETE   | `/api/products/[id]` | built-in products are read-only        |
+| GET / PUT / DELETE   | `/api/products/[slug]` | built-in products are read-only        |
 | GET / POST           | `/api/posts`         | list posts / publish post              |
-| GET / DELETE         | `/api/posts/[id]`    | built-in posts are read-only           |
+| GET / DELETE         | `/api/posts/[slug]`    | built-in posts are read-only           |
 | GET / POST           | `/api/orders`        | totals & promo computed server-side    |
 | GET / PATCH          | `/api/orders/[no]`   | PATCH `{ status }` for the workflow    |
 
@@ -49,11 +49,11 @@ password `gypsuma-admin`) for admin login at `/admin/login`.
 ## Routes
 
 **Storefront** — `/`, `/shop` (`?cat=names|vases|sets|custom`),
-`/product/[id]`, `/cart`, `/checkout`, `/success`, `/blog`, `/blog/[id]`,
+`/product/[slug]`, `/cart`, `/checkout`, `/success`, `/blog`, `/blog/[slug]`,
 `/about`, `/contact`, `/terms`, `/privacy`
 
 **Admin** — `/admin/login`, `/admin` (dashboard), `/admin/products`, `/admin/products/new`,
-`/admin/products/[id]/edit`, `/admin/orders`, `/admin/blog`, `/admin/blog/new`
+`/admin/products/[slug]/edit`, `/admin/orders`, `/admin/blog`, `/admin/blog/new`
 
 ## How it fits together
 

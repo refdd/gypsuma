@@ -6,7 +6,7 @@ import type { CartItem } from "@/lib/types";
 interface CartState {
   items: CartItem[];
   promoApplied: boolean;
-  addItem: (productId: string, qty?: number, note?: string) => void;
+  addItem: (productSlug: string, qty?: number, note?: string) => void;
   incItem: (index: number) => void;
   decItem: (index: number) => void;
   removeItem: (index: number) => void;
@@ -14,20 +14,26 @@ interface CartState {
   clear: () => void;
 }
 
+/**
+ * Bump when the persisted shape changes. v1: cart lines reference products by
+ * `productSlug` instead of the old DB `productId`.
+ */
+const CART_VERSION = 1;
+
 export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       items: [],
       promoApplied: false,
 
-      addItem: (productId, qty = 1, note = "") =>
+      addItem: (productSlug, qty = 1, note = "") =>
         set((state) => {
           const items = [...state.items];
           const existing = items.find(
-            (item) => item.productId === productId && item.note === note,
+            (item) => item.productSlug === productSlug && item.note === note,
           );
           if (existing) existing.qty += qty;
-          else items.push({ productId, qty, note });
+          else items.push({ productSlug, qty, note });
           return { items };
         }),
 
@@ -58,6 +64,18 @@ export const useCartStore = create<CartState>()(
 
       clear: () => set({ items: [], promoApplied: false }),
     }),
-    { name: "gypsuma-cart", skipHydration: true },
+    {
+      name: "gypsuma-cart",
+      skipHydration: true,
+      version: CART_VERSION,
+      // Older carts stored product ids, which no longer resolve — start fresh.
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as Partial<CartState>;
+        if (version < CART_VERSION) {
+          return { ...state, items: [], promoApplied: false } as CartState;
+        }
+        return state as CartState;
+      },
+    },
   ),
 );

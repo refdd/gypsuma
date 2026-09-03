@@ -3,8 +3,8 @@ import { EditProductContent } from "@/components/admin/products/edit-product-con
 export default async function AdminEditProductPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { id } = await params;
-  return <EditProductContent productId={id} />;
+  const { slug } = await params;
+  return <EditProductContent productSlug={slug} />;
 }

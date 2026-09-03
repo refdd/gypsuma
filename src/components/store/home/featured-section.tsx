@@ -31,7 +31,7 @@ export function FeaturedSection() {
       </FadeIn>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5.5">
         {featured.map((product, i) => (
-          <FadeIn key={product.id} delay={i * 0.08}>
+          <FadeIn key={product.slug} delay={i * 0.08}>
             <ProductCard product={product} />
           </FadeIn>
         ))}

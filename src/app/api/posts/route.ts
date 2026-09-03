@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { handleApiError } from "@/lib/api-helpers";
+import { handleApiError, jsonError } from "@/lib/api-helpers";
 import { postBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { toPostDto } from "@/lib/serializers";
@@ -19,6 +19,13 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = postBodySchema.parse(await request.json());
+
+    const clash = await prisma.post.findUnique({
+      where: { slug: body.slug },
+      select: { id: true },
+    });
+    if (clash) return jsonError("This slug is already in use. Pick another one.", 409);
+
     const parasAr = body.parasAr.length > 0 ? body.parasAr : body.parasEn;
     const post = await prisma.post.create({
       data: {

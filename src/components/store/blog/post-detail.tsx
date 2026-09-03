@@ -6,10 +6,10 @@ import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllPosts } from "@/hooks/use-products";
 import { looksLikeHtml } from "@/lib/utils";
 
-export function PostDetail({ postId }: { postId: string }) {
+export function PostDetail({ postSlug }: { postSlug: string }) {
   const { lang, t } = useDictionary();
   const posts = useAllPosts();
-  const post = posts.find((p) => p.id === postId) ?? posts[0];
+  const post = posts.find((p) => p.slug === postSlug) ?? posts[0];
 
   // Posts still loading — render nothing yet.
   if (!post) return <main className="min-h-[60vh]" />;

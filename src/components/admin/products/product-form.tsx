@@ -1,10 +1,10 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -16,6 +16,7 @@ import { CustomTextEditor } from "@/components/admin/custom-text-editor";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { useCategories } from "@/hooks/use-products";
 import { apiSend } from "@/lib/api-client";
+import { SLUG_HINT, slugify } from "@/lib/slug";
 import { productFormSchema, type ProductFormValues } from "@/lib/validation";
 import type { Product } from "@/lib/types";
 import { useToastStore } from "@/stores/toast-store";
@@ -73,10 +74,12 @@ export function ProductForm({ product }: ProductFormProps) {
     register,
     control,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
     defaultValues: {
+      slug: product?.slug ?? "",
       nameEn: product?.name.en ?? "",
       nameAr: product?.name.ar ?? "",
       price: product?.price,
@@ -97,8 +100,19 @@ export function ProductForm({ product }: ProductFormProps) {
     },
   });
 
+  // Auto-fill the slug from the English name until the admin types their own.
+  // Editing an existing product keeps its slug unless changed on purpose.
+  const [slugTouched, setSlugTouched] = useState(editing);
+  const nameEn = useWatch({ control, name: "nameEn" });
+  const slugValue = useWatch({ control, name: "slug" });
+  useEffect(() => {
+    if (slugTouched) return;
+    setValue("slug", slugify(nameEn ?? ""), { shouldDirty: true });
+  }, [nameEn, slugTouched, setValue]);
+
   const onSubmit = async (values: ProductFormValues) => {
     const body = {
+      slug: values.slug,
       nameEn: values.nameEn,
       nameAr: values.nameAr ?? "",
       price: values.price,
@@ -119,7 +133,7 @@ export function ProductForm({ product }: ProductFormProps) {
     };
     try {
       if (editing && product) {
-        await apiSend(`/api/products/${product.id}`, "PUT", body);
+        await apiSend(`/api/products/${product.slug}`, "PUT", body);
         showToast("Product updated ✓");
       } else {
         await apiSend("/api/products", "POST", body);
@@ -160,6 +174,27 @@ export function ProductForm({ product }: ProductFormProps) {
             slotProps={{ htmlInput: { dir: "rtl" } }}
             {...register("nameAr")}
           />
+          <div className="sm:col-span-2">
+            <TextField
+              fullWidth
+              label="Slug (URL) *"
+              placeholder="heart-name-tray"
+              error={Boolean(errors.slug)}
+              helperText={
+                errors.slug?.message ??
+                `${SLUG_HINT} Page: /product/${slugValue || "…"}`
+              }
+              slotProps={{
+                htmlInput: { autoCapitalize: "off", spellCheck: false },
+              }}
+              {...register("slug", {
+                onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                  // An emptied field hands control back to the auto-fill.
+                  setSlugTouched(e.target.value.trim().length > 0);
+                },
+              })}
+            />
+          </div>
           <TextField
             label="Price (EGP) *"
             placeholder="950"

@@ -1,6 +1,16 @@
 import { z } from "zod";
 import type { Dictionary } from "@/lib/i18n";
 import { egyptPhoneField } from "@/lib/phone";
+import { SLUG_HINT, SLUG_MAX_LENGTH, SLUG_PATTERN } from "@/lib/slug";
+
+/** Admin form slug field — required, mirrors the API rule. */
+const slugFormField = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(1, "Slug is required.")
+  .max(SLUG_MAX_LENGTH, `Slug must be at most ${SLUG_MAX_LENGTH} characters.`)
+  .regex(SLUG_PATTERN, SLUG_HINT);
 
 export function buildCheckoutSchema(t: Dictionary) {
   return z
@@ -60,6 +70,7 @@ export function buildContactSchema(t: Dictionary) {
 export type ContactFormValues = z.infer<ReturnType<typeof buildContactSchema>>;
 
 export const productFormSchema = z.object({
+  slug: slugFormField,
   nameEn: z.string().trim().min(1, "English name is required."),
   nameAr: z.string().trim().optional(),
   price: z
@@ -84,6 +95,7 @@ export const productFormSchema = z.object({
 export type ProductFormValues = z.infer<typeof productFormSchema>;
 
 export const blogFormSchema = z.object({
+  slug: slugFormField,
   titleEn: z.string().trim().min(1, "English title is required."),
   titleAr: z.string().trim().optional(),
   tag: z.string().trim().optional(),

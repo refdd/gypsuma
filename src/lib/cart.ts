@@ -18,7 +18,7 @@ export function computeCartTotals(
   promoApplied: boolean,
 ): CartTotals {
   const subtotal = items.reduce((sum, item) => {
-    const product = products.find((p) => p.id === item.productId);
+    const product = products.find((p) => p.slug === item.productSlug);
     return sum + (product ? product.price * item.qty : 0);
   }, 0);
   const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;

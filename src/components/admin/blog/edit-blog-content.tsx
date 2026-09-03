@@ -6,9 +6,9 @@ import { fetcher } from "@/lib/api-client";
 import type { Post } from "@/lib/types";
 import { BlogForm } from "./blog-form";
 
-export function EditBlogContent({ postId }: { postId: string }) {
+export function EditBlogContent({ postSlug }: { postSlug: string }) {
   const { data: post, error, isLoading } = useSWR<Post>(
-    `/api/posts/${postId}`,
+    `/api/posts/${postSlug}`,
     fetcher,
   );
 
@@ -30,5 +30,5 @@ export function EditBlogContent({ postId }: { postId: string }) {
     );
   }
 
-  return <BlogForm key={post.id} post={post} />;
+  return <BlogForm key={post.slug} post={post} />;
 }

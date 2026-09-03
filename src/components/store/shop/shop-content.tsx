@@ -68,7 +68,7 @@ export function ShopContent() {
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5.5">
         {list.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.slug} product={product} />
         ))}
       </div>
     </main>

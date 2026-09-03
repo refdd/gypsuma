@@ -31,12 +31,13 @@ export async function POST(request: Request) {
 
     // Prices and totals are computed server-side from the catalog.
     const products = await prisma.product.findMany({
-      where: { id: { in: body.items.map((item) => item.productId) } },
+      where: { slug: { in: body.items.map((item) => item.productSlug) } },
     });
     const items = body.items.map((item) => {
-      const product = products.find((p) => p.id === item.productId);
-      if (!product) throw new Error(`Unknown product ${item.productId}`);
+      const product = products.find((p) => p.slug === item.productSlug);
+      if (!product) throw new Error(`Unknown product ${item.productSlug}`);
       return {
+        // OrderItem keeps the DB relation; the slug is only the public handle.
         productId: product.id,
         name: product.nameEn,
         price: product.price,

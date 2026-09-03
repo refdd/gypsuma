@@ -12,7 +12,7 @@ import { formatPrice, looksLikeHtml } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 import { useToastStore } from "@/stores/toast-store";
 
-export function ProductDetail({ productId }: { productId: string }) {
+export function ProductDetail({ productSlug }: { productSlug: string }) {
   const { lang, t } = useDictionary();
   const products = useAllProducts();
   const addItem = useCartStore((state) => state.addItem);
@@ -20,13 +20,15 @@ export function ProductDetail({ productId }: { productId: string }) {
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
   const product =
-    products.find((p) => p.id === productId) ?? products[6] ?? products[0];
+    products.find((p) => p.slug === productSlug) ?? products[6] ?? products[0];
 
   // Catalog still loading (or genuinely empty) — render nothing yet.
   if (!product) return <main className="min-h-[60vh]" />;
 
   const related = products
-    .filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
+    .filter(
+      (p) => p.categoryId === product.categoryId && p.slug !== product.slug,
+    )
     .slice(0, 4);
 
   // Spec rows: use the product's own value, falling back to the site default.
@@ -42,7 +44,7 @@ export function ProductDetail({ productId }: { productId: string }) {
   }));
 
   const handleAdd = () => {
-    addItem(product.id, qty, product.customizable ? note.trim() : "");
+    addItem(product.slug, qty, product.customizable ? note.trim() : "");
     showToast(t.added);
   };
 
@@ -146,7 +148,7 @@ export function ProductDetail({ productId }: { productId: string }) {
           </h2>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5.5">
             {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
         </div>

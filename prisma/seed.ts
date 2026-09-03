@@ -8,6 +8,7 @@ import {
   FEATURED_IDS,
 } from "../src/lib/data/products";
 import { BUILTIN_POSTS } from "../src/lib/data/posts";
+import { slugify } from "../src/lib/slug";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -26,6 +27,8 @@ async function main() {
 
   for (const p of BUILTIN_PRODUCTS) {
     const data = {
+      // Same rule as scripts/migrate-slugs.ts so seeded rows match migrated ones.
+      slug: slugify(p.name.en),
       nameEn: p.name.en,
       nameAr: p.name.ar,
       descEn: p.desc.en,
@@ -48,6 +51,7 @@ async function main() {
 
   for (const b of BUILTIN_POSTS) {
     const data = {
+      slug: slugify(b.title.en),
       titleEn: b.title.en,
       titleAr: b.title.ar,
       tagEn: b.tag.en,

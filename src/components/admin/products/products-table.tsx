@@ -21,9 +21,9 @@ export function ProductsTable() {
   const products = useAllProducts();
   const showToast = useToastStore((state) => state.showToast);
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (slug: string) => {
     try {
-      await apiSend(`/api/products/${id}`, "DELETE");
+      await apiSend(`/api/products/${slug}`, "DELETE");
       await mutate("/api/products");
       showToast("Product deleted");
     } catch (error) {
@@ -60,7 +60,7 @@ export function ProductsTable() {
           </TableHead>
           <TableBody>
             {products.map((product) => (
-              <TableRow key={product.id} hover>
+              <TableRow key={product.slug} hover>
                 <TableCell>
                   <img
                     src={product.img}
@@ -75,6 +75,7 @@ export function ProductsTable() {
                   <div dir="rtl" className="text-start text-[12.5px] text-taupe">
                     {product.name.ar}
                   </div>
+                  <div className="text-[12px] text-[#B9AC9A]">/{product.slug}</div>
                 </TableCell>
                 <TableCell sx={{ color: "#5B5247" }}>
                   {product.category.name.en}
@@ -112,7 +113,7 @@ export function ProductsTable() {
                           "&:hover": { bgcolor: "#E2D2BC" },
                         }}
                         onClick={() =>
-                          router.push(`/admin/products/${product.id}/edit`)
+                          router.push(`/admin/products/${product.slug}/edit`)
                         }
                       >
                         Edit
@@ -122,7 +123,7 @@ export function ProductsTable() {
                         variant="outlined"
                         color="error"
                         sx={{ borderColor: "#E0D5C5" }}
-                        onClick={() => handleDelete(product.id)}
+                        onClick={() => handleDelete(product.slug)}
                       >
                         Del
                       </Button>

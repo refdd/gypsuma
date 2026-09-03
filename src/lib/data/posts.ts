@@ -1,6 +1,9 @@
 import type { Post } from "@/lib/types";
 
-export const BUILTIN_POSTS: Post[] = [
+/** Seed-only shape — keyed by a stable id; the slug is derived from the English title. */
+export type SeedPost = Omit<Post, "slug"> & { id: string };
+
+export const BUILTIN_POSTS: SeedPost[] = [
   {
     id: "b1",
     img: "/images/p11.png",

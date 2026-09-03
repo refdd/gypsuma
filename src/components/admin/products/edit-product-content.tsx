@@ -6,9 +6,9 @@ import { fetcher } from "@/lib/api-client";
 import type { Product } from "@/lib/types";
 import { ProductForm } from "./product-form";
 
-export function EditProductContent({ productId }: { productId: string }) {
+export function EditProductContent({ productSlug }: { productSlug: string }) {
   const { data: product, error, isLoading } = useSWR<Product>(
-    `/api/products/${productId}`,
+    `/api/products/${productSlug}`,
     fetcher,
   );
 
@@ -30,5 +30,5 @@ export function EditProductContent({ productId }: { productId: string }) {
     );
   }
 
-  return <ProductForm key={product.id} product={product} />;
+  return <ProductForm key={product.slug} product={product} />;
 }

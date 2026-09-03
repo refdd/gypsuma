@@ -25,17 +25,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let postRoutes: MetadataRoute.Sitemap = [];
   try {
     const [products, posts] = await Promise.all([
-      prisma.product.findMany({ select: { id: true, updatedAt: true } }),
-      prisma.post.findMany({ select: { id: true, updatedAt: true } }),
+      prisma.product.findMany({ select: { slug: true, updatedAt: true } }),
+      prisma.post.findMany({ select: { slug: true, updatedAt: true } }),
     ]);
     productRoutes = products.map((p) => ({
-      url: `${SITE_URL}/product/${p.id}`,
+      url: `${SITE_URL}/product/${p.slug}`,
       lastModified: p.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     }));
     postRoutes = posts.map((p) => ({
-      url: `${SITE_URL}/blog/${p.id}`,
+      url: `${SITE_URL}/blog/${p.slug}`,
       lastModified: p.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.6,

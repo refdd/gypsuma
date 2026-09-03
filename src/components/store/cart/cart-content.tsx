@@ -35,11 +35,13 @@ export function CartContent() {
         <div className="mt-9.5 grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-start gap-10">
           <div className="flex flex-col gap-3.5">
             {items.map((item, index) => {
-              const product = products.find((p) => p.id === item.productId);
+              const product = products.find(
+                (p) => p.slug === item.productSlug,
+              );
               if (!product) return null;
               return (
                 <CartItemRow
-                  key={`${item.productId}-${item.note}-${index}`}
+                  key={`${item.productSlug}-${item.note}-${index}`}
                   item={item}
                   index={index}
                   product={product}

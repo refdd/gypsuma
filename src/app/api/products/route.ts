@@ -24,6 +24,12 @@ export async function POST(request: Request) {
     });
     if (!category) return jsonError("Unknown category.", 400);
 
+    const clash = await prisma.product.findUnique({
+      where: { slug: body.slug },
+      select: { id: true },
+    });
+    if (clash) return jsonError("This slug is already in use. Pick another one.", 409);
+
     const product = await prisma.product.create({
       data: { ...body, builtin: false },
       include: { category: true },

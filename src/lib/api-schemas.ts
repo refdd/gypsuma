@@ -1,7 +1,17 @@
 import { z } from "zod";
 import { egyptPhoneField } from "@/lib/phone";
+import { SLUG_HINT, SLUG_MAX_LENGTH, SLUG_PATTERN } from "@/lib/slug";
 
 /** Request-body validation for the API route handlers (English messages). */
+
+/** Required on create and update — the public URL key for products and posts. */
+export const slugField = z
+  .string({ error: "Slug is required." })
+  .trim()
+  .toLowerCase()
+  .min(1, "Slug is required.")
+  .max(SLUG_MAX_LENGTH, `Slug must be at most ${SLUG_MAX_LENGTH} characters.`)
+  .regex(SLUG_PATTERN, SLUG_HINT);
 
 export const categoryBodySchema = z.object({
   nameEn: z.string().trim().min(1, "English name is required."),
@@ -11,6 +21,7 @@ export const categoryBodySchema = z.object({
 export type CategoryBody = z.infer<typeof categoryBodySchema>;
 
 export const productBodySchema = z.object({
+  slug: slugField,
   nameEn: z.string().trim().min(1, "English name is required."),
   nameAr: z.string().trim().default(""),
   price: z.number().int().positive("Enter a valid price."),
@@ -33,6 +44,7 @@ export const productBodySchema = z.object({
 export type ProductBody = z.infer<typeof productBodySchema>;
 
 export const postBodySchema = z.object({
+  slug: slugField,
   titleEn: z.string().trim().min(1, "English title is required."),
   titleAr: z.string().trim().default(""),
   tagEn: z.string().trim().default("News"),
@@ -72,7 +84,7 @@ export const orderBodySchema = z.object({
   items: z
     .array(
       z.object({
-        productId: z.string().min(1),
+        productSlug: z.string().min(1),
         qty: z.number().int().min(1).max(50),
         note: z.string().trim().default(""),
       }),

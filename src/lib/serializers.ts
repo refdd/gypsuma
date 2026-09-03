@@ -24,7 +24,7 @@ export function toProductDto(
   row: DbProduct & { category: DbCategory },
 ): Product {
   return {
-    id: row.id,
+    slug: row.slug,
     img: row.img,
     categoryId: row.categoryId,
     category: {
@@ -51,7 +51,7 @@ export function toProductDto(
 
 export function toPostDto(row: DbPost): Post {
   return {
-    id: row.id,
+    slug: row.slug,
     img: row.img,
     builtin: row.builtin,
     tag: { en: row.tagEn, ar: row.tagAr || row.tagEn },

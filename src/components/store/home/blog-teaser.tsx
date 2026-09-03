@@ -29,7 +29,7 @@ export function BlogTeaser() {
       </FadeIn>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5.5">
         {posts.map((post, i) => (
-          <FadeIn key={post.id} delay={i * 0.08}>
+          <FadeIn key={post.slug} delay={i * 0.08}>
             <PostCard post={post} />
           </FadeIn>
         ))}

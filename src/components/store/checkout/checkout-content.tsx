@@ -69,7 +69,7 @@ export function CheckoutContent() {
         },
         location,
         items: items.map((item) => ({
-          productId: item.productId,
+          productSlug: item.productSlug,
           qty: item.qty,
           note: item.note,
         })),

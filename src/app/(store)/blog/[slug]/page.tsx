@@ -1,24 +1,38 @@
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import { PostDetail } from "@/components/store/blog/post-detail";
 import { prisma } from "@/lib/db";
 import { toPostDto } from "@/lib/serializers";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ slug: string }> };
 
-const getPost = cache(async (id: string) => {
+const getPost = cache(async (slug: string) => {
   try {
-    const row = await prisma.post.findUnique({ where: { id } });
+    const row = await prisma.post.findUnique({ where: { slug } });
     return row ? toPostDto(row) : null;
   } catch {
     return null;
   }
 });
 
+/** Old links used the DB id — resolve it so they land on the slug URL. */
+const getLegacySlug = cache(async (id: string) => {
+  try {
+    const row = await prisma.post.findUnique({
+      where: { id },
+      select: { slug: true },
+    });
+    return row?.slug ?? null;
+  } catch {
+    return null;
+  }
+});
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const post = await getPost(id);
+  const { slug } = await params;
+  const post = await getPost(slug);
   if (!post) {
     return {
       title: "Post not found",
@@ -32,12 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords: [post.tag.en, post.title.en, post.title.ar, SITE_NAME],
-    alternates: { canonical: `/blog/${post.id}` },
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
       title: `${title} | ${SITE_NAME}`,
       description,
-      url: `/blog/${post.id}`,
+      url: `/blog/${post.slug}`,
       images: [{ url: post.img, alt: title }],
     },
     twitter: {
@@ -50,8 +64,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { id } = await params;
-  const post = await getPost(id);
+  const { slug } = await params;
+  const post = await getPost(slug);
+
+  if (!post) {
+    const legacySlug = await getLegacySlug(slug);
+    if (legacySlug) permanentRedirect(`/blog/${legacySlug}`);
+  }
 
   const jsonLd = post
     ? {
@@ -63,7 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
         image: post.img.startsWith("http")
           ? post.img
           : `${SITE_URL}${post.img}`,
-        url: `${SITE_URL}/blog/${post.id}`,
+        url: `${SITE_URL}/blog/${post.slug}`,
         author: { "@type": "Organization", name: SITE_NAME },
         publisher: { "@id": `${SITE_URL}/#organization` },
       }
@@ -77,7 +96,7 @@ export default async function BlogPostPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <PostDetail postId={id} />
+      <PostDetail postSlug={slug} />
     </>
   );
 }

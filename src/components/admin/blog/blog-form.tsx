@@ -1,15 +1,17 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import { mutate } from "swr";
 import { CustomTextEditor } from "@/components/admin/custom-text-editor";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { apiSend } from "@/lib/api-client";
+import { SLUG_HINT, slugify } from "@/lib/slug";
 import { blogFormSchema, type BlogFormValues } from "@/lib/validation";
 import type { Post } from "@/lib/types";
 import { parasToHtml, todayLabel } from "@/lib/utils";
@@ -29,10 +31,12 @@ export function BlogForm({ post }: BlogFormProps) {
     register,
     control,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<BlogFormValues>({
     resolver: zodResolver(blogFormSchema),
     defaultValues: {
+      slug: post?.slug ?? "",
       titleEn: post?.title.en ?? "",
       titleAr: post?.title.ar ?? "",
       tag: post?.tag.en ?? "",
@@ -43,11 +47,22 @@ export function BlogForm({ post }: BlogFormProps) {
     },
   });
 
+  // Auto-fill the slug from the English title until the admin types their own.
+  // Editing an existing post keeps its slug unless changed on purpose.
+  const [slugTouched, setSlugTouched] = useState(editing);
+  const titleEn = useWatch({ control, name: "titleEn" });
+  const slugValue = useWatch({ control, name: "slug" });
+  useEffect(() => {
+    if (slugTouched) return;
+    setValue("slug", slugify(titleEn ?? ""), { shouldDirty: true });
+  }, [titleEn, slugTouched, setValue]);
+
   const onSubmit = async (values: BlogFormValues) => {
     const date =
       values.date ||
       todayLabel({ month: "long", day: "numeric", year: "numeric" });
     const body = {
+      slug: values.slug,
       titleEn: values.titleEn,
       titleAr: values.titleAr ?? "",
       tagEn: values.tag || "News",
@@ -60,7 +75,7 @@ export function BlogForm({ post }: BlogFormProps) {
     };
     try {
       if (editing && post) {
-        await apiSend(`/api/posts/${post.id}`, "PUT", body);
+        await apiSend(`/api/posts/${post.slug}`, "PUT", body);
         showToast("Post updated ✓");
       } else {
         await apiSend("/api/posts", "POST", body);
@@ -101,6 +116,27 @@ export function BlogForm({ post }: BlogFormProps) {
             slotProps={{ htmlInput: { dir: "rtl" } }}
             {...register("titleAr")}
           />
+          <div className="sm:col-span-2">
+            <TextField
+              fullWidth
+              label="Slug (URL) *"
+              placeholder="our-new-collection"
+              error={Boolean(errors.slug)}
+              helperText={
+                errors.slug?.message ??
+                `${SLUG_HINT} Page: /blog/${slugValue || "…"}`
+              }
+              slotProps={{
+                htmlInput: { autoCapitalize: "off", spellCheck: false },
+              }}
+              {...register("slug", {
+                onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                  // An emptied field hands control back to the auto-fill.
+                  setSlugTouched(e.target.value.trim().length > 0);
+                },
+              })}
+            />
+          </div>
           <TextField label="Tag" placeholder="e.g. News" {...register("tag")} />
           <TextField
             label="Date label"
