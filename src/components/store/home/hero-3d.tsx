@@ -116,27 +116,27 @@ export function Hero3D({ side }: Hero3DProps) {
     key.shadow.camera.top = 6;
     key.shadow.camera.bottom = -6;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xe9cdb9, 0.55);
+    const rim = new THREE.DirectionalLight(0xe5c98e, 0.55);
     rim.position.set(-5, 3, -4);
     scene.add(rim);
 
     const matBlack = new THREE.MeshStandardMaterial({
-      map: makeSplatterTexture("#1d1b20", "#efe9df", 120, 2),
+      map: makeSplatterTexture("#242e52", "#f5f0e5", 120, 2),
       roughness: 0.24,
       metalness: 0.08,
     });
     const matCream = new THREE.MeshStandardMaterial({
-      map: makeSplatterTexture("#f1e9dc", "#b97a52", 90, 1.6),
+      map: makeSplatterTexture("#f0e9db", "#bd9440", 90, 1.6),
       roughness: 0.55,
       metalness: 0.02,
     });
     const matBlush = new THREE.MeshStandardMaterial({
-      map: makeSplatterTexture("#e8c7ae", "#f7f1e6", 80, 1.8),
+      map: makeSplatterTexture("#e5c98e", "#f5f0e5", 80, 1.8),
       roughness: 0.5,
       metalness: 0.02,
     });
     const matTerra = new THREE.MeshStandardMaterial({
-      map: makeSplatterTexture("#c4805e", "#f3e9dc", 110, 1.8),
+      map: makeSplatterTexture("#d5ad58", "#f0e9db", 110, 1.8),
       roughness: 0.6,
       metalness: 0.02,
     });

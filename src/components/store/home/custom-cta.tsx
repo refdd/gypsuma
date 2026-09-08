@@ -13,7 +13,7 @@ export function CustomCta() {
   return (
     <section className="mx-auto max-w-[1240px] px-6 pb-25 pt-7.5 text-center">
       <FadeIn>
-        <div className="rounded-[30px] border border-line-soft bg-linear-to-b from-paper to-[#F4ECDF] px-7 py-[clamp(44px,7vw,76px)]">
+        <div className="rounded-[30px] border border-line-soft bg-linear-to-b from-paper to-[#F5F0E5] px-7 py-[clamp(44px,7vw,76px)]">
           <Kicker>{t.ctaKicker}</Kicker>
           <h2 className="mx-auto mt-3.5 max-w-[640px] text-balance font-display text-[clamp(30px,4.4vw,54px)] font-semibold leading-[1.12]">
             {t.ctaTitle}

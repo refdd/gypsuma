@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,6 +13,14 @@ export function SuccessContent() {
 
   return (
     <main className="mx-auto max-w-[680px] px-6 pb-[130px] pt-25 text-center">
+      <Image
+        src="/images/logo-without-background.png"
+        alt="Gypsuma"
+        width={866}
+        height={288}
+        priority
+        className="mx-auto mb-9 h-12 w-auto"
+      />
       <motion.div
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}

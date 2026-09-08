@@ -20,7 +20,7 @@ export default function HomePage() {
       <FeaturedSection />
       <CategoryCards />
       <StorySection />
-      <OfferBanner />
+      {/* <OfferBanner /> */}
       <BlogTeaser />
       <QuotesSection />
       <CustomCta />

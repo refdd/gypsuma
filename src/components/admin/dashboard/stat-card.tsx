@@ -15,7 +15,7 @@ export function StatCard({ label, value, sub, highlight }: StatCardProps) {
         {value}
       </div>
       <div
-        className={`mt-1.5 text-[13px] ${highlight ? "text-[#9A6A28]" : "text-taupe"}`}
+        className={`mt-1.5 text-[13px] ${highlight ? "text-[#A97F2C]" : "text-taupe"}`}
       >
         {sub}
       </div>

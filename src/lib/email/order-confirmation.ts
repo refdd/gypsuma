@@ -1,9 +1,10 @@
 import { EMAIL_ADDRESS, PHONE_DISPLAY } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/seo";
 import type { Lang, Order } from "@/lib/types";
 
 /**
  * Branded order-confirmation email, styled like the storefront
- * (cream background, ink panels, terracotta accents). Email clients are
+ * (ivory background, midnight-blue panels, gold accents). Email clients are
  * limited, so everything is tables + inline styles with web-safe fonts.
  */
 
@@ -88,16 +89,16 @@ export function orderConfirmationHtml(order: Order, lang: Lang): string {
     .map(
       (item) => `
       <tr>
-        <td style="padding:12px 0;border-bottom:1px solid #E9DFD2;font:14px ${SANS};color:#221E1A;text-align:${align};">
+        <td style="padding:12px 0;border-bottom:1px solid #E6DFD0;font:14px ${SANS};color:#242E52;text-align:${align};">
           ${escapeHtml(item.name)}
-          <span style="color:#A18E7B;">&nbsp;×&nbsp;${item.qty}</span>
+          <span style="color:#8590AA;">&nbsp;×&nbsp;${item.qty}</span>
           ${
             item.note
-              ? `<br><span style="font-size:12px;color:#C4805E;">${s.noteLabel}: &ldquo;${escapeHtml(item.note)}&rdquo;</span>`
+              ? `<br><span style="font-size:12px;color:#D5AD58;">${s.noteLabel}: &ldquo;${escapeHtml(item.note)}&rdquo;</span>`
               : ""
           }
         </td>
-        <td style="padding:12px 0;border-bottom:1px solid #E9DFD2;font:600 14px ${SANS};color:#221E1A;text-align:${alignEnd};white-space:nowrap;">
+        <td style="padding:12px 0;border-bottom:1px solid #E6DFD0;font:600 14px ${SANS};color:#242E52;text-align:${alignEnd};white-space:nowrap;">
           ${money(item.price * item.qty, lang)}
         </td>
       </tr>`,
@@ -110,8 +111,8 @@ export function orderConfirmationHtml(order: Order, lang: Lang): string {
     options: { strong?: boolean; color?: string } = {},
   ) => `
     <tr>
-      <td style="padding:5px 0;font:${options.strong ? "600 16px" : "14px"} ${SANS};color:${options.color ?? (options.strong ? "#221E1A" : "#5B5247")};text-align:${align};">${label}</td>
-      <td style="padding:5px 0;font:${options.strong ? "600 16px" : "14px"} ${SANS};color:${options.color ?? (options.strong ? "#221E1A" : "#5B5247")};text-align:${alignEnd};white-space:nowrap;">${value}</td>
+      <td style="padding:5px 0;font:${options.strong ? "600 16px" : "14px"} ${SANS};color:${options.color ?? (options.strong ? "#242E52" : "#4A5578")};text-align:${align};">${label}</td>
+      <td style="padding:5px 0;font:${options.strong ? "600 16px" : "14px"} ${SANS};color:${options.color ?? (options.strong ? "#242E52" : "#4A5578")};text-align:${alignEnd};white-space:nowrap;">${value}</td>
     </tr>`;
 
   const addressLines = [
@@ -120,7 +121,7 @@ export function orderConfirmationHtml(order: Order, lang: Lang): string {
     escapeHtml([order.customer.city, order.customer.address].filter(Boolean).join(" · ")),
     order.customer.notes ? escapeHtml(order.customer.notes) : "",
     order.location?.label
-      ? `<a href="https://www.google.com/maps?q=${order.location.lat},${order.location.lng}" style="color:#C4805E;text-decoration:none;">📍 ${escapeHtml(order.location.label)}</a>`
+      ? `<a href="https://www.google.com/maps?q=${order.location.lat},${order.location.lng}" style="color:#D5AD58;text-decoration:none;">📍 ${escapeHtml(order.location.label)}</a>`
       : "",
   ]
     .filter(Boolean)
@@ -128,57 +129,58 @@ export function orderConfirmationHtml(order: Order, lang: Lang): string {
 
   return `<!DOCTYPE html>
 <html dir="${dir}" lang="${lang}">
-<body style="margin:0;padding:0;background:#F7F2EB;">
+<body style="margin:0;padding:0;background:#FAF7F0;">
   <div style="display:none;max-height:0;overflow:hidden;">${s.preheader}</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F2EB;padding:32px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF7F0;padding:32px 12px;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
 
         <!-- header -->
-        <tr><td style="background:#221E1A;border-radius:22px 22px 0 0;padding:34px 40px;text-align:center;">
-          <div style="font:700 26px ${SERIF};letter-spacing:8px;color:#F7F2EB;">GYPSUMA</div>
-          <div style="font:11px ${SANS};letter-spacing:4px;color:#A18E7B;margin-top:6px;">${s.tagline}</div>
+        <tr><td style="background:#242E52;border-radius:22px 22px 0 0;padding:34px 40px;text-align:center;">
+          <!-- alt text is styled so the brand still reads if images are blocked -->
+          <img src="${SITE_URL}/images/logo-without-background-light.png" alt="GYPSUMA" width="216" height="72" style="display:block;margin:0 auto;width:216px;height:auto;border:0;font:700 26px ${SERIF};letter-spacing:8px;color:#FAF7F0;">
+          <div style="font:11px ${SANS};letter-spacing:4px;color:#8590AA;margin-top:6px;">${s.tagline}</div>
         </td></tr>
-        <tr><td style="height:4px;background:#C4805E;"></td></tr>
+        <tr><td style="height:4px;background:#D5AD58;"></td></tr>
 
         <!-- body card -->
-        <tr><td style="background:#FFFDF9;padding:40px;border:1px solid #E9DFD2;border-top:0;" dir="${dir}">
-          <div style="font:600 30px ${SERIF};color:#221E1A;text-align:${align};">${s.title}</div>
+        <tr><td style="background:#FFFDF9;padding:40px;border:1px solid #E6DFD0;border-top:0;" dir="${dir}">
+          <div style="font:600 30px ${SERIF};color:#242E52;text-align:${align};">${s.title}</div>
           <div style="margin-top:10px;text-align:${align};">
-            <span style="display:inline-block;background:#F0E7D9;border-radius:999px;padding:7px 18px;font:600 13px ${SANS};letter-spacing:1px;color:#9A4F28;">${s.orderLabel} ${order.no}</span>
+            <span style="display:inline-block;background:#F2EBDC;border-radius:999px;padding:7px 18px;font:600 13px ${SANS};letter-spacing:1px;color:#A97F2C;">${s.orderLabel} ${order.no}</span>
           </div>
-          <p style="font:15px/1.7 ${SANS};color:#5B5247;margin:22px 0 0;text-align:${align};">${s.greeting(escapeHtml(order.customer.name))}</p>
-          <p style="font:15px/1.7 ${SANS};color:#5B5247;margin:8px 0 0;text-align:${align};">${s.intro}</p>
+          <p style="font:15px/1.7 ${SANS};color:#4A5578;margin:22px 0 0;text-align:${align};">${s.greeting(escapeHtml(order.customer.name))}</p>
+          <p style="font:15px/1.7 ${SANS};color:#4A5578;margin:8px 0 0;text-align:${align};">${s.intro}</p>
 
           <!-- items -->
-          <div style="font:600 19px ${SERIF};color:#221E1A;margin:32px 0 4px;text-align:${align};">${s.itemsTitle}</div>
+          <div style="font:600 19px ${SERIF};color:#242E52;margin:32px 0 4px;text-align:${align};">${s.itemsTitle}</div>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${itemRows}</table>
 
           <!-- totals -->
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;">
             ${totalRow(s.subtotal, money(order.subtotal, lang))}
-            ${order.discount > 0 ? totalRow(s.discount, `−${money(order.discount, lang)}`, { color: "#B0633C" }) : ""}
+            ${order.discount > 0 ? totalRow(s.discount, `−${money(order.discount, lang)}`, { color: "#A97F2C" }) : ""}
             ${totalRow(s.delivery, order.delivery === 0 ? s.free : money(order.delivery, lang))}
-            <tr><td colspan="2" style="border-top:1px solid #E2D6C4;padding-top:10px;"></td></tr>
+            <tr><td colspan="2" style="border-top:1px solid #DDD4C2;padding-top:10px;"></td></tr>
             ${totalRow(s.total, money(order.total, lang), { strong: true })}
           </table>
 
           <!-- delivery + payment -->
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;background:#F7F2EB;border:1px solid #E9DFD2;border-radius:16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;background:#FAF7F0;border:1px solid #E6DFD0;border-radius:16px;">
             <tr><td style="padding:22px 26px;" dir="${dir}">
-              <div style="font:600 15px ${SERIF};color:#221E1A;text-align:${align};">${s.deliveryTitle}</div>
-              <div style="font:14px/1.8 ${SANS};color:#5B5247;margin-top:6px;text-align:${align};">${addressLines}</div>
-              <div style="font:600 15px ${SERIF};color:#221E1A;margin-top:18px;text-align:${align};">${s.paymentTitle}</div>
-              <div style="font:14px/1.7 ${SANS};color:#5B5247;margin-top:4px;text-align:${align};">${order.payment === "card" ? s.payCard : s.payCod}</div>
+              <div style="font:600 15px ${SERIF};color:#242E52;text-align:${align};">${s.deliveryTitle}</div>
+              <div style="font:14px/1.8 ${SANS};color:#4A5578;margin-top:6px;text-align:${align};">${addressLines}</div>
+              <div style="font:600 15px ${SERIF};color:#242E52;margin-top:18px;text-align:${align};">${s.paymentTitle}</div>
+              <div style="font:14px/1.7 ${SANS};color:#4A5578;margin-top:4px;text-align:${align};">${order.payment === "card" ? s.payCard : s.payCod}</div>
             </td></tr>
           </table>
         </td></tr>
 
         <!-- footer -->
-        <tr><td style="background:#221E1A;border-radius:0 0 22px 22px;padding:28px 40px;text-align:center;">
-          <div style="font:13px/1.7 ${SANS};color:#C9BCA8;">${s.footerTag}</div>
-          <div style="font:13px ${SANS};color:#8A7F73;margin-top:10px;" dir="ltr">${PHONE_DISPLAY} · ${EMAIL_ADDRESS}</div>
-          <div style="font:12px ${SANS};color:#8A7F73;margin-top:14px;">${s.footerRights}</div>
+        <tr><td style="background:#242E52;border-radius:0 0 22px 22px;padding:28px 40px;text-align:center;">
+          <div style="font:13px/1.7 ${SANS};color:#E0CFA8;">${s.footerTag}</div>
+          <div style="font:13px ${SANS};color:#99A2B8;margin-top:10px;" dir="ltr">${PHONE_DISPLAY} · ${EMAIL_ADDRESS}</div>
+          <div style="font:12px ${SANS};color:#99A2B8;margin-top:14px;">${s.footerRights}</div>
         </td></tr>
 
       </table>

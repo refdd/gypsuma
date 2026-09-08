@@ -83,13 +83,13 @@ export function CategoriesContent() {
                     <Chip
                       label="Built-in"
                       size="small"
-                      sx={{ bgcolor: "#EFE7DB", color: "#6E6357" }}
+                      sx={{ bgcolor: "#F0E9DB", color: "#5B6688" }}
                     />
                   ) : (
                     <Chip
                       label="Custom"
                       size="small"
-                      sx={{ bgcolor: "#F0DCCE", color: "#9A4F28" }}
+                      sx={{ bgcolor: "#EFE8D9", color: "#A97F2C" }}
                     />
                   )}
                 </TableCell>
@@ -100,9 +100,9 @@ export function CategoriesContent() {
                       variant="contained"
                       disableElevation
                       sx={{
-                        bgcolor: "#F0E7D9",
-                        color: "#221E1A",
-                        "&:hover": { bgcolor: "#E2D2BC" },
+                        bgcolor: "#F2EBDC",
+                        color: "#242E52",
+                        "&:hover": { bgcolor: "#DDD4C2" },
                       }}
                       onClick={() => openEdit(category)}
                     >
@@ -112,7 +112,7 @@ export function CategoriesContent() {
                       size="small"
                       variant="outlined"
                       color="error"
-                      sx={{ borderColor: "#E0D5C5" }}
+                      sx={{ borderColor: "#DDD4C2" }}
                       disabled={category.productCount > 0}
                       title={
                         category.productCount > 0

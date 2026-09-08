@@ -55,7 +55,7 @@ export function DashboardContent() {
             component={Link}
             href="/admin/blog/new"
             variant="outlined"
-            sx={{ px: 3, py: 1.4, borderColor: "#DCCFBC", color: "#221E1A" }}
+            sx={{ px: 3, py: 1.4, borderColor: "#D4CAB5", color: "#242E52" }}
           >
             + New post
           </Button>

@@ -107,7 +107,7 @@ function PickerMap({ value, onChange }: LocationPickerProps) {
           <button
             type="button"
             onClick={() => onChange(null)}
-            className="cursor-pointer rounded-full border border-border-field px-4.5 py-2 text-[13px] text-coffee transition-colors hover:bg-[#EFE6D8]"
+            className="cursor-pointer rounded-full border border-border-field px-4.5 py-2 text-[13px] text-coffee transition-colors hover:bg-[#F0E9DB]"
           >
             {t.removePin}
           </button>

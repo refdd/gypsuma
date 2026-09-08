@@ -66,7 +66,7 @@ export function ContactContent() {
                   href={href}
                   target="_blank"
                   rel="noopener"
-                  className="rounded-full border border-border-soft px-4.5 py-2 text-[13.5px] text-ink transition-colors hover:bg-[#EFE6D8]"
+                  className="rounded-full border border-border-soft px-4.5 py-2 text-[13.5px] text-ink transition-colors hover:bg-[#F0E9DB]"
                 >
                   {label}
                 </a>

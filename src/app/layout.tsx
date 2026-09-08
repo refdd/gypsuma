@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Amiri, Cormorant_Garamond, Jost, Tajawal } from "next/font/google";
 import { StoreHydrator } from "@/components/providers/store-hydrator";
 import { DirectionProvider } from "@/components/providers/direction-provider";
@@ -71,8 +71,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE,
-        width: 1024,
-        height: 1024,
+        width: 1200,
+        height: 630,
         alt: `${SITE_NAME} — handmade gypsum décor`,
       },
     ],
@@ -83,13 +83,44 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
   },
+  // Icon set lives in public/images/favicon/ rather than the app/ file
+  // convention, so the links are declared explicitly here.
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/icon", type: "image/png", sizes: "64x64" },
+      { url: "/images/favicon/favicon.ico", sizes: "any" },
+      {
+        url: "/images/favicon/favicon-16x16.png",
+        sizes: "16x16",
+        type: "image/png",
+      },
+      {
+        url: "/images/favicon/favicon-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: "/images/favicon/android-chrome-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: "/images/favicon/android-chrome-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
     ],
-    apple: "/apple-icon",
+    apple: {
+      url: "/images/favicon/apple-touch-icon.png",
+      sizes: "180x180",
+      type: "image/png",
+    },
   },
+  manifest: "/manifest.webmanifest",
+};
+
+/** Tints the mobile browser chrome midnight blue to match the header. */
+export const viewport: Viewport = {
+  themeColor: "#242E52",
 };
 
 export default function RootLayout({

@@ -186,7 +186,7 @@ export function BlogForm({ post }: BlogFormProps) {
             component={Link}
             href="/admin/blog"
             variant="outlined"
-            sx={{ px: 3, py: 1.5, borderColor: "#DCCFBC", color: "#5B5247" }}
+            sx={{ px: 3, py: 1.5, borderColor: "#D4CAB5", color: "#4A5578" }}
           >
             Cancel
           </Button>

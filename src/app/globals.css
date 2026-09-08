@@ -1,33 +1,46 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Gypsuma palette */
-  --color-cream: #f7f2eb;
-  --color-cream-soft: #f3ece1;
-  --color-cream-deep: #f1e7d8;
+  /* Gypsuma palette — midnight blue (#242E52), warm gold (#D5AD58),
+     ivory (#FAF7F0). Token names are kept from the previous terracotta
+     scheme so every component inherits the rebrand without edits:
+     `ink`/`coffee`/`mocha` are the blue text ramp, `clay`/`rust` are the
+     gold accent ramp, `cream`/`sand`/`linen` are the ivory ramp. */
+
+  /* Ivory — backgrounds */
+  --color-cream: #faf7f0;
+  --color-cream-soft: #f5f0e5;
+  --color-cream-deep: #efe8d9;
   --color-paper: #fffdf9;
-  --color-sand: #f0e7d9;
-  --color-linen: #efe7db;
-  --color-ink: #221e1a;
-  --color-ink-soft: #43392e;
-  --color-ink-mute: #2c261f;
-  --color-clay: #c4805e;
-  --color-clay-deep: #b0683f;
-  --color-clay-soft: #d9a98c;
-  --color-rust: #b0633c;
-  --color-taupe: #a18e7b;
-  --color-stone: #8a7f73;
-  --color-coffee: #5b5247;
-  --color-mocha: #6e6357;
-  --color-khaki: #b9a98f;
-  --color-line: #e9dfd2;
-  --color-line-soft: #e2d6c4;
-  --color-line-warm: #dccfbc;
-  --color-border-soft: #d8ccbb;
-  --color-border-field: #e0d5c5;
-  --color-gold: #d9c7ae;
-  --color-gold-soft: #c9bca8;
-  --color-admin-bg: #f2ede4;
+  --color-sand: #f2ebdc;
+  --color-linen: #f0e9db;
+
+  /* Midnight blue — logo, text, surfaces */
+  --color-ink: #242e52;
+  --color-ink-soft: #37416a;
+  --color-ink-mute: #2c3760;
+  --color-coffee: #4a5578;
+  --color-mocha: #5b6688;
+  --color-taupe: #8590aa;
+  --color-stone: #99a2b8;
+
+  /* Warm gold — accents, dots, prices */
+  --color-clay: #d5ad58;
+  --color-clay-deep: #bd9440;
+  --color-clay-soft: #e5c98e;
+  --color-rust: #a97f2c;
+  --color-khaki: #c9b485;
+  --color-gold: #d5ad58;
+  --color-gold-soft: #e0cfa8;
+
+  /* Hairlines & field borders */
+  --color-line: #e6dfd0;
+  --color-line-soft: #ddd4c2;
+  --color-line-warm: #d4cab5;
+  --color-border-soft: #d2c8b4;
+  --color-border-field: #ddd4c2;
+
+  --color-admin-bg: #f2eee4;
 
   --font-sans: var(--font-jost), var(--font-tajawal), sans-serif;
   --font-display: var(--font-cormorant), var(--font-amiri), serif;

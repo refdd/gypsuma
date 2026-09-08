@@ -55,7 +55,7 @@ export function BlogGrid() {
                 <Chip
                   label={post.tag.en}
                   size="small"
-                  sx={{ bgcolor: "#F0E7D9", color: "#6E6357", fontWeight: 500 }}
+                  sx={{ bgcolor: "#F2EBDC", color: "#5B6688", fontWeight: 500 }}
                 />
                 <span>{post.date.en}</span>
               </div>
@@ -77,7 +77,7 @@ export function BlogGrid() {
                   size="small"
                   variant="outlined"
                   color="error"
-                  sx={{ borderColor: "#E0D5C5" }}
+                  sx={{ borderColor: "#DDD4C2" }}
                   onClick={() => handleDelete(post.slug)}
                 >
                   Delete

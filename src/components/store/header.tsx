@@ -40,18 +40,15 @@ export function Header() {
   return (
     <header className="sticky top-0 z-60 border-b border-line bg-cream/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1240px] items-center gap-4 px-6 py-3.5 lg:gap-6.5">
-        <Link href="/" className="flex flex-col items-start leading-none">
+        <Link href="/" className="flex items-center leading-none">
           <Image
-            src="/images/logo-wordmark.png"
+            src="/images/logo-without-background.png"
             alt="Gypsuma"
-            width={804}
-            height={210}
+            width={866}
+            height={288}
             priority
-            className="h-8 w-auto mix-blend-multiply"
+            className="h-9 w-auto"
           />
-          <span className="mt-1.5 text-[10px] uppercase tracking-[0.3em] text-taupe">
-            {t.tagline}
-          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -76,7 +73,7 @@ export function Header() {
         <div className="ms-auto flex items-center gap-2.5 lg:ms-0">
           <button
             onClick={toggleLang}
-            className="cursor-pointer rounded-full border border-border-soft px-4 py-2 text-[13px] text-ink transition-colors hover:bg-[#EFE6D8]"
+            className="cursor-pointer rounded-full border border-border-soft px-4 py-2 text-[13px] text-ink transition-colors hover:bg-[#F0E9DB]"
           >
             {t.langLabel}
           </button>
@@ -112,7 +109,7 @@ export function Header() {
             aria-label="Menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-full border border-border-soft text-ink transition-colors hover:bg-[#EFE6D8] lg:hidden"
+            className="flex h-[40px] w-[40px] cursor-pointer items-center justify-center rounded-full border border-border-soft text-ink transition-colors hover:bg-[#F0E9DB] lg:hidden"
           >
             <svg
               viewBox="0 0 24 24"

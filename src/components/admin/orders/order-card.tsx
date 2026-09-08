@@ -52,7 +52,7 @@ export function OrderCard({ order }: { order: Order }) {
           label={order.payment === "card" ? "Card" : "Cash on delivery"}
           size="small"
           variant="outlined"
-          sx={{ borderColor: "#E9DFD2", color: "#8A7F73", fontWeight: 500 }}
+          sx={{ borderColor: "#E6DFD0", color: "#99A2B8", fontWeight: 500 }}
         />
         <div className="ms-auto text-lg font-semibold">
           {formatPrice(order.total, "en")}
@@ -71,7 +71,7 @@ export function OrderCard({ order }: { order: Order }) {
                     <span className="text-clay"> · &ldquo;{item.note}&rdquo;</span>
                   )}
                 </TableCell>
-                <TableCell align="right" sx={{ px: 0, color: "#5B5247" }}>
+                <TableCell align="right" sx={{ px: 0, color: "#4A5578" }}>
                   {formatPrice(item.price * item.qty, "en")}
                 </TableCell>
               </TableRow>
@@ -139,7 +139,7 @@ export function OrderCard({ order }: { order: Order }) {
               sx={
                 active
                   ? { px: 2 }
-                  : { px: 2, borderColor: "#E0D5C5", color: "#5B5247" }
+                  : { px: 2, borderColor: "#DDD4C2", color: "#4A5578" }
               }
             >
               {ORDER_STATUS_META[key].label}

@@ -96,11 +96,11 @@ export function CustomTextEditor<T extends FieldValues>({
                       font-family: Helvetica, Arial, sans-serif;
                       font-size: 15px;
                       line-height: 1.75;
-                      color: #221e1a;
+                      color: #242e52;
                       margin: 14px 18px;
                     }
                     body[dir="rtl"] { text-align: right; }
-                    a { color: #b0633c; }
+                    a { color: #a97f2c; }
                   `,
                 }}
               />

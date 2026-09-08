@@ -16,7 +16,7 @@ export function PostCard({
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="block overflow-hidden rounded-[22px] border border-line bg-paper transition-all duration-350 hover:-translate-y-[5px] hover:shadow-[0_24px_48px_rgba(34,30,26,0.10)]"
+      className="block overflow-hidden rounded-[22px] border border-line bg-paper transition-all duration-350 hover:-translate-y-[5px] hover:shadow-[0_24px_48px_rgba(36,46,82,0.10)]"
     >
       <div className="aspect-[16/10] overflow-hidden bg-linen">
         <img

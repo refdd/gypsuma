@@ -75,7 +75,7 @@ export function OrderSummaryPanel({
       </div>
 
       {cartEmpty && (
-        <div className="mt-3.5 rounded-xl border border-[rgba(217,121,90,0.5)] bg-[rgba(196,90,60,0.18)] px-4 py-3 text-[13.5px] text-[#F0BFA8]">
+        <div className="mt-3.5 rounded-xl border border-[rgba(213,173,88,0.5)] bg-[rgba(213,173,88,0.18)] px-4 py-3 text-[13.5px] text-[#E5C98E]">
           {t.emptyCart}
         </div>
       )}
@@ -83,7 +83,7 @@ export function OrderSummaryPanel({
       <button
         type="submit"
         disabled={cartEmpty || submitting}
-        className="mt-5 w-full cursor-pointer rounded-full bg-clay py-[17px] text-[15.5px] font-semibold text-[#FFF8EF] transition-colors hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-5 w-full cursor-pointer rounded-full bg-clay py-[17px] text-[15.5px] font-semibold text-[#FFFDF9] transition-colors hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "…" : t.placeOrder}
       </button>

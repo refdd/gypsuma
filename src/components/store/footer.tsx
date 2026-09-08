@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useCategories } from "@/hooks/use-products";
@@ -35,9 +36,13 @@ export function Footer() {
       <div className="mx-auto max-w-[1240px] px-6 pb-7.5 pt-[70px]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-10">
           <div>
-            <div className="font-display text-2xl font-bold tracking-[0.22em] text-cream">
-              GYPSUMA
-            </div>
+            <Image
+              src="/images/logo-without-background-light.png"
+              alt="Gypsuma"
+              width={866}
+              height={288}
+              className="h-10 w-auto"
+            />
             <p className="mt-3.5 max-w-[280px] text-sm leading-[1.75]">
               {t.footerTag}
             </p>
@@ -48,7 +53,7 @@ export function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener"
-                  className="rounded-full border border-ink-soft px-4 py-2 text-[12.5px] text-gold-soft transition-colors hover:border-clay hover:text-[#F0CDB3]"
+                  className="rounded-full border border-ink-soft px-4 py-2 text-[12.5px] text-gold-soft transition-colors hover:border-clay hover:text-[#E5C98E]"
                 >
                   {label}
                 </a>

@@ -55,7 +55,7 @@ export function ShopContent() {
               "cursor-pointer rounded-full border px-5 py-2.5 text-sm transition-all",
               cat === id
                 ? "border-ink bg-ink text-cream"
-                : "border-border-soft bg-transparent text-coffee hover:bg-[#EFE6D8]",
+                : "border-border-soft bg-transparent text-coffee hover:bg-[#F0E9DB]",
             )}
           >
             {label}

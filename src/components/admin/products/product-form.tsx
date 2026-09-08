@@ -333,7 +333,7 @@ export function ProductForm({ product }: ProductFormProps) {
             component={Link}
             href="/admin/products"
             variant="outlined"
-            sx={{ px: 3, py: 1.5, borderColor: "#DCCFBC", color: "#5B5247" }}
+            sx={{ px: 3, py: 1.5, borderColor: "#D4CAB5", color: "#4A5578" }}
           >
             Cancel
           </Button>

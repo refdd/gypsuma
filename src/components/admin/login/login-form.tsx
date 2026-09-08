@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -36,10 +37,15 @@ export function LoginForm() {
   return (
     <div className="rounded-[20px] border border-line bg-paper px-8 py-9 shadow-sm">
       <div className="mb-8 text-center">
-        <div className="font-display text-[28px] font-bold tracking-[0.2em] text-ink">
-          GYPSUMA
-        </div>
-        <div className="mt-1 text-[10.5px] uppercase tracking-[0.28em] text-stone">
+        <Image
+          src="/images/logo-without-background.png"
+          alt="Gypsuma"
+          width={866}
+          height={288}
+          priority
+          className="mx-auto h-11 w-auto"
+        />
+        <div className="mt-2 text-[10.5px] uppercase tracking-[0.28em] text-stone">
           Admin Panel
         </div>
         <h1 className="mt-6 font-display text-[30px] font-semibold text-ink">
@@ -71,7 +77,7 @@ export function LoginForm() {
         />
 
         {errors.root?.message && (
-          <p className="text-sm text-[#B0633C]">{errors.root.message}</p>
+          <p className="text-sm text-[#A97F2C]">{errors.root.message}</p>
         )}
 
         <Button

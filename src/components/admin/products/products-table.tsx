@@ -75,9 +75,9 @@ export function ProductsTable() {
                   <div dir="rtl" className="text-start text-[12.5px] text-taupe">
                     {product.name.ar}
                   </div>
-                  <div className="text-[12px] text-[#B9AC9A]">/{product.slug}</div>
+                  <div className="text-[12px] text-[#99A2B8]">/{product.slug}</div>
                 </TableCell>
-                <TableCell sx={{ color: "#5B5247" }}>
+                <TableCell sx={{ color: "#4A5578" }}>
                   {product.category.name.en}
                 </TableCell>
                 <TableCell sx={{ fontWeight: 600 }}>
@@ -88,19 +88,19 @@ export function ProductsTable() {
                     <Chip
                       label="Built-in"
                       size="small"
-                      sx={{ bgcolor: "#EFE7DB", color: "#6E6357" }}
+                      sx={{ bgcolor: "#F0E9DB", color: "#5B6688" }}
                     />
                   ) : (
                     <Chip
                       label="Custom"
                       size="small"
-                      sx={{ bgcolor: "#F0DCCE", color: "#9A4F28" }}
+                      sx={{ bgcolor: "#EFE8D9", color: "#A97F2C" }}
                     />
                   )}
                 </TableCell>
                 <TableCell align="right">
                   {product.builtin ? (
-                    <span className="text-xs text-[#B9AC9A]">Built-in</span>
+                    <span className="text-xs text-[#99A2B8]">Built-in</span>
                   ) : (
                     <div className="flex justify-end gap-1.5">
                       <Button
@@ -108,9 +108,9 @@ export function ProductsTable() {
                         variant="contained"
                         disableElevation
                         sx={{
-                          bgcolor: "#F0E7D9",
-                          color: "#221E1A",
-                          "&:hover": { bgcolor: "#E2D2BC" },
+                          bgcolor: "#F2EBDC",
+                          color: "#242E52",
+                          "&:hover": { bgcolor: "#DDD4C2" },
                         }}
                         onClick={() =>
                           router.push(`/admin/products/${product.slug}/edit`)
@@ -122,7 +122,7 @@ export function ProductsTable() {
                         size="small"
                         variant="outlined"
                         color="error"
-                        sx={{ borderColor: "#E0D5C5" }}
+                        sx={{ borderColor: "#DDD4C2" }}
                         onClick={() => handleDelete(product.slug)}
                       >
                         Del

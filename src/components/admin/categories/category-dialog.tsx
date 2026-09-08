@@ -93,7 +93,7 @@ export function CategoryDialog({ open, category, onClose }: CategoryDialogProps)
           />
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2.5 }}>
-          <Button onClick={onClose} sx={{ color: "#5B5247" }}>
+          <Button onClick={onClose} sx={{ color: "#4A5578" }}>
             Cancel
           </Button>
           <Button

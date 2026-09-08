@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useOrders } from "@/hooks/use-products";
@@ -34,10 +35,14 @@ export function Sidebar() {
   return (
     <aside className="sticky top-0 flex h-screen w-[248px] shrink-0 flex-col bg-ink px-4.5 py-7 text-gold-soft">
       <div className="px-3 pb-6.5">
-        <div className="font-display text-[22px] font-bold tracking-[0.2em] text-cream">
-          GYPSUMA
-        </div>
-        <div className="mt-1 text-[10.5px] uppercase tracking-[0.28em] text-stone">
+        <Image
+          src="/images/logo-without-background-light.png"
+          alt="Gypsuma"
+          width={866}
+          height={288}
+          className="h-8 w-auto"
+        />
+        <div className="mt-2 text-[10.5px] uppercase tracking-[0.28em] text-stone">
           Admin Panel
         </div>
       </div>
@@ -50,8 +55,8 @@ export function Sidebar() {
               key={href}
               href={href}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3.5 py-3 text-[14.5px] font-medium transition-colors hover:bg-[#3A3128]",
-                active ? "bg-[#3A3128] text-cream" : "text-gold-soft",
+                "flex items-center gap-3 rounded-xl px-3.5 py-3 text-[14.5px] font-medium transition-colors hover:bg-[#37416A]",
+                active ? "bg-[#37416A] text-cream" : "text-gold-soft",
               )}
             >
               <span
@@ -74,7 +79,7 @@ export function Sidebar() {
       <div className="mt-auto flex flex-col gap-2.5">
         <Link
           href="/"
-          className="block rounded-xl border border-ink-soft p-3 text-center text-[13.5px] transition-colors hover:border-clay hover:text-[#F0CDB3]"
+          className="block rounded-xl border border-ink-soft p-3 text-center text-[13.5px] transition-colors hover:border-clay hover:text-[#E5C98E]"
         >
           ↗ View storefront
         </Link>
@@ -91,7 +96,7 @@ export function Sidebar() {
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded-lg px-2 py-1 text-[11.5px] text-stone transition-colors hover:bg-[#3A3128] hover:text-cream"
+            className="rounded-lg px-2 py-1 text-[11.5px] text-stone transition-colors hover:bg-[#37416A] hover:text-cream"
           >
             Log out
           </button>
