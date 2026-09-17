@@ -77,6 +77,11 @@ function roundedRect(
   shape.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
 }
 
+/**
+ * Interactive Three.js vase set. The parent decides whether WebGL is
+ * available (see `useWebGLSupport`); the try/catch below is only a last
+ * line of defence so a late context failure can't crash the page.
+ */
 export function Hero3D({ side }: Hero3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sideRef = useRef(side);
@@ -93,7 +98,13 @@ export function Hero3D({ side }: Hero3DProps) {
 
     const width = el.clientWidth || window.innerWidth;
     const height = el.clientHeight || 640;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (err) {
+      console.warn("Hero3D: WebGL renderer unavailable, skipping 3D scene.", err);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = true;

@@ -24,8 +24,10 @@ export function BlogGrid() {
 
   return (
     <main>
-      <div className="flex flex-wrap items-center justify-between gap-4.5">
-        <h1 className="font-display text-[34px] font-semibold">Blog posts</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-[26px] font-semibold sm:text-[34px]">
+          Blog posts
+        </h1>
         <Button
           component={Link}
           href="/admin/blog/new"
@@ -37,7 +39,7 @@ export function BlogGrid() {
         </Button>
       </div>
 
-      <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">
         {posts.map((post) => (
           <div
             key={post.slug}

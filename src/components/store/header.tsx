@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useDictionary } from "@/hooks/use-dictionary";
+import { useSettings } from "@/hooks/use-settings";
+import { enabledLangs } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 import { useLangStore } from "@/stores/lang-store";
@@ -20,6 +22,9 @@ const NAV_ITEMS = [
 export function Header() {
   const { t } = useDictionary();
   const toggleLang = useLangStore((state) => state.toggleLang);
+  const settings = useSettings();
+  // The switch only makes sense when the admin has both languages enabled.
+  const showLangToggle = enabledLangs(settings).length > 1;
   const cartCount = useCartStore((state) =>
     state.items.reduce((sum, item) => sum + item.qty, 0),
   );
@@ -71,12 +76,14 @@ export function Header() {
 
         {/* Right-side controls — visible on every screen size */}
         <div className="ms-auto flex items-center gap-2.5 lg:ms-0">
-          <button
-            onClick={toggleLang}
-            className="cursor-pointer rounded-full border border-border-soft px-4 py-2 text-[13px] text-ink transition-colors hover:bg-[#F0E9DB]"
-          >
-            {t.langLabel}
-          </button>
+          {showLangToggle && (
+            <button
+              onClick={toggleLang}
+              className="cursor-pointer rounded-full border border-border-soft px-4 py-2 text-[13px] text-ink transition-colors hover:bg-[#F0E9DB]"
+            >
+              {t.langLabel}
+            </button>
+          )}
 
           <Link
             href="/cart"

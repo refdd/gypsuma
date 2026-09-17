@@ -41,10 +41,60 @@ export function CategoriesContent() {
     }
   };
 
+  const sourceChip = (builtin: boolean) =>
+    builtin ? (
+      <Chip
+        label="Built-in"
+        size="small"
+        sx={{ bgcolor: "#F0E9DB", color: "#5B6688" }}
+      />
+    ) : (
+      <Chip
+        label="Custom"
+        size="small"
+        sx={{ bgcolor: "#EFE8D9", color: "#A97F2C" }}
+      />
+    );
+
+  const actions = (category: Category) => (
+    <div className="flex gap-1.5 md:justify-end">
+      <Button
+        size="small"
+        variant="contained"
+        disableElevation
+        sx={{
+          bgcolor: "#F2EBDC",
+          color: "#242E52",
+          "&:hover": { bgcolor: "#DDD4C2" },
+        }}
+        onClick={() => openEdit(category)}
+      >
+        Edit
+      </Button>
+      <Button
+        size="small"
+        variant="outlined"
+        color="error"
+        sx={{ borderColor: "#DDD4C2" }}
+        disabled={category.productCount > 0}
+        title={
+          category.productCount > 0
+            ? "Move its products to another category first"
+            : undefined
+        }
+        onClick={() => handleDelete(category)}
+      >
+        Del
+      </Button>
+    </div>
+  );
+
   return (
     <main>
-      <div className="flex flex-wrap items-center justify-between gap-4.5">
-        <h1 className="font-display text-[34px] font-semibold">Categories</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-[26px] font-semibold sm:text-[34px]">
+          Categories
+        </h1>
         <Button
           variant="contained"
           disableElevation
@@ -55,7 +105,31 @@ export function CategoriesContent() {
         </Button>
       </div>
 
-      <TableContainer className="mt-6 overflow-hidden rounded-[20px] border border-line bg-paper">
+      {/* Phone: one card per category. */}
+      <div className="mt-5 flex flex-col gap-3 md:hidden">
+        {categories.map((category) => (
+          <div
+            key={category.id}
+            className="rounded-[18px] border border-line bg-paper p-4"
+          >
+            <div className="text-[15px] font-medium">{category.name.en}</div>
+            <div dir="rtl" className="text-start text-[13px] text-taupe">
+              {category.name.ar}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sand pt-3 text-[13.5px]">
+              <span className="text-coffee">
+                {category.productCount} product
+                {category.productCount === 1 ? "" : "s"}
+              </span>
+              {sourceChip(category.builtin)}
+              <div className="ms-auto">{actions(category)}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Tablet and up: the full table. */}
+      <TableContainer className="mt-6 hidden overflow-x-auto rounded-[20px] border border-line bg-paper md:block">
         <Table>
           <TableHead>
             <TableRow>
@@ -78,53 +152,8 @@ export function CategoriesContent() {
                   </span>
                 </TableCell>
                 <TableCell>{category.productCount}</TableCell>
-                <TableCell>
-                  {category.builtin ? (
-                    <Chip
-                      label="Built-in"
-                      size="small"
-                      sx={{ bgcolor: "#F0E9DB", color: "#5B6688" }}
-                    />
-                  ) : (
-                    <Chip
-                      label="Custom"
-                      size="small"
-                      sx={{ bgcolor: "#EFE8D9", color: "#A97F2C" }}
-                    />
-                  )}
-                </TableCell>
-                <TableCell align="right">
-                  <div className="flex justify-end gap-1.5">
-                    <Button
-                      size="small"
-                      variant="contained"
-                      disableElevation
-                      sx={{
-                        bgcolor: "#F2EBDC",
-                        color: "#242E52",
-                        "&:hover": { bgcolor: "#DDD4C2" },
-                      }}
-                      onClick={() => openEdit(category)}
-                    >
-                      Edit
-                    </Button>
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      color="error"
-                      sx={{ borderColor: "#DDD4C2" }}
-                      disabled={category.productCount > 0}
-                      title={
-                        category.productCount > 0
-                          ? "Move its products to another category first"
-                          : undefined
-                      }
-                      onClick={() => handleDelete(category)}
-                    >
-                      Del
-                    </Button>
-                  </div>
-                </TableCell>
+                <TableCell>{sourceChip(category.builtin)}</TableCell>
+                <TableCell align="right">{actions(category)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

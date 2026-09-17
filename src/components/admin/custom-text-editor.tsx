@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 import {
   type Control,
@@ -37,11 +38,13 @@ export function CustomTextEditor<T extends FieldValues>({
   dir = "ltr",
   placeholder,
 }: CustomTextEditorProps<T>) {
+  // TinyMCE otherwise generates a random textarea id, which differs between
+  // the server and client renders and breaks hydration.
+  const editorId = useId().replace(/:/g, "");
+
   return (
     <div className="w-full">
-      {label && (
-        <div className="mb-2 text-[13px] text-mocha">{label}</div>
-      )}
+      {label && <div className="mb-2 text-[13px] text-mocha">{label}</div>}
       <Controller
         name={name}
         control={control}
@@ -54,6 +57,7 @@ export function CustomTextEditor<T extends FieldValues>({
               }`}
             >
               <Editor
+                id={`tinymce-${editorId}`}
                 apiKey={TINYMCE_API_KEY}
                 value={typeof value === "string" ? value : ""}
                 onEditorChange={(content) => onChange(content)}

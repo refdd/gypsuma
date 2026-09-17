@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { SwrFallback } from "@/components/providers/swr-fallback";
 import { ShopContent } from "@/components/store/shop/shop-content";
+import {
+  CATALOG_KEYS,
+  getAllProducts,
+  getCategories,
+} from "@/lib/catalog-server";
 
 export const metadata: Metadata = {
   title: "Shop Handmade Gypsum Décor",
@@ -15,10 +21,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const [products, categories] = await Promise.all([
+    getAllProducts(),
+    getCategories(),
+  ]);
+
   return (
-    <Suspense>
-      <ShopContent />
-    </Suspense>
+    <SwrFallback
+      fallback={{
+        [CATALOG_KEYS.products]: products,
+        [CATALOG_KEYS.categories]: categories,
+      }}
+    >
+      <Suspense>
+        <ShopContent />
+      </Suspense>
+    </SwrFallback>
   );
 }

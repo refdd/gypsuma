@@ -32,16 +32,16 @@ export function DashboardContent() {
 
   return (
     <main>
-      <div className="flex flex-wrap items-end justify-between gap-4.5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-[34px] font-semibold">
+          <h1 className="font-display text-[26px] font-semibold sm:text-[34px]">
             Good morning
           </h1>
           <div className="mt-1.5 min-h-[22px] text-[14.5px] text-stone">
             {todayStr}
           </div>
         </div>
-        <div className="flex gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           <Button
             component={Link}
             href="/admin/products/new"
@@ -62,7 +62,7 @@ export function DashboardContent() {
         </div>
       </div>
 
-      <div className="mt-7.5 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard
           label="Orders"
           value={String(orders.length)}

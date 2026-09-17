@@ -148,7 +148,10 @@ export function ProductForm({ product }: ProductFormProps) {
 
   return (
     <main className="max-w-[860px]">
-      <Link href="/admin/products" className="text-[13.5px] font-medium text-stone">
+      <Link
+        href="/admin/products"
+        className="text-[13.5px] font-medium text-stone"
+      >
         ← Back to products
       </Link>
       <h1 className="mt-3.5 font-display text-[34px] font-semibold">
@@ -157,7 +160,7 @@ export function ProductForm({ product }: ProductFormProps) {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="mt-6 rounded-[20px] border border-line bg-paper p-7.5"
+        className="mt-6 rounded-[20px] border border-line bg-paper p-5 sm:p-7.5"
         noValidate
       >
         <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2">
@@ -213,6 +216,11 @@ export function ProductForm({ product }: ProductFormProps) {
                 error={Boolean(fieldState.error)}
                 helperText={fieldState.error?.message}
                 {...field}
+                // Categories load over SWR; showing a value before its
+                // <MenuItem> exists makes MUI warn about an out-of-range value.
+                value={
+                  categories.some((c) => c.id === field.value) ? field.value : ""
+                }
               >
                 {categories.map((category) => (
                   <MenuItem key={category.id} value={category.id}>

@@ -21,6 +21,10 @@ export interface Dictionary {
   heroCta: string;
   heroCta2: string;
   heroDrag: string;
+  /** Gallery label under the hero photo shown when WebGL is unavailable. */
+  heroImageTitle: string;
+  heroImageSub: string;
+  heroImageAlt: string;
   addBtn: string;
   featuredKicker: string;
   featuredTitle: string;
@@ -60,6 +64,13 @@ export interface Dictionary {
   subtotal: string;
   delivery: string;
   deliveryFreeWord: string;
+  /** Shown in cart/checkout while the admin has paused delivery. */
+  deliveryClosedShort: string;
+  deliveryClosedTitle: string;
+  deliveryClosedBody: string;
+  /** Success page: chat with the store about the order. `{no}` = order number. */
+  whatsappOrderBtn: string;
+  whatsappOrderMsg: string;
   discount: string;
   total: string;
   promoPh: string;
@@ -154,20 +165,7 @@ export interface Dictionary {
   privacy: LegalSection[];
 }
 
-export const EMAIL_ADDRESS = ["hello", "gypsuma.com"].join("@");
-export const WHATSAPP_URL = "https://wa.me/201012088779";
-export const PHONE_DISPLAY = "+20 10 12088779";
-export const PHONE_TEL = "+201012088779";
 export const PROMO_CODE = "GYPSUMA10";
-export const FREE_DELIVERY_THRESHOLD = 1500;
-export const DELIVERY_FEE = 60;
-
-export const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://instagram.com/gypsuma" },
-  { label: "Facebook", href: "https://facebook.com/gypsuma" },
-  { label: "TikTok", href: "https://tiktok.com/@gypsuma" },
-];
-
 export const DICTIONARIES: Record<Lang, Dictionary> = {
   en: {
     tagline: "Handmade Gypsum",
@@ -187,6 +185,10 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     heroCta: "Shop the collection",
     heroCta2: "Our story",
     heroDrag: "Drag to spin the set",
+    heroImageTitle: "Hand-splattered gypsum",
+    heroImageSub: "Cast in small batches · Cairo",
+    heroImageAlt:
+      "Navy gypsum vases, a lidded jar and an oval tray finished with white hand splatter",
     addBtn: "Add",
     featuredKicker: "The edit",
     featuredTitle: "Most loved pieces",
@@ -236,6 +238,13 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     subtotal: "Subtotal",
     delivery: "Delivery",
     deliveryFreeWord: "Free",
+    deliveryClosedShort: "Delivery paused",
+    deliveryClosedTitle: "Delivery is paused right now",
+    deliveryClosedBody:
+      "We are not taking new orders at the moment. Message us on WhatsApp and we will let you know as soon as delivery reopens.",
+    whatsappOrderBtn: "Confirm on WhatsApp",
+    whatsappOrderMsg:
+      "Hello Gypsuma! I just placed order {no} on your website and would like to confirm it.",
     discount: "Discount (GYPSUMA10)",
     total: "Total",
     promoPh: "Promo code",
@@ -245,7 +254,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     checkoutBtn: "Proceed to checkout",
     continueShopping: "← Continue shopping",
     remove: "Remove",
-    freeShipNote: "Free delivery on orders over 1,500 EGP",
+    freeShipNote: "Free delivery on orders over {amount}",
     checkoutTitle: "Checkout",
     contactInfo: "Contact",
     fullName: "Full name",
@@ -450,6 +459,10 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     heroCta: "تسوّق المجموعة",
     heroCta2: "قصتنا",
     heroDrag: "اسحب لتدوير الطقم",
+    heroImageTitle: "جبس مرشوش يدويًا",
+    heroImageSub: "يُصب بكميات صغيرة · القاهرة",
+    heroImageAlt:
+      "فازات جبس كحلية وعلبة بغطاء وصينية بيضاوية بلمسة رذاذ أبيض يدوي",
     addBtn: "أضف",
     featuredKicker: "المختارات",
     featuredTitle: "القطع الأكثر حبًا",
@@ -499,6 +512,13 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     subtotal: "المجموع الفرعي",
     delivery: "التوصيل",
     deliveryFreeWord: "مجاني",
+    deliveryClosedShort: "التوصيل متوقف حاليًا",
+    deliveryClosedTitle: "التوصيل متوقف مؤقتًا",
+    deliveryClosedBody:
+      "لا نستقبل طلبات جديدة في الوقت الحالي. راسلنا على واتساب وسنخبرك فور استئناف التوصيل.",
+    whatsappOrderBtn: "تأكيد الطلب عبر واتساب",
+    whatsappOrderMsg:
+      "مرحبًا جيبسوما! أتممت الطلب رقم {no} عبر موقعكم وأرغب في تأكيده.",
     discount: "الخصم (GYPSUMA10)",
     total: "الإجمالي",
     promoPh: "كود الخصم",
@@ -508,7 +528,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     checkoutBtn: "إتمام الطلب",
     continueShopping: "→ مواصلة التسوق",
     remove: "حذف",
-    freeShipNote: "توصيل مجاني للطلبات فوق ١٥٠٠ ج.م",
+    freeShipNote: "توصيل مجاني للطلبات فوق {amount}",
     checkoutTitle: "إتمام الطلب",
     contactInfo: "بيانات التواصل",
     fullName: "الاسم بالكامل",

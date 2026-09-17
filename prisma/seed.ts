@@ -8,6 +8,7 @@ import {
   FEATURED_IDS,
 } from "../src/lib/data/products";
 import { BUILTIN_POSTS } from "../src/lib/data/posts";
+import { DEFAULT_SETTINGS, toSettingsRow } from "../src/lib/settings";
 import { slugify } from "../src/lib/slug";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
@@ -87,7 +88,15 @@ async function main() {
     },
   });
 
-  console.log("Seeded products, posts and admin user.");
+  // Store settings: created once from the shipped defaults; admin edits win
+  // on re-seed because `update` is empty.
+  await prisma.storeSettings.upsert({
+    where: { id: "default" },
+    update: {},
+    create: { id: "default", ...toSettingsRow(DEFAULT_SETTINGS) },
+  });
+
+  console.log("Seeded products, posts, store settings and admin user.");
   console.log("Admin login: admin@gypsuma.com / gypsuma-admin");
 }
 

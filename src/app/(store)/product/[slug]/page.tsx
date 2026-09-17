@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
+import { SwrFallback } from "@/components/providers/swr-fallback";
 import { ProductDetail } from "@/components/store/product/product-detail";
+import { CATALOG_KEYS, getAllProducts } from "@/lib/catalog-server";
 import { prisma } from "@/lib/db";
 import { toProductDto } from "@/lib/serializers";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -79,40 +81,41 @@ export default async function ProductPage({ params }: Props) {
   if (!product) {
     const legacySlug = await getLegacySlug(slug);
     if (legacySlug) permanentRedirect(`/product/${legacySlug}`);
+    // Unknown slug: a real 404, not a random product (avoids soft-404s).
+    notFound();
   }
 
-  const jsonLd = product
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name: product.name.en,
-        alternateName: product.name.ar,
-        description: stripHtml(product.desc.en),
-        image: product.img.startsWith("http")
-          ? product.img
-          : `${SITE_URL}${product.img}`,
-        url: `${SITE_URL}/product/${product.slug}`,
-        category: product.category.name.en,
-        brand: { "@type": "Brand", name: SITE_NAME },
-        offers: {
-          "@type": "Offer",
-          price: product.price,
-          priceCurrency: "EGP",
-          availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/product/${product.slug}`,
-        },
-      }
-    : null;
+  // The detail view also renders related pieces, so seed the full catalog.
+  const products = await getAllProducts();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name.en,
+    alternateName: product.name.ar,
+    description: stripHtml(product.desc.en),
+    image: product.img.startsWith("http")
+      ? product.img
+      : `${SITE_URL}${product.img}`,
+    url: `${SITE_URL}/product/${product.slug}`,
+    category: product.category.name.en,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers: {
+      "@type": "Offer",
+      price: product.price,
+      priceCurrency: "EGP",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/product/${product.slug}`,
+    },
+  };
 
   return (
-    <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
+    <SwrFallback fallback={{ [CATALOG_KEYS.products]: products }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <ProductDetail productSlug={slug} />
-    </>
+    </SwrFallback>
   );
 }

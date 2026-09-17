@@ -5,10 +5,12 @@ import { FadeIn } from "@/components/store/fade-in";
 import { buttonVariants } from "@/components/ui/button";
 import { Kicker } from "@/components/ui/kicker";
 import { useDictionary } from "@/hooks/use-dictionary";
-import { WHATSAPP_URL } from "@/lib/i18n";
+import { useSettings } from "@/hooks/use-settings";
+import { whatsappHref } from "@/lib/settings";
 
 export function CustomCta() {
   const { t } = useDictionary();
+  const whatsappUrl = whatsappHref(useSettings());
 
   return (
     <section className="mx-auto max-w-[1240px] px-6 pb-25 pt-7.5 text-center">
@@ -28,14 +30,16 @@ export function CustomCta() {
             >
               {t.ctaBtn}
             </Link>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              {t.ctaWhats}
-            </a>
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener"
+                className={buttonVariants({ variant: "outline", size: "lg" })}
+              >
+                {t.ctaWhats}
+              </a>
+            )}
           </div>
         </div>
       </FadeIn>

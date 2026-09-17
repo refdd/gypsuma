@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ProductCard } from "@/components/store/product-card";
+import { ProductGrid } from "@/components/store/product-grid";
 import { Kicker } from "@/components/ui/kicker";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts, useCategories } from "@/hooks/use-products";
@@ -66,11 +66,7 @@ export function ShopContent() {
         {lang === "en" ? `${list.length} pieces` : `${list.length} قطعة`}
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5.5">
-        {list.map((product) => (
-          <ProductCard key={product.slug} product={product} />
-        ))}
-      </div>
+      <ProductGrid products={list} />
     </main>
   );
 }

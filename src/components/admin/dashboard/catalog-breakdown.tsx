@@ -7,7 +7,7 @@ export function CatalogBreakdown() {
   const max = Math.max(1, ...categories.map((c) => c.productCount));
 
   return (
-    <div className="rounded-[20px] border border-line bg-paper p-6.5">
+    <div className="rounded-[20px] border border-line bg-paper p-5 sm:p-6.5">
       <div className="mb-4.5 font-display text-xl font-semibold">Catalog</div>
       {categories.map((category) => (
         <div key={category.id} className="mb-3.5">

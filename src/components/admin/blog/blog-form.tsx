@@ -99,7 +99,7 @@ export function BlogForm({ post }: BlogFormProps) {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="mt-6 rounded-[20px] border border-line bg-paper p-7.5"
+        className="mt-6 rounded-[20px] border border-line bg-paper p-5 sm:p-7.5"
         noValidate
       >
         <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2">

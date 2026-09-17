@@ -9,7 +9,7 @@ import { looksLikeHtml } from "@/lib/utils";
 export function PostDetail({ postSlug }: { postSlug: string }) {
   const { lang, t } = useDictionary();
   const posts = useAllPosts();
-  const post = posts.find((p) => p.slug === postSlug) ?? posts[0];
+  const post = posts.find((p) => p.slug === postSlug);
 
   // Posts still loading — render nothing yet.
   if (!post) return <main className="min-h-[60vh]" />;

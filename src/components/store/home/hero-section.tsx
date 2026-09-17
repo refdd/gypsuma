@@ -5,7 +5,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
 import { useDictionary } from "@/hooks/use-dictionary";
+import { useWebGLSupport } from "@/hooks/use-webgl-support";
 import { cn } from "@/lib/utils";
+import { HeroImage } from "./hero-image";
 
 const Hero3D = dynamic(() => import("./hero-3d").then((mod) => mod.Hero3D), {
   ssr: false,
@@ -13,11 +15,22 @@ const Hero3D = dynamic(() => import("./hero-3d").then((mod) => mod.Hero3D), {
 
 export function HeroSection() {
   const { lang, t } = useDictionary();
+  const webgl = useWebGLSupport();
+  const side: 1 | -1 = lang === "ar" ? -1 : 1;
+  // null while hydrating, then the interactive set or the photo fallback.
+  const visual = webgl === null ? null : webgl ? "3d" : "image";
 
   return (
-    <section className="relative flex min-h-[max(660px,92vh)] items-center overflow-hidden bg-linear-to-b from-cream-soft via-cream via-55% to-cream-deep">
+    <section
+      className={cn(
+        "relative flex min-h-[max(660px,92vh)] items-center overflow-hidden bg-linear-to-b from-cream-soft via-cream via-55% to-cream-deep",
+        // Below 960px the photo hero stacks under the copy (see HeroImage).
+        visual === "image" && "max-[960px]:pb-80",
+      )}
+    >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_38%,rgba(213,173,88,0.16),transparent_55%)]" />
-      <Hero3D side={lang === "ar" ? -1 : 1} />
+      {visual === "3d" && <Hero3D side={side} />}
+      {visual === "image" && <HeroImage side={side} />}
 
       <div className="pointer-events-none relative z-2 mx-auto w-full max-w-[1240px] px-8 py-15">
         <motion.div
@@ -67,13 +80,15 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-5.5 z-2 flex justify-center">
-        <div className="flex animate-float items-center gap-[9px] text-[12.5px] uppercase tracking-[0.14em] text-[#5B6688]">
-          <span className="inline-block h-px w-6.5 bg-khaki" />
-          <span>{t.heroDrag}</span>
-          <span className="inline-block h-px w-6.5 bg-khaki" />
+      {visual === "3d" && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-5.5 z-2 flex justify-center">
+          <div className="flex animate-float items-center gap-[9px] text-[12.5px] uppercase tracking-[0.14em] text-[#5B6688]">
+            <span className="inline-block h-px w-6.5 bg-khaki" />
+            <span>{t.heroDrag}</span>
+            <span className="inline-block h-px w-6.5 bg-khaki" />
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

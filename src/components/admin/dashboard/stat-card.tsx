@@ -7,11 +7,11 @@ interface StatCardProps {
 
 export function StatCard({ label, value, sub, highlight }: StatCardProps) {
   return (
-    <div className="rounded-[20px] border border-line bg-paper p-6">
+    <div className="rounded-[20px] border border-line bg-paper p-4 sm:p-6">
       <div className="text-[12.5px] uppercase tracking-[0.08em] text-taupe">
         {label}
       </div>
-      <div className="mt-2.5 font-display text-[32px] font-semibold">
+      <div className="mt-2 font-display text-[26px] font-semibold sm:mt-2.5 sm:text-[32px]">
         {value}
       </div>
       <div

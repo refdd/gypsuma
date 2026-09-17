@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
+import { SwrFallback } from "@/components/providers/swr-fallback";
 import { PostDetail } from "@/components/store/blog/post-detail";
+import { CATALOG_KEYS, getAllPosts } from "@/lib/catalog-server";
 import { prisma } from "@/lib/db";
 import { toPostDto } from "@/lib/serializers";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -70,33 +72,31 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) {
     const legacySlug = await getLegacySlug(slug);
     if (legacySlug) permanentRedirect(`/blog/${legacySlug}`);
+    // Unknown slug: a real 404, not the first post (avoids soft-404s).
+    notFound();
   }
 
-  const jsonLd = post
-    ? {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: post.title.en,
-        alternativeHeadline: post.title.ar,
-        description: post.excerpt.en,
-        image: post.img.startsWith("http")
-          ? post.img
-          : `${SITE_URL}${post.img}`,
-        url: `${SITE_URL}/blog/${post.slug}`,
-        author: { "@type": "Organization", name: SITE_NAME },
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      }
-    : null;
+  const posts = await getAllPosts();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title.en,
+    alternativeHeadline: post.title.ar,
+    description: post.excerpt.en,
+    image: post.img.startsWith("http") ? post.img : `${SITE_URL}${post.img}`,
+    url: `${SITE_URL}/blog/${post.slug}`,
+    author: { "@type": "Organization", name: SITE_NAME },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
 
   return (
-    <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
+    <SwrFallback fallback={{ [CATALOG_KEYS.posts]: posts }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PostDetail postSlug={slug} />
-    </>
+    </SwrFallback>
   );
 }

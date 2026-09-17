@@ -13,8 +13,19 @@ import TableRow from "@mui/material/TableRow";
 import { mutate } from "swr";
 import { useAllProducts } from "@/hooks/use-products";
 import { apiSend } from "@/lib/api-client";
+import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
+
+const SOURCE_CHIP = {
+  builtin: { label: "Built-in", bgcolor: "#F0E9DB", color: "#5B6688" },
+  custom: { label: "Custom", bgcolor: "#EFE8D9", color: "#A97F2C" },
+} as const;
+
+function SourceChip({ builtin }: { builtin: boolean }) {
+  const { label, ...sx } = SOURCE_CHIP[builtin ? "builtin" : "custom"];
+  return <Chip label={label} size="small" sx={sx} />;
+}
 
 export function ProductsTable() {
   const router = useRouter();
@@ -31,10 +42,42 @@ export function ProductsTable() {
     }
   };
 
+  const actions = (product: Product) =>
+    product.builtin ? (
+      <span className="text-xs text-[#99A2B8]">Built-in</span>
+    ) : (
+      <div className="flex gap-1.5 md:justify-end">
+        <Button
+          size="small"
+          variant="contained"
+          disableElevation
+          sx={{
+            bgcolor: "#F2EBDC",
+            color: "#242E52",
+            "&:hover": { bgcolor: "#DDD4C2" },
+          }}
+          onClick={() => router.push(`/admin/products/${product.slug}/edit`)}
+        >
+          Edit
+        </Button>
+        <Button
+          size="small"
+          variant="outlined"
+          color="error"
+          sx={{ borderColor: "#DDD4C2" }}
+          onClick={() => handleDelete(product.slug)}
+        >
+          Del
+        </Button>
+      </div>
+    );
+
   return (
     <main>
-      <div className="flex flex-wrap items-center justify-between gap-4.5">
-        <h1 className="font-display text-[34px] font-semibold">Products</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-[26px] font-semibold sm:text-[34px]">
+          Products
+        </h1>
         <Button
           component={Link}
           href="/admin/products/new"
@@ -46,7 +89,45 @@ export function ProductsTable() {
         </Button>
       </div>
 
-      <TableContainer className="mt-6 overflow-hidden rounded-[20px] border border-line bg-paper">
+      {/* Phone: one card per product — a 6-column table can't fit 360px. */}
+      <div className="mt-5 flex flex-col gap-3 md:hidden">
+        {products.map((product) => (
+          <div
+            key={product.slug}
+            className="rounded-[18px] border border-line bg-paper p-4"
+          >
+            <div className="flex gap-3.5">
+              <img
+                src={product.img}
+                alt={product.name.en}
+                className="h-16 w-16 shrink-0 rounded-[12px] bg-linen object-cover"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="text-[14.5px] font-medium leading-snug">
+                  {product.name.en}
+                </div>
+                <div dir="rtl" className="text-start text-[12.5px] text-taupe">
+                  {product.name.ar}
+                </div>
+                <div className="mt-1 truncate text-[12px] text-[#99A2B8]">
+                  /{product.slug}
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sand pt-3 text-[13.5px]">
+              <span className="font-semibold">
+                {formatPrice(product.price, "en")}
+              </span>
+              <span className="text-coffee">{product.category.name.en}</span>
+              <SourceChip builtin={product.builtin} />
+              <div className="ms-auto">{actions(product)}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Tablet and up: the full table. */}
+      <TableContainer className="mt-6 hidden overflow-x-auto rounded-[20px] border border-line bg-paper md:block">
         <Table>
           <TableHead>
             <TableRow>
@@ -72,10 +153,15 @@ export function ProductsTable() {
                   <div className="text-[14.5px] font-medium">
                     {product.name.en}
                   </div>
-                  <div dir="rtl" className="text-start text-[12.5px] text-taupe">
+                  <div
+                    dir="rtl"
+                    className="text-start text-[12.5px] text-taupe"
+                  >
                     {product.name.ar}
                   </div>
-                  <div className="text-[12px] text-[#99A2B8]">/{product.slug}</div>
+                  <div className="text-[12px] text-[#99A2B8]">
+                    /{product.slug}
+                  </div>
                 </TableCell>
                 <TableCell sx={{ color: "#4A5578" }}>
                   {product.category.name.en}
@@ -84,52 +170,9 @@ export function ProductsTable() {
                   {formatPrice(product.price, "en")}
                 </TableCell>
                 <TableCell>
-                  {product.builtin ? (
-                    <Chip
-                      label="Built-in"
-                      size="small"
-                      sx={{ bgcolor: "#F0E9DB", color: "#5B6688" }}
-                    />
-                  ) : (
-                    <Chip
-                      label="Custom"
-                      size="small"
-                      sx={{ bgcolor: "#EFE8D9", color: "#A97F2C" }}
-                    />
-                  )}
+                  <SourceChip builtin={product.builtin} />
                 </TableCell>
-                <TableCell align="right">
-                  {product.builtin ? (
-                    <span className="text-xs text-[#99A2B8]">Built-in</span>
-                  ) : (
-                    <div className="flex justify-end gap-1.5">
-                      <Button
-                        size="small"
-                        variant="contained"
-                        disableElevation
-                        sx={{
-                          bgcolor: "#F2EBDC",
-                          color: "#242E52",
-                          "&:hover": { bgcolor: "#DDD4C2" },
-                        }}
-                        onClick={() =>
-                          router.push(`/admin/products/${product.slug}/edit`)
-                        }
-                      >
-                        Edit
-                      </Button>
-                      <Button
-                        size="small"
-                        variant="outlined"
-                        color="error"
-                        sx={{ borderColor: "#DDD4C2" }}
-                        onClick={() => handleDelete(product.slug)}
-                      >
-                        Del
-                      </Button>
-                    </div>
-                  )}
-                </TableCell>
+                <TableCell align="right">{actions(product)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

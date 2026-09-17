@@ -7,10 +7,11 @@ import type { Product } from "@/lib/types";
 import { ProductForm } from "./product-form";
 
 export function EditProductContent({ productSlug }: { productSlug: string }) {
-  const { data: product, error, isLoading } = useSWR<Product>(
-    `/api/products/${productSlug}`,
-    fetcher,
-  );
+  const {
+    data: product,
+    error,
+    isLoading,
+  } = useSWR<Product>(`/api/products/${productSlug}`, fetcher);
 
   if (isLoading) return null;
 

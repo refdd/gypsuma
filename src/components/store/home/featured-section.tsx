@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FadeIn } from "@/components/store/fade-in";
-import { ProductCard } from "@/components/store/product-card";
+import { ProductGrid } from "@/components/store/product-grid";
 import { Kicker } from "@/components/ui/kicker";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useFeaturedProducts } from "@/hooks/use-products";
@@ -29,13 +29,7 @@ export function FeaturedSection() {
           {t.viewAll}
         </Link>
       </FadeIn>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5.5">
-        {featured.map((product, i) => (
-          <FadeIn key={product.slug} delay={i * 0.08}>
-            <ProductCard product={product} />
-          </FadeIn>
-        ))}
-      </div>
+      <ProductGrid products={featured} mobile="slider" animate />
     </section>
   );
 }

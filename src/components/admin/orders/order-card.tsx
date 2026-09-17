@@ -39,7 +39,7 @@ export function OrderCard({ order }: { order: Order }) {
     : "";
 
   return (
-    <div className="rounded-[20px] border border-line bg-paper px-6.5 py-5.5">
+    <div className="rounded-[20px] border border-line bg-paper px-4 py-4.5 sm:px-6.5 sm:py-5.5">
       <div className="flex flex-wrap items-center gap-4">
         <div className="text-base font-semibold">{order.no}</div>
         <div className="text-[13px] text-taupe">{dateStr}</div>
@@ -65,10 +65,12 @@ export function OrderCard({ order }: { order: Order }) {
             {order.items.map((item, i) => (
               <TableRow key={i} sx={{ "&:last-child td": { border: 0 } }}>
                 <TableCell sx={{ px: 0 }}>
-                  {item.name}{" "}
-                  <span className="text-taupe">× {item.qty}</span>
+                  {item.name} <span className="text-taupe">× {item.qty}</span>
                   {item.note && (
-                    <span className="text-clay"> · &ldquo;{item.note}&rdquo;</span>
+                    <span className="text-clay">
+                      {" "}
+                      · &ldquo;{item.note}&rdquo;
+                    </span>
                   )}
                 </TableCell>
                 <TableCell align="right" sx={{ px: 0, color: "#4A5578" }}>

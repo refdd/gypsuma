@@ -5,11 +5,18 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
 import { useDictionary } from "@/hooks/use-dictionary";
+import { useSettings } from "@/hooks/use-settings";
+import { whatsappHref } from "@/lib/settings";
 import { useOrderStore } from "@/stores/order-store";
 
 export function SuccessContent() {
   const { t } = useDictionary();
   const lastOrderNo = useOrderStore((state) => state.lastOrderNo);
+  const settings = useSettings();
+  // Lets the shopper open a chat with the store about this exact order.
+  const whatsappUrl = lastOrderNo
+    ? whatsappHref(settings, t.whatsappOrderMsg.replace("{no}", lastOrderNo))
+    : "";
 
   return (
     <main className="mx-auto max-w-[680px] px-6 pb-[130px] pt-25 text-center">
@@ -53,6 +60,16 @@ export function SuccessContent() {
         {t.successSub}
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+        {whatsappUrl && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener"
+            className={buttonVariants({ variant: "accent", size: "lg" })}
+          >
+            {t.whatsappOrderBtn}
+          </a>
+        )}
         <Link
           href="/shop"
           className={buttonVariants({ variant: "primary", size: "lg" })}

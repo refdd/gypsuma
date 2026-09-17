@@ -4,16 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useCategories } from "@/hooks/use-products";
-import {
-  EMAIL_ADDRESS,
-  PHONE_DISPLAY,
-  PHONE_TEL,
-  SOCIAL_LINKS,
-} from "@/lib/i18n";
+import { useSettings } from "@/hooks/use-settings";
+import { phoneHref, socialLinks } from "@/lib/settings";
 
 export function Footer() {
   const { lang, t } = useDictionary();
   const categories = useCategories();
+  const settings = useSettings();
+  const { phone, email } = settings.contact;
 
   const shopLinks = [
     { href: "/shop", label: t.allPieces },
@@ -47,7 +45,7 @@ export function Footer() {
               {t.footerTag}
             </p>
             <div className="mt-4.5 flex flex-wrap gap-2">
-              {SOCIAL_LINKS.map(({ label, href }) => (
+              {socialLinks(settings).map(({ label, href }) => (
                 <a
                   key={label}
                   href={href}
@@ -100,19 +98,23 @@ export function Footer() {
               {t.footContact}
             </div>
             <div className="flex flex-col gap-2.5 text-[14.5px]">
-              <a
-                dir="ltr"
-                href={`tel:${PHONE_TEL}`}
-                className="text-start transition-colors hover:text-cream"
-              >
-                {PHONE_DISPLAY}
-              </a>
-              <a
-                href={`mailto:${EMAIL_ADDRESS}`}
-                className="transition-colors hover:text-cream"
-              >
-                {EMAIL_ADDRESS}
-              </a>
+              {phone && (
+                <a
+                  dir="ltr"
+                  href={phoneHref(settings)}
+                  className="text-start transition-colors hover:text-cream"
+                >
+                  {phone}
+                </a>
+              )}
+              {email && (
+                <a
+                  href={`mailto:`}
+                  className="transition-colors hover:text-cream"
+                >
+                  {email}
+                </a>
+              )}
               <span>{t.cLocV}</span>
               <span className="text-[13px] text-stone">{t.footDelivery}</span>
             </div>

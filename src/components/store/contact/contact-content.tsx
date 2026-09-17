@@ -2,16 +2,16 @@
 
 import { Kicker } from "@/components/ui/kicker";
 import { useDictionary } from "@/hooks/use-dictionary";
-import {
-  EMAIL_ADDRESS,
-  PHONE_DISPLAY,
-  SOCIAL_LINKS,
-  WHATSAPP_URL,
-} from "@/lib/i18n";
+import { useSettings } from "@/hooks/use-settings";
+import { socialLinks, whatsappHref } from "@/lib/settings";
 import { ContactForm } from "./contact-form";
 
 export function ContactContent() {
   const { t } = useDictionary();
+  const settings = useSettings();
+  const { phone, whatsapp, email } = settings.contact;
+  const whatsappUrl = whatsappHref(settings);
+  const socials = socialLinks(settings);
 
   const infoRows = [
     { label: t.cLoc, value: t.cLocV },
@@ -30,24 +30,28 @@ export function ContactContent() {
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-start gap-10">
         <div className="flex flex-col gap-3.5">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener"
-            className="flex justify-between gap-4 rounded-[18px] border border-line-soft bg-paper/60 px-6 py-5.5 transition-colors hover:bg-paper"
-          >
-            <span className="text-[15.5px] font-semibold">{t.cWhats}</span>
-            <span dir="ltr" className="text-stone">
-              {PHONE_DISPLAY}
-            </span>
-          </a>
-          <a
-            href={`mailto:${EMAIL_ADDRESS}`}
-            className="flex justify-between gap-4 rounded-[18px] border border-line-soft bg-paper/60 px-6 py-5.5 transition-colors hover:bg-paper"
-          >
-            <span className="text-[15.5px] font-semibold">{t.cEmail}</span>
-            <span className="text-stone">{EMAIL_ADDRESS}</span>
-          </a>
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener"
+              className="flex justify-between gap-4 rounded-[18px] border border-line-soft bg-paper/60 px-6 py-5.5 transition-colors hover:bg-paper"
+            >
+              <span className="text-[15.5px] font-semibold">{t.cWhats}</span>
+              <span dir="ltr" className="text-stone">
+                {whatsapp || phone}
+              </span>
+            </a>
+          )}
+          {email && (
+            <a
+              href={`mailto:`}
+              className="flex justify-between gap-4 rounded-[18px] border border-line-soft bg-paper/60 px-6 py-5.5 transition-colors hover:bg-paper"
+            >
+              <span className="text-[15.5px] font-semibold">{t.cEmail}</span>
+              <span className="text-stone">{email}</span>
+            </a>
+          )}
           {infoRows.map(({ label, value }) => (
             <div
               key={label}
@@ -57,10 +61,11 @@ export function ContactContent() {
               <span className="text-stone">{value}</span>
             </div>
           ))}
+          {socials.length > 0 && (
           <div className="rounded-[18px] border border-line-soft bg-paper/60 px-6 py-5.5">
             <div className="mb-3 text-[15.5px] font-semibold">{t.followUs}</div>
             <div className="flex flex-wrap gap-2.5">
-              {SOCIAL_LINKS.map(({ label, href }) => (
+              {socials.map(({ label, href }) => (
                 <a
                   key={label}
                   href={href}
@@ -73,6 +78,7 @@ export function ContactContent() {
               ))}
             </div>
           </div>
+          )}
         </div>
 
         <ContactForm />

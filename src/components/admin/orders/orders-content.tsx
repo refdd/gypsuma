@@ -8,7 +8,9 @@ export function OrdersContent() {
 
   return (
     <main>
-      <h1 className="font-display text-[34px] font-semibold">Orders</h1>
+      <h1 className="font-display text-[26px] font-semibold sm:text-[34px]">
+        Orders
+      </h1>
 
       {orders.length === 0 && !isLoading ? (
         <div className="mt-6 rounded-[20px] border border-dashed border-line-warm bg-[#FAF7F0] px-5 py-15 text-center text-[14.5px] text-taupe">

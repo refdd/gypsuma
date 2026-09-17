@@ -2,6 +2,37 @@ export type Lang = "en" | "ar";
 
 export type Localized = Record<Lang, string>;
 
+/** Store-wide settings managed in the admin panel (single row). */
+export interface StoreSettings {
+  delivery: {
+    /** When false, checkout is paused and the API refuses new orders. */
+    enabled: boolean;
+    /** Flat fee in EGP. */
+    fee: number;
+    /** Free delivery above the threshold is a separate switch. */
+    freeEnabled: boolean;
+    /** Orders at or above this amount (after discount) ship free. */
+    freeThreshold: number;
+  };
+  contact: {
+    /** As displayed, e.g. "+20 10 12088779". */
+    phone: string;
+    /** Number that receives WhatsApp chats and order follow-ups. */
+    whatsapp: string;
+    email: string;
+  };
+  social: {
+    instagram: string;
+    facebook: string;
+    tiktok: string;
+  };
+  languages: {
+    default: Lang;
+    /** Which storefront languages visitors can use. At least one is true. */
+    enabled: Record<Lang, boolean>;
+  };
+}
+
 /** Managed in the admin panel; the four built-in ids are seeded. */
 export interface Category {
   id: string;

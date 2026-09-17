@@ -8,7 +8,8 @@ import {
   orderConfirmationHtml,
   orderConfirmationSubject,
 } from "@/lib/email/order-confirmation";
-import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD } from "@/lib/i18n";
+import { deliveryFor } from "@/lib/settings";
+import { getSettings } from "@/lib/settings-server";
 import { toOrderDto } from "@/lib/serializers";
 import { normalizeEgyptPhone } from "@/lib/phone";
 import { generateOrderNo } from "@/lib/utils";
@@ -28,6 +29,10 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = orderBodySchema.parse(await request.json());
+    const settings = await getSettings();
+    if (!settings.delivery.enabled) {
+      return jsonError("Delivery is paused right now. Please try again later.", 409);
+    }
 
     // Prices and totals are computed server-side from the catalog.
     const products = await prisma.product.findMany({
@@ -51,8 +56,7 @@ export async function POST(request: Request) {
     const discount = isValidPromo(body.promoCode)
       ? Math.round(subtotal * 0.1)
       : 0;
-    const delivery =
-      subtotal - discount >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+    const delivery = deliveryFor(subtotal - discount, settings);
 
     const normalizedPhone = normalizeEgyptPhone(body.customer.phone);
     if (!normalizedPhone) {
@@ -84,7 +88,7 @@ export async function POST(request: Request) {
       sendEmail({
         to: dto.customer.email,
         subject: orderConfirmationSubject(dto, body.lang),
-        html: orderConfirmationHtml(dto, body.lang),
+        html: orderConfirmationHtml(dto, body.lang, settings.contact),
       }).catch((error) => console.error("Order email failed:", error));
     }
 

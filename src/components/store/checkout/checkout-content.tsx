@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts } from "@/hooks/use-products";
+import { useSettings } from "@/hooks/use-settings";
 import { apiSend } from "@/lib/api-client";
 import { computeCartTotals } from "@/lib/cart";
 import { PROMO_CODE } from "@/lib/i18n";
@@ -21,6 +22,8 @@ export function CheckoutContent() {
   const { lang, t } = useDictionary();
   const router = useRouter();
   const products = useAllProducts();
+  const settings = useSettings();
+  const deliveryClosed = !settings.delivery.enabled;
   const items = useCartStore((state) => state.items);
   const promoApplied = useCartStore((state) => state.promoApplied);
   const clearCart = useCartStore((state) => state.clear);
@@ -46,9 +49,13 @@ export function CheckoutContent() {
     },
   });
 
-  const totals = computeCartTotals(items, products, promoApplied);
+  const totals = computeCartTotals(items, products, promoApplied, settings);
 
   const onSubmit = async (values: CheckoutFormValues) => {
+    if (deliveryClosed) {
+      showToast(t.deliveryClosedShort);
+      return;
+    }
     if (items.length === 0) {
       router.push("/cart");
       return;
@@ -98,6 +105,7 @@ export function CheckoutContent() {
           <OrderSummaryPanel
             totals={totals}
             cartEmpty={items.length === 0}
+            deliveryClosed={deliveryClosed}
             submitting={submitting}
           />
         </form>

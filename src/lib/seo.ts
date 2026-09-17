@@ -1,4 +1,5 @@
-import { EMAIL_ADDRESS, PHONE_TEL, SOCIAL_LINKS } from "@/lib/i18n";
+import { phoneHref, socialLinks } from "@/lib/settings";
+import type { StoreSettings } from "@/lib/types";
 
 /** Canonical production origin — used for metadataBase, sitemap and JSON-LD. */
 export const SITE_URL = "https://www.gypsuma.com";
@@ -27,7 +28,11 @@ export const SITE_KEYWORDS = [
 ];
 
 /** Organization + WebSite structured data rendered once in the root layout. */
-export function buildSiteJsonLd() {
+export function buildSiteJsonLd(settings: StoreSettings) {
+  const telephone = phoneHref(settings).replace(/^tel:/, "");
+  const languages = (["en", "ar"] as const).filter(
+    (lang) => settings.languages.enabled[lang],
+  );
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -37,9 +42,9 @@ export function buildSiteJsonLd() {
         name: SITE_NAME,
         url: SITE_URL,
         logo: `${SITE_URL}${LOGO_IMAGE}`,
-        email: EMAIL_ADDRESS,
-        telephone: PHONE_TEL,
-        sameAs: SOCIAL_LINKS.map((s) => s.href),
+        ...(settings.contact.email && { email: settings.contact.email }),
+        ...(telephone && { telephone }),
+        sameAs: socialLinks(settings).map((s) => s.href),
         address: {
           "@type": "PostalAddress",
           addressLocality: "Cairo",
@@ -47,9 +52,9 @@ export function buildSiteJsonLd() {
         },
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: PHONE_TEL,
+          ...(telephone && { telephone }),
           contactType: "customer service",
-          availableLanguage: ["en", "ar"],
+          availableLanguage: languages,
         },
       },
       {
@@ -58,7 +63,7 @@ export function buildSiteJsonLd() {
         name: SITE_NAME,
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
-        inLanguage: ["en", "ar"],
+        inLanguage: languages,
       },
     ],
   };

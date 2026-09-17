@@ -10,12 +10,15 @@ interface OrderSummaryPanelProps {
   totals: CartTotals;
   cartEmpty: boolean;
   submitting?: boolean;
+  /** Admin paused delivery: explain and block ordering. */
+  deliveryClosed?: boolean;
 }
 
 export function OrderSummaryPanel({
   totals,
   cartEmpty,
   submitting,
+  deliveryClosed = false,
 }: OrderSummaryPanelProps) {
   const { lang, t } = useDictionary();
   const items = useCartStore((state) => state.items);
@@ -63,9 +66,11 @@ export function OrderSummaryPanel({
         <div className="flex justify-between py-1.5 text-[14.5px] text-gold-soft">
           <span>{t.delivery}</span>
           <span>
-            {totals.delivery === 0
-              ? t.deliveryFreeWord
-              : formatPrice(totals.delivery, lang)}
+            {deliveryClosed
+              ? t.deliveryClosedShort
+              : totals.delivery === 0
+                ? t.deliveryFreeWord
+                : formatPrice(totals.delivery, lang)}
           </span>
         </div>
         <div className="mt-2 flex justify-between border-t border-ink-soft pt-3.5 text-[19px] font-semibold">
@@ -73,6 +78,15 @@ export function OrderSummaryPanel({
           <span>{formatPrice(totals.total, lang)}</span>
         </div>
       </div>
+
+      {deliveryClosed && (
+        <div className="mt-3.5 rounded-xl border border-[rgba(213,173,88,0.5)] bg-[rgba(213,173,88,0.18)] px-4 py-3 text-[13.5px] text-[#E5C98E]">
+          <div className="font-semibold">{t.deliveryClosedTitle}</div>
+          <div className="mt-1 text-[13px] leading-[1.6] opacity-90">
+            {t.deliveryClosedBody}
+          </div>
+        </div>
+      )}
 
       {cartEmpty && (
         <div className="mt-3.5 rounded-xl border border-[rgba(213,173,88,0.5)] bg-[rgba(213,173,88,0.18)] px-4 py-3 text-[13.5px] text-[#E5C98E]">
@@ -82,7 +96,7 @@ export function OrderSummaryPanel({
 
       <button
         type="submit"
-        disabled={cartEmpty || submitting}
+        disabled={cartEmpty || submitting || deliveryClosed}
         className="mt-5 w-full cursor-pointer rounded-full bg-clay py-[17px] text-[15.5px] font-semibold text-[#FFFDF9] transition-colors hover:bg-clay-deep disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "…" : t.placeOrder}

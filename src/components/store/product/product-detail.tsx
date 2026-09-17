@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ProductCard } from "@/components/store/product-card";
+import { ProductGrid } from "@/components/store/product-grid";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,8 +19,7 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
   const showToast = useToastStore((state) => state.showToast);
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
-  const product =
-    products.find((p) => p.slug === productSlug) ?? products[6] ?? products[0];
+  const product = products.find((p) => p.slug === productSlug);
 
   // Catalog still loading (or genuinely empty) — render nothing yet.
   if (!product) return <main className="min-h-[60vh]" />;
@@ -122,7 +121,11 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
                 +
               </button>
             </div>
-            <Button onClick={handleAdd} size="xl" className="min-w-[220px] flex-1">
+            <Button
+              onClick={handleAdd}
+              size="xl"
+              className="min-w-[220px] flex-1"
+            >
               {t.addToCartBtn}
             </Button>
           </div>
@@ -146,11 +149,7 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
           <h2 className="mb-6.5 font-display text-[clamp(26px,3vw,38px)] font-semibold">
             {t.relatedTitle}
           </h2>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5.5">
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
+          <ProductGrid products={related} mobile="slider" />
         </div>
       )}
     </main>

@@ -1,6 +1,5 @@
-import { EMAIL_ADDRESS, PHONE_DISPLAY } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
-import type { Lang, Order } from "@/lib/types";
+import type { Lang, Order, StoreSettings } from "@/lib/types";
 
 /**
  * Branded order-confirmation email, styled like the storefront
@@ -79,7 +78,14 @@ export function orderConfirmationSubject(order: Order, lang: Lang): string {
   return STRINGS[lang].subject(order.no);
 }
 
-export function orderConfirmationHtml(order: Order, lang: Lang): string {
+export function orderConfirmationHtml(
+  order: Order,
+  lang: Lang,
+  contact: StoreSettings["contact"],
+): string {
+  const contactLine = [contact.phone, contact.email]
+    .filter(Boolean)
+    .join(" · ");
   const s = STRINGS[lang];
   const dir = lang === "ar" ? "rtl" : "ltr";
   const align = lang === "ar" ? "right" : "left";
@@ -179,7 +185,7 @@ export function orderConfirmationHtml(order: Order, lang: Lang): string {
         <!-- footer -->
         <tr><td style="background:#242E52;border-radius:0 0 22px 22px;padding:28px 40px;text-align:center;">
           <div style="font:13px/1.7 ${SANS};color:#E0CFA8;">${s.footerTag}</div>
-          <div style="font:13px ${SANS};color:#99A2B8;margin-top:10px;" dir="ltr">${PHONE_DISPLAY} · ${EMAIL_ADDRESS}</div>
+          <div style="font:13px ${SANS};color:#99A2B8;margin-top:10px;" dir="ltr">${contactLine}</div>
           <div style="font:12px ${SANS};color:#99A2B8;margin-top:14px;">${s.footerRights}</div>
         </td></tr>
 

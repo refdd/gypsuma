@@ -29,7 +29,11 @@ interface CategoryDialogProps {
   onClose: () => void;
 }
 
-export function CategoryDialog({ open, category, onClose }: CategoryDialogProps) {
+export function CategoryDialog({
+  open,
+  category,
+  onClose,
+}: CategoryDialogProps) {
   const showToast = useToastStore((state) => state.showToast);
   const editing = Boolean(category);
 
@@ -77,7 +81,14 @@ export function CategoryDialog({ open, category, onClose }: CategoryDialogProps)
         <DialogTitle sx={{ fontWeight: 600 }}>
           {editing ? "Edit category" : "New category"}
         </DialogTitle>
-        <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2.5, pt: "8px !important" }}>
+        <DialogContent
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 2.5,
+            pt: "8px !important",
+          }}
+        >
           <TextField
             label="Name (English) *"
             placeholder="e.g. Wall Art"

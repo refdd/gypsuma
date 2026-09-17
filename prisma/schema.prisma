@@ -134,6 +134,39 @@ model OrderItem {
   @@map("order_items")
 }
 
+enum Lang {
+  en
+  ar
+}
+
+/// Store-wide settings edited in the admin panel. Single row, id "default".
+model StoreSettings {
+  id                    String   @id @default("default")
+  /// When off, checkout is paused and the API refuses new orders.
+  deliveryEnabled       Boolean  @default(true)
+  /// Flat delivery fee in EGP.
+  deliveryFee           Int      @default(60)
+  /// Free delivery above a threshold can be switched off independently.
+  freeDeliveryEnabled   Boolean  @default(true)
+  /// Orders at or above this amount (after discount) ship free.
+  freeDeliveryThreshold Int      @default(1500)
+  /// Public phone number, as displayed (e.g. +20 10 12088779).
+  phone                 String   @default("")
+  /// WhatsApp number that receives customer chats and order follow-ups.
+  whatsapp              String   @default("")
+  email                 String   @default("")
+  instagram             String   @default("")
+  facebook              String   @default("")
+  tiktok                String   @default("")
+  /// Language a first-time visitor sees.
+  defaultLang           Lang     @default(ar)
+  enabledEn             Boolean  @default(true)
+  enabledAr             Boolean  @default(true)
+  updatedAt             DateTime @updatedAt
+
+  @@map("store_settings")
+}
+
 /// Admin users — table only for now; login comes later.
 model User {
   id           String   @id @default(cuid())

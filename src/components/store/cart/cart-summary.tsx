@@ -5,13 +5,16 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts } from "@/hooks/use-products";
+import { useSettings } from "@/hooks/use-settings";
 import { computeCartTotals } from "@/lib/cart";
+import { fillAmount } from "@/lib/settings";
 import { cn, formatPrice } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 
 export function CartSummary() {
   const { lang, t } = useDictionary();
   const products = useAllProducts();
+  const settings = useSettings();
   const items = useCartStore((state) => state.items);
   const promoApplied = useCartStore((state) => state.promoApplied);
   const applyPromo = useCartStore((state) => state.applyPromo);
@@ -20,7 +23,9 @@ export function CartSummary() {
     null,
   );
 
-  const totals = computeCartTotals(items, products, promoApplied);
+  const totals = computeCartTotals(items, products, promoApplied, settings);
+  const deliveryClosed = !settings.delivery.enabled;
+  const { freeEnabled, freeThreshold } = settings.delivery;
 
   const handleApply = () => {
     const ok = applyPromo(code);
@@ -45,10 +50,12 @@ export function CartSummary() {
       )}
       <div className="flex justify-between py-2 text-[15px] text-coffee">
         <span>{t.delivery}</span>
-        <span>
-          {totals.delivery === 0
-            ? t.deliveryFreeWord
-            : formatPrice(totals.delivery, lang)}
+        <span className={cn(deliveryClosed && "text-rust")}>
+          {deliveryClosed
+            ? t.deliveryClosedShort
+            : totals.delivery === 0
+              ? t.deliveryFreeWord
+              : formatPrice(totals.delivery, lang)}
         </span>
       </div>
       <div className="mt-2.5 flex justify-between border-t border-line-soft pt-4 text-[19px] font-semibold">
@@ -96,9 +103,15 @@ export function CartSummary() {
       >
         {t.continueShopping}
       </Link>
-      <div className="mt-3.5 text-center text-[12.5px] text-taupe">
-        {t.freeShipNote}
-      </div>
+      {deliveryClosed ? (
+        <div className="mt-3.5 text-center text-[12.5px] text-rust">
+          {t.deliveryClosedTitle}
+        </div>
+      ) : freeEnabled ? (
+        <div className="mt-3.5 text-center text-[12.5px] text-taupe">
+          {fillAmount(t.freeShipNote, formatPrice(freeThreshold, lang))}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -98,6 +98,66 @@ export const orderStatusBodySchema = z.object({
   status: z.enum(["new", "casting", "shipped", "delivered"]),
 });
 
+const urlOrEmpty = z
+  .string()
+  .trim()
+  .default("")
+  .refine((v) => v === "" || /^https?:\/\/\S+$/i.test(v), {
+    message: "Social links must start with http:// or https://.",
+  });
+
+export const settingsBodySchema = z
+  .object({
+    delivery: z.object({
+      enabled: z.boolean(),
+      fee: z.number().int().min(0, "Delivery fee can't be negative."),
+      freeEnabled: z.boolean(),
+      freeThreshold: z
+        .number()
+        .int()
+        .min(0, "Free-delivery threshold can't be negative."),
+    }),
+    contact: z.object({
+      phone: z.string().trim().max(40).default(""),
+      whatsapp: z.string().trim().max(40).default(""),
+      email: z
+        .string()
+        .trim()
+        .default("")
+        .refine((v) => v === "" || z.email().safeParse(v).success, {
+          message: "Enter a valid email address.",
+        }),
+    }),
+    social: z.object({
+      instagram: urlOrEmpty,
+      facebook: urlOrEmpty,
+      tiktok: urlOrEmpty,
+    }),
+    languages: z.object({
+      default: z.enum(["en", "ar"]),
+      enabled: z.object({ en: z.boolean(), ar: z.boolean() }),
+    }),
+  })
+  .superRefine((data, ctx) => {
+    const { enabled } = data.languages;
+    if (!enabled.en && !enabled.ar) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["languages", "enabled"],
+        message: "At least one language must stay enabled.",
+      });
+    }
+    if (!enabled[data.languages.default]) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["languages", "default"],
+        message: "The default language must be one of the enabled languages.",
+      });
+    }
+  });
+
+export type SettingsBody = z.infer<typeof settingsBodySchema>;
+
 export const loginBodySchema = z.object({
   email: z.string().trim().email("Enter a valid email."),
   password: z.string().min(1, "Password is required."),

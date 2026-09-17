@@ -7,10 +7,11 @@ import type { Post } from "@/lib/types";
 import { BlogForm } from "./blog-form";
 
 export function EditBlogContent({ postSlug }: { postSlug: string }) {
-  const { data: post, error, isLoading } = useSWR<Post>(
-    `/api/posts/${postSlug}`,
-    fetcher,
-  );
+  const {
+    data: post,
+    error,
+    isLoading,
+  } = useSWR<Post>(`/api/posts/${postSlug}`, fetcher);
 
   if (isLoading) return null;
 

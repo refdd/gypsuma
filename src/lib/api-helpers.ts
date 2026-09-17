@@ -1,9 +1,17 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { Prisma } from "@/generated/prisma/client";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
 export function jsonError(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
+}
+
+/** The signed-in admin session, or null when the request is anonymous. */
+export async function getAdminSession() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return token ? verifySessionToken(token) : null;
 }
 
 /** Uniform error response for route handlers. */

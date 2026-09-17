@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Cormorant_Garamond, Jost, Tajawal } from "next/font/google";
+import { connection } from "next/server";
+import { GoogleTagManager } from "@next/third-parties/google";
+import { SettingsProvider } from "@/components/providers/settings-provider";
 import { StoreHydrator } from "@/components/providers/store-hydrator";
 import { DirectionProvider } from "@/components/providers/direction-provider";
 import {
@@ -11,6 +14,7 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "@/lib/seo";
+import { getSettingsSafe } from "@/lib/settings-server";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -123,26 +127,38 @@ export const viewport: Viewport = {
   themeColor: "#242E52",
 };
 
-export default function RootLayout({
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Render per request: settings and the catalog come from the database and
+  // must not be frozen into a build-time snapshot.
+  await connection();
+  // Admin-managed store settings: default language, contact details, delivery.
+  const settings = await getSettingsSafe();
+  const defaultLang = settings.languages.default;
+
   return (
     <html
-      lang="ar"
-      dir="rtl"
+      lang={defaultLang}
+      dir={defaultLang === "ar" ? "rtl" : "ltr"}
       className={`${cormorant.variable} ${jost.variable} ${tajawal.variable} ${amiri.variable} h-full antialiased`}
     >
+      {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
       <body className="flex min-h-full flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(buildSiteJsonLd()),
+            __html: JSON.stringify(buildSiteJsonLd(settings)),
           }}
         />
-        <StoreHydrator />
-        <DirectionProvider>{children}</DirectionProvider>
+        <SettingsProvider initial={settings}>
+          <StoreHydrator defaultLang={defaultLang} />
+          <DirectionProvider>{children}</DirectionProvider>
+        </SettingsProvider>
       </body>
     </html>
   );
