@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { JsonLd } from "@/components/store/json-ld";
 import { SwrFallback } from "@/components/providers/swr-fallback";
 import { ShopContent } from "@/components/store/shop/shop-content";
 import {
@@ -7,6 +8,8 @@ import {
   getAllProducts,
   getCategories,
 } from "@/lib/catalog-server";
+import { buildShopJsonLd } from "@/lib/schema";
+import { getSettingsSafe } from "@/lib/settings-server";
 
 export const metadata: Metadata = {
   title: "Shop Handmade Gypsum Décor",
@@ -22,9 +25,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ShopPage() {
-  const [products, categories] = await Promise.all([
+  const [products, categories, settings] = await Promise.all([
     getAllProducts(),
     getCategories(),
+    getSettingsSafe(),
   ]);
 
   return (
@@ -34,6 +38,7 @@ export default async function ShopPage() {
         [CATALOG_KEYS.categories]: categories,
       }}
     >
+      <JsonLd data={buildShopJsonLd(products, settings.languages.default)} />
       <Suspense>
         <ShopContent />
       </Suspense>

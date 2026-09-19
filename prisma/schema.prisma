@@ -46,7 +46,10 @@ model Product {
   descAr       String      @default("")
   badgeEn      String?
   badgeAr      String?
+  /// Main catalog photo — product alone on a pure-white background.
   img          String
+  /// Extra photos shown in the product gallery, in display order.
+  gallery      String[]
   categoryId   String
   category     Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   price        Int

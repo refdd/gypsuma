@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
+import { JsonLd } from "@/components/store/json-ld";
 import { SwrFallback } from "@/components/providers/swr-fallback";
 import { ProductDetail } from "@/components/store/product/product-detail";
 import { CATALOG_KEYS, getAllProducts } from "@/lib/catalog-server";
+import { buildProductJsonLd } from "@/lib/schema";
+import { getSettingsSafe } from "@/lib/settings-server";
 import { prisma } from "@/lib/db";
 import { toProductDto } from "@/lib/serializers";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/seo";
 import { stripHtml } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -86,35 +89,15 @@ export default async function ProductPage({ params }: Props) {
   }
 
   // The detail view also renders related pieces, so seed the full catalog.
-  const products = await getAllProducts();
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name.en,
-    alternateName: product.name.ar,
-    description: stripHtml(product.desc.en),
-    image: product.img.startsWith("http")
-      ? product.img
-      : `${SITE_URL}${product.img}`,
-    url: `${SITE_URL}/product/${product.slug}`,
-    category: product.category.name.en,
-    brand: { "@type": "Brand", name: SITE_NAME },
-    offers: {
-      "@type": "Offer",
-      price: product.price,
-      priceCurrency: "EGP",
-      availability: "https://schema.org/InStock",
-      url: `${SITE_URL}/product/${product.slug}`,
-    },
-  };
+  const [products, settings] = await Promise.all([
+    getAllProducts(),
+    getSettingsSafe(),
+  ]);
+  const lang = settings.languages.default;
 
   return (
     <SwrFallback fallback={{ [CATALOG_KEYS.products]: products }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={buildProductJsonLd(product, settings, lang)} />
       <ProductDetail productSlug={slug} />
     </SwrFallback>
   );

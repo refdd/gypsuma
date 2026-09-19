@@ -86,7 +86,8 @@ export function ProductForm({ product }: ProductFormProps) {
       categoryId: product?.categoryId ?? "names",
       descEn: product?.desc.en ?? "",
       descAr: product?.desc.ar ?? "",
-      img: product?.img ?? "/images/p01.png",
+      img: product?.img ?? "",
+      gallery: product?.gallery ?? [],
       customizable: product?.customizable ?? false,
       isFeatured: product?.isFeatured ?? false,
       materialEn: product?.specs.material.en ?? "",
@@ -120,6 +121,7 @@ export function ProductForm({ product }: ProductFormProps) {
       descEn: values.descEn ?? "",
       descAr: values.descAr ?? "",
       img: values.img,
+      gallery: values.gallery,
       customizable: values.customizable,
       isFeatured: values.isFeatured,
       materialEn: values.materialEn ?? "",
@@ -219,7 +221,9 @@ export function ProductForm({ product }: ProductFormProps) {
                 // Categories load over SWR; showing a value before its
                 // <MenuItem> exists makes MUI warn about an out-of-range value.
                 value={
-                  categories.some((c) => c.id === field.value) ? field.value : ""
+                  categories.some((c) => c.id === field.value)
+                    ? field.value
+                    : ""
                 }
               >
                 {categories.map((category) => (
@@ -249,7 +253,30 @@ export function ProductForm({ product }: ProductFormProps) {
           </div>
 
           <div className="sm:col-span-2">
-            <div className="mb-2.5 text-[13px] text-mocha">Product photo</div>
+            <div className="mb-1 text-[13px] font-medium text-mocha">
+              Main photo *
+            </div>
+            <div className="mb-3 rounded-[14px] border border-line bg-cream px-4 py-3 text-[12.5px] leading-[1.7] text-coffee">
+              <div className="font-medium text-ink">
+                Shoot it like Amazon: the piece alone on pure white.
+              </div>
+              <ul className="mt-1.5 list-disc space-y-0.5 ps-4">
+                <li>
+                  Pure white background (RGB 255, 255, 255) — no shadows behind
+                  the piece.
+                </li>
+                <li>
+                  No props: no dried flowers, no marble, no extra accessories.
+                </li>
+                <li>The full set only, centred, filling most of the frame.</li>
+                <li>Square, at least 1000×1000px, sharp and well lit.</li>
+              </ul>
+              <div className="mt-2 text-[12px] text-taupe" dir="rtl">
+                على خلفية بيضاء نقية تماماً (RGB 255,255,255) وبدون أي إكسسوارات
+                إضافية (مثل الورد المجفف). تأكد أن أول صورة ترفعها هي للطقم وحده
+                مفصولاً بخلفية بيضاء.
+              </div>
+            </div>
             <Controller
               name="img"
               control={control}
@@ -257,9 +284,32 @@ export function ProductForm({ product }: ProductFormProps) {
                 <ImagePicker value={field.value} onChange={field.onChange} />
               )}
             />
-            <div className="mt-2 text-[12.5px] text-taupe">
-              Upload a new photo or pick one from your gallery.
+            {errors.img && (
+              <div className="mt-2 text-[12.5px] text-rust">
+                {errors.img.message}
+              </div>
+            )}
+          </div>
+
+          <div className="sm:col-span-2">
+            <div className="mb-1 text-[13px] font-medium text-mocha">
+              Gallery photos
             </div>
+            <div className="mb-3 text-[12.5px] leading-[1.7] text-taupe">
+              Extra angles, close-ups and styled shots — these may use props and
+              backgrounds. Shown after the main photo, in the order you upload
+              them. Use the × on a photo to remove it.
+            </div>
+            <Controller
+              name="gallery"
+              control={control}
+              render={({ field }) => (
+                <ImagePicker
+                  values={field.value}
+                  onChangeMany={field.onChange}
+                />
+              )}
+            />
           </div>
 
           <div className="sm:col-span-2">

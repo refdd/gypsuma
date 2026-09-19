@@ -11,6 +11,8 @@ import { useAllProducts } from "@/hooks/use-products";
 import { formatPrice, looksLikeHtml } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 import { useToastStore } from "@/stores/toast-store";
+import { ProductShare } from "./product-share";
+import { ProductGallery } from "./product-gallery";
 
 export function ProductDetail({ productSlug }: { productSlug: string }) {
   const { lang, t } = useDictionary();
@@ -57,18 +59,17 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
       </Link>
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(330px,1fr))] items-start gap-[54px]">
-        <div className="relative">
-          <img
-            src={product.img}
-            alt={product.name[lang]}
-            className="block aspect-square w-full rounded-[28px] bg-linen object-cover"
-          />
+        <ProductGallery
+          img={product.img}
+          gallery={product.gallery}
+          alt={product.name[lang]}
+        >
           {product.badge && (
             <div className="absolute start-4.5 top-4.5 rounded-full bg-ink px-[15px] py-[7px] text-[11.5px] uppercase tracking-[0.12em] text-cream">
               {product.badge[lang]}
             </div>
           )}
-        </div>
+        </ProductGallery>
 
         <div>
           <div className="text-xs uppercase tracking-[0.2em] text-taupe">
@@ -129,6 +130,8 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
               {t.addToCartBtn}
             </Button>
           </div>
+
+          <ProductShare slug={product.slug} name={product.name[lang]} />
 
           <div className="mt-8.5 border-t border-line-soft">
             {specRows.map(({ key, value }) => (

@@ -43,7 +43,7 @@ export function BlogForm({ post }: BlogFormProps) {
       date: post?.date.en ?? "",
       bodyEn: post ? parasToHtml(post.paras.en) : "",
       bodyAr: post ? parasToHtml(post.paras.ar) : "",
-      img: post?.img ?? "/images/p03.png",
+      img: post?.img ?? "",
     },
   });
 

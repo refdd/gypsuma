@@ -152,6 +152,13 @@ export interface Dictionary {
   footPrivacy: string;
   adminLink: string;
   added: string;
+  /** Share this product on social platforms. */
+  shareLabel: string;
+  shareCopyLink: string;
+  shareCopied: string;
+  shareNative: string;
+  /** `{name}` = product name — the text posted alongside the link. */
+  shareText: string;
   pieces: string;
   allPieces: string;
   cities: string[];
@@ -334,6 +341,11 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     footPrivacy: "Privacy",
     adminLink: "Admin",
     added: "Added to cart ✓",
+    shareLabel: "Share",
+    shareCopyLink: "Copy link",
+    shareCopied: "Link copied ✓",
+    shareNative: "More options",
+    shareText: "{name} — handmade gypsum décor by Gypsuma",
     pieces: "pieces",
     allPieces: "All pieces",
     cities: [
@@ -606,6 +618,11 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     footPrivacy: "الخصوصية",
     adminLink: "الإدارة",
     added: "تمت الإضافة للسلة ✓",
+    shareLabel: "مشاركة",
+    shareCopyLink: "نسخ الرابط",
+    shareCopied: "تم نسخ الرابط ✓",
+    shareNative: "خيارات أخرى",
+    shareText: "{name} — ديكور جبس يدوي من جيبسوما",
     pieces: "قطعة",
     allPieces: "كل القطع",
     cities: [

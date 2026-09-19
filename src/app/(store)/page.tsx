@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/store/json-ld";
 import { SwrFallback } from "@/components/providers/swr-fallback";
 import { BlogTeaser } from "@/components/store/home/blog-teaser";
 import { CategoryCards } from "@/components/store/home/category-cards";
@@ -13,16 +14,19 @@ import {
   getCategories,
   getFeaturedProducts,
 } from "@/lib/catalog-server";
+import { buildHomeJsonLd } from "@/lib/schema";
+import { getSettingsSafe } from "@/lib/settings-server";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default async function HomePage() {
-  const [featured, categories, posts] = await Promise.all([
+  const [featured, categories, posts, settings] = await Promise.all([
     getFeaturedProducts(),
     getCategories(),
     getAllPosts(),
+    getSettingsSafe(),
   ]);
 
   return (
@@ -33,6 +37,7 @@ export default async function HomePage() {
         [CATALOG_KEYS.posts]: posts,
       }}
     >
+      <JsonLd data={buildHomeJsonLd(featured, settings.languages.default)} />
       <main>
         <HeroSection />
         <Marquee />

@@ -6,7 +6,6 @@ import { SettingsProvider } from "@/components/providers/settings-provider";
 import { StoreHydrator } from "@/components/providers/store-hydrator";
 import { DirectionProvider } from "@/components/providers/direction-provider";
 import {
-  buildSiteJsonLd,
   OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_KEYWORDS,
@@ -14,6 +13,8 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "@/lib/seo";
+import { buildSiteJsonLd } from "@/lib/schema";
+import { JsonLd } from "@/components/store/json-ld";
 import { getSettingsSafe } from "@/lib/settings-server";
 import "./globals.css";
 
@@ -149,12 +150,7 @@ export default async function RootLayout({
     >
       {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
       <body className="flex min-h-full flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(buildSiteJsonLd(settings)),
-          }}
-        />
+        <JsonLd data={buildSiteJsonLd(settings)} />
         <SettingsProvider initial={settings}>
           <StoreHydrator defaultLang={defaultLang} />
           <DirectionProvider>{children}</DirectionProvider>

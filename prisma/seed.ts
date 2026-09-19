@@ -37,6 +37,7 @@ async function main() {
       badgeEn: p.badge?.en ?? null,
       badgeAr: p.badge?.ar ?? null,
       img: p.img,
+      gallery: [],
       categoryId: p.cat,
       price: p.price,
       customizable: p.customizable,

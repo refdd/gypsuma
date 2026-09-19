@@ -1,7 +1,10 @@
 import type { Post } from "@/lib/types";
 
 /** Seed-only shape — keyed by a stable id; the slug is derived from the English title. */
-export type SeedPost = Omit<Post, "slug"> & { id: string };
+/** Seed rows carry no timestamps — the database sets them on insert. */
+export type SeedPost = Omit<Post, "slug" | "publishedAt" | "updatedAt"> & {
+  id: string;
+};
 
 export const BUILTIN_POSTS: SeedPost[] = [
   {

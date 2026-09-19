@@ -240,8 +240,3 @@ export const BUILTIN_PRODUCTS: SeedProduct[] = [
 ];
 
 export const FEATURED_IDS = ["p7", "p1", "p12", "p6"];
-
-export const PRODUCT_IMAGE_OPTIONS = Array.from(
-  { length: 12 },
-  (_, i) => `/images/p${String(i + 1).padStart(2, "0")}.png`,
-);

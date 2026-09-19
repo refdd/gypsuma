@@ -52,7 +52,10 @@ export interface ProductSpecs {
 export interface Product {
   /** Unique, URL-safe identifier — used in every route and lookup instead of the DB id. */
   slug: string;
+  /** Main catalog photo — product alone on a pure-white background. */
   img: string;
+  /** Extra gallery photos shown after the main image, in order. */
+  gallery: string[];
   categoryId: string;
   category: { id: string; name: Localized };
   price: number;
@@ -70,6 +73,9 @@ export interface Product {
 export interface Post {
   /** Unique, URL-safe identifier — used in every route and lookup instead of the DB id. */
   slug: string;
+  /** ISO timestamps for structured data (the localized `date` is display text). */
+  publishedAt: string;
+  updatedAt: string;
   img: string;
   tag: Localized;
   date: Localized;

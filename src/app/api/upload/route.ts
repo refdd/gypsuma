@@ -11,27 +11,6 @@ export interface UploadedImage {
   publicId: string;
 }
 
-/** List previously uploaded images so admins can reuse them. */
-export async function GET() {
-  try {
-    const result = await cloudinary.api.resources({
-      type: "upload",
-      prefix: `${CLOUDINARY_FOLDER}/`,
-      max_results: 60,
-      direction: "desc",
-    });
-    const images: UploadedImage[] = result.resources.map(
-      (resource: { secure_url: string; public_id: string }) => ({
-        url: resource.secure_url,
-        publicId: resource.public_id,
-      }),
-    );
-    return NextResponse.json(images);
-  } catch (error) {
-    return handleApiError(error);
-  }
-}
-
 /** Upload a single image (multipart form field "file") to Cloudinary. */
 export async function POST(request: Request) {
   try {

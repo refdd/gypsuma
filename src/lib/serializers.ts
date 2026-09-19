@@ -26,6 +26,7 @@ export function toProductDto(
   return {
     slug: row.slug,
     img: row.img,
+    gallery: row.gallery,
     categoryId: row.categoryId,
     category: {
       id: row.category.id,
@@ -52,6 +53,8 @@ export function toProductDto(
 export function toPostDto(row: DbPost): Post {
   return {
     slug: row.slug,
+    publishedAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
     img: row.img,
     builtin: row.builtin,
     tag: { en: row.tagEn, ar: row.tagAr || row.tagEn },

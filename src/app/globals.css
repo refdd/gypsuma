@@ -68,10 +68,17 @@
   }
 }
 
+html {
+  /* A stray wide element must never make the whole page scroll sideways;
+     sections that scroll horizontally (product sliders) opt in themselves. */
+  overflow-x: hidden;
+}
+
 body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 /* RTL marquee should still scroll the duplicated strip */

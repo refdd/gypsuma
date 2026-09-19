@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/store/json-ld";
 import { AboutContent } from "@/components/store/about/about-content";
+import { buildAboutJsonLd } from "@/lib/schema";
+import { getSettingsSafe } from "@/lib/settings-server";
 
 export const metadata: Metadata = {
   title: "About Us — Handmade Gypsum Studio in Cairo",
@@ -14,6 +17,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
-  return <AboutContent />;
+export default async function AboutPage() {
+  const settings = await getSettingsSafe();
+  return (
+    <>
+      <JsonLd data={buildAboutJsonLd(settings.languages.default)} />
+      <AboutContent />
+    </>
+  );
 }

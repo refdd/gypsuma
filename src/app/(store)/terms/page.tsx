@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/store/json-ld";
 import { LegalPage } from "@/components/store/legal-page";
+import { buildLegalJsonLd } from "@/lib/schema";
+import { getSettingsSafe } from "@/lib/settings-server";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -8,6 +11,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-export default function TermsPage() {
-  return <LegalPage kind="terms" />;
+export default async function TermsPage() {
+  const lang = (await getSettingsSafe()).languages.default;
+  return (
+    <>
+      <JsonLd
+        data={buildLegalJsonLd({
+          path: "/terms",
+          name: "Terms & Conditions",
+          description:
+            "Ordering, customization, production times, delivery, payment and returns at Gypsuma.",
+          crumbLabel: lang === "ar" ? "الشروط والأحكام" : "Terms & Conditions",
+          lang,
+        })}
+      />
+      <LegalPage kind="terms" />
+    </>
+  );
 }

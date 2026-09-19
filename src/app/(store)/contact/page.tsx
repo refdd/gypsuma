@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/store/json-ld";
 import { ContactContent } from "@/components/store/contact/contact-content";
+import { buildContactJsonLd } from "@/lib/schema";
 import { getSettingsSafe } from "@/lib/settings-server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +22,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function ContactPage() {
-  return <ContactContent />;
+export default async function ContactPage() {
+  const settings = await getSettingsSafe();
+  return (
+    <>
+      <JsonLd data={buildContactJsonLd(settings.languages.default)} />
+      <ContactContent />
+    </>
+  );
 }

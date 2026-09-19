@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
+import { JsonLd } from "@/components/store/json-ld";
 import { SwrFallback } from "@/components/providers/swr-fallback";
 import { PostDetail } from "@/components/store/blog/post-detail";
 import { CATALOG_KEYS, getAllPosts } from "@/lib/catalog-server";
+import { buildPostJsonLd } from "@/lib/schema";
+import { getSettingsSafe } from "@/lib/settings-server";
 import { prisma } from "@/lib/db";
 import { toPostDto } from "@/lib/serializers";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -76,26 +79,15 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  const posts = await getAllPosts();
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title.en,
-    alternativeHeadline: post.title.ar,
-    description: post.excerpt.en,
-    image: post.img.startsWith("http") ? post.img : `${SITE_URL}${post.img}`,
-    url: `${SITE_URL}/blog/${post.slug}`,
-    author: { "@type": "Organization", name: SITE_NAME },
-    publisher: { "@id": `${SITE_URL}/#organization` },
-  };
+  const [posts, settings] = await Promise.all([
+    getAllPosts(),
+    getSettingsSafe(),
+  ]);
+  const lang = settings.languages.default;
 
   return (
     <SwrFallback fallback={{ [CATALOG_KEYS.posts]: posts }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={buildPostJsonLd(post, lang)} />
       <PostDetail postSlug={slug} />
     </SwrFallback>
   );
