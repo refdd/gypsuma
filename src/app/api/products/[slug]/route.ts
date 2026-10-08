@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { handleApiError, jsonError } from "@/lib/api-helpers";
 import { productBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
+import { revalidateProductPages } from "@/lib/revalidate";
 import { toProductDto } from "@/lib/serializers";
 
 type Context = { params: Promise<{ slug: string }> };
@@ -47,6 +48,7 @@ export async function PUT(request: Request, { params }: Context) {
       data: body,
       include: { category: true },
     });
+    revalidateProductPages();
     return NextResponse.json(toProductDto(product));
   } catch (error) {
     return handleApiError(error);
@@ -61,6 +63,7 @@ export async function DELETE(_request: Request, { params }: Context) {
     if (existing.builtin) return jsonError("Built-in products cannot be deleted.", 403);
 
     await prisma.product.delete({ where: { id: existing.id } });
+    revalidateProductPages();
     return NextResponse.json({ ok: true });
   } catch (error) {
     return handleApiError(error);

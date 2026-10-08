@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ProductGrid } from "@/components/store/product-grid";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,7 @@ import { ProductGallery } from "./product-gallery";
 
 export function ProductDetail({ productSlug }: { productSlug: string }) {
   const { lang, t } = useDictionary();
+  const router = useRouter();
   const products = useAllProducts();
   const addItem = useCartStore((state) => state.addItem);
   const showToast = useToastStore((state) => state.showToast);
@@ -47,6 +49,11 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
   const handleAdd = () => {
     addItem(product.slug, qty, product.customizable ? note.trim() : "");
     showToast(t.added);
+  };
+
+  const handleBuyNow = () => {
+    addItem(product.slug, qty, product.customizable ? note.trim() : "");
+    router.push("/checkout");
   };
 
   return (
@@ -128,6 +135,14 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
               className="min-w-[220px] flex-1"
             >
               {t.addToCartBtn}
+            </Button>
+            <Button
+              onClick={handleBuyNow}
+              variant="accent"
+              size="xl"
+              className="basis-full"
+            >
+              {t.buyNowBtn}
             </Button>
           </div>
 

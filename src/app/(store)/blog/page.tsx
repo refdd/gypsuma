@@ -6,6 +6,9 @@ import { CATALOG_KEYS, getAllPosts } from "@/lib/catalog-server";
 import { buildBlogJsonLd } from "@/lib/schema";
 import { getSettingsSafe } from "@/lib/settings-server";
 
+// Rendered per request; only product pages are cached (ISR).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "The Gypsuma Journal — Workshop Stories & Care Guides",
   description:

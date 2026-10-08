@@ -55,6 +55,7 @@ export interface Dictionary {
   personalLabel: string;
   personalPh: string;
   addToCartBtn: string;
+  buyNowBtn: string;
   relatedTitle: string;
   meta: { key: string; value: string }[];
   cartTitle: string;
@@ -231,6 +232,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     personalLabel: "Personalization — name to cast (optional)",
     personalPh: "e.g. GYPSUMA",
     addToCartBtn: "Add to cart",
+    buyNowBtn: "Buy now",
     relatedTitle: "You may also like",
     meta: [
       { key: "Material", value: "Natural gypsum stone, hand-cast" },
@@ -510,6 +512,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     personalLabel: "التخصيص — الاسم المطلوب (اختياري)",
     personalPh: "مثال: جيبسوما",
     addToCartBtn: "أضف إلى السلة",
+    buyNowBtn: "اشترِ الآن",
     relatedTitle: "قد يعجبك أيضًا",
     meta: [
       { key: "الخامة", value: "حجر جبس طبيعي، مصبوب يدويًا" },

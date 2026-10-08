@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Cormorant_Garamond, Jost, Tajawal } from "next/font/google";
-import { connection } from "next/server";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { SettingsProvider } from "@/components/providers/settings-provider";
 import { StoreHydrator } from "@/components/providers/store-hydrator";
@@ -135,9 +134,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Render per request: settings and the catalog come from the database and
-  // must not be frozen into a build-time snapshot.
-  await connection();
+  // Pages opt into per-request rendering themselves (`dynamic`), so product
+  // pages can be cached (ISR). Settings changes revalidate the whole layout.
   // Admin-managed store settings: default language, contact details, delivery.
   const settings = await getSettingsSafe();
   const defaultLang = settings.languages.default;

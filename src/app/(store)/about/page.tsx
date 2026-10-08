@@ -4,6 +4,9 @@ import { AboutContent } from "@/components/store/about/about-content";
 import { buildAboutJsonLd } from "@/lib/schema";
 import { getSettingsSafe } from "@/lib/settings-server";
 
+// Rendered per request; only product pages are cached (ISR).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "About Us — Handmade Gypsum Studio in Cairo",
   description:

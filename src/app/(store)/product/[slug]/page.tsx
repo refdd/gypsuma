@@ -14,16 +14,22 @@ import { stripHtml } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Cached (ISR) so crawlers get fast, static responses. Pages build on first
+// visit, refresh hourly, and admin edits revalidate them immediately.
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return [];
+}
+
+// DB errors throw rather than return null: a failed regeneration keeps
+// serving the last good page instead of caching a 404 or an empty page.
 const getProduct = cache(async (slug: string) => {
-  try {
-    const row = await prisma.product.findUnique({
-      where: { slug },
-      include: { category: true },
-    });
-    return row ? toProductDto(row) : null;
-  } catch {
-    return null;
-  }
+  const row = await prisma.product.findUnique({
+    where: { slug },
+    include: { category: true },
+  });
+  return row ? toProductDto(row) : null;
 });
 
 /** Old links used the DB id — resolve it so they land on the slug URL. */
@@ -93,6 +99,11 @@ export default async function ProductPage({ params }: Props) {
     getAllProducts(),
     getSettingsSafe(),
   ]);
+  // The detail view reads the product from this list; an empty catalog means
+  // the DB read failed, which must not be cached as a blank page.
+  if (!products.some((p) => p.slug === product.slug)) {
+    throw new Error(`Catalog unavailable while rendering ${slug}`);
+  }
   const lang = settings.languages.default;
 
   return (

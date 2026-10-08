@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { AdminThemeProvider } from "@/components/admin/admin-theme-provider";
 
+// Rendered per request; only product pages are cached (ISR).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Gypsuma — Admin Panel",
   robots: { index: false, follow: false },

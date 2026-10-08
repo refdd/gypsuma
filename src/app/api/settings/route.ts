@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAdminSession, handleApiError, jsonError } from "@/lib/api-helpers";
 import { settingsBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
+import { revalidateAllPages } from "@/lib/revalidate";
 import { toSettingsRow } from "@/lib/settings";
 import { getSettings, SETTINGS_ID, toSettingsDto } from "@/lib/settings-server";
 
@@ -27,6 +28,7 @@ export async function PUT(request: Request) {
       update: data,
       create: { id: SETTINGS_ID, ...data },
     });
+    revalidateAllPages();
     return NextResponse.json(toSettingsDto(row));
   } catch (error) {
     return handleApiError(error);

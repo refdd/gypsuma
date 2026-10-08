@@ -4,6 +4,9 @@ import { ContactContent } from "@/components/store/contact/contact-content";
 import { buildContactJsonLd } from "@/lib/schema";
 import { getSettingsSafe } from "@/lib/settings-server";
 
+// Rendered per request; only product pages are cached (ISR).
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const { phone, whatsapp } = (await getSettingsSafe()).contact;
   const number = whatsapp || phone;

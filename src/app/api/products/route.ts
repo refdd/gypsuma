@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { handleApiError, jsonError } from "@/lib/api-helpers";
 import { productBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
+import { revalidateProductPages } from "@/lib/revalidate";
 import { toProductDto } from "@/lib/serializers";
 
 export async function GET() {
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
       data: { ...body, builtin: false },
       include: { category: true },
     });
+    revalidateProductPages();
     return NextResponse.json(toProductDto(product), { status: 201 });
   } catch (error) {
     return handleApiError(error);

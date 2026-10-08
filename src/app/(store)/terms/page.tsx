@@ -4,6 +4,9 @@ import { LegalPage } from "@/components/store/legal-page";
 import { buildLegalJsonLd } from "@/lib/schema";
 import { getSettingsSafe } from "@/lib/settings-server";
 
+// Rendered per request; only product pages are cached (ISR).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:

@@ -11,6 +11,9 @@ import { prisma } from "@/lib/db";
 import { toPostDto } from "@/lib/serializers";
 import { SITE_NAME } from "@/lib/seo";
 
+// Rendered per request; only product pages are cached (ISR).
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ slug: string }> };
 
 const getPost = cache(async (slug: string) => {

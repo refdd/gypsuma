@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { handleApiError, jsonError } from "@/lib/api-helpers";
 import { categoryBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
+import { revalidateProductPages } from "@/lib/revalidate";
 import { toCategoryDto } from "@/lib/serializers";
 
 type Context = { params: Promise<{ id: string }> };
@@ -32,6 +33,7 @@ export async function PUT(request: Request, { params }: Context) {
       data: body,
       include: { _count: { select: { products: true } } },
     });
+    revalidateProductPages();
     return NextResponse.json(toCategoryDto(category));
   } catch (error) {
     return handleApiError(error);
@@ -54,6 +56,7 @@ export async function DELETE(_request: Request, { params }: Context) {
     }
 
     await prisma.category.delete({ where: { id } });
+    revalidateProductPages();
     return NextResponse.json({ ok: true });
   } catch (error) {
     return handleApiError(error);
