@@ -10,7 +10,7 @@ import {
 } from "@/lib/email/order-confirmation";
 import { deliveryFor } from "@/lib/settings";
 import { getSettings } from "@/lib/settings-server";
-import { toOrderDto } from "@/lib/serializers";
+import { ORDER_INCLUDE, toOrderDto } from "@/lib/serializers";
 import { normalizeEgyptPhone } from "@/lib/phone";
 import { generateOrderNo } from "@/lib/utils";
 
@@ -18,7 +18,7 @@ export async function GET() {
   try {
     const orders = await prisma.order.findMany({
       orderBy: { createdAt: "desc" },
-      include: { items: true },
+      include: ORDER_INCLUDE,
     });
     return NextResponse.json(orders.map(toOrderDto));
   } catch (error) {
@@ -63,22 +63,48 @@ export async function POST(request: Request) {
       return jsonError("Enter a valid Egyptian mobile number.", 400);
     }
 
-    const order = await prisma.order.create({
-      data: {
-        no: generateOrderNo(),
-        payment: body.payment,
-        subtotal,
-        discount,
-        delivery,
-        total: subtotal - discount + delivery,
-        ...body.customer,
-        phone: normalizedPhone,
-        locationLat: body.location?.lat ?? null,
-        locationLng: body.location?.lng ?? null,
-        locationLabel: body.location?.label ?? "",
-        items: { create: items },
-      },
-      include: { items: true },
+    const { name, email, city, address } = body.customer;
+    const location = body.location
+      ? {
+          locationLat: body.location.lat,
+          locationLng: body.location.lng,
+          locationLabel: body.location.label,
+        }
+      : null;
+
+    const order = await prisma.$transaction(async (tx) => {
+      // One customer per phone number; each order refreshes their details,
+      // keeping an earlier email or pinned location when this order omits it.
+      const customer = await tx.customer.upsert({
+        where: { phone: normalizedPhone },
+        create: { phone: normalizedPhone, name, email, city, address, ...location },
+        update: {
+          name,
+          city,
+          address,
+          ...(email ? { email } : {}),
+          ...location,
+        },
+      });
+
+      return tx.order.create({
+        data: {
+          no: generateOrderNo(),
+          payment: body.payment,
+          subtotal,
+          discount,
+          delivery,
+          total: subtotal - discount + delivery,
+          ...body.customer,
+          phone: normalizedPhone,
+          locationLat: body.location?.lat ?? null,
+          locationLng: body.location?.lng ?? null,
+          locationLabel: body.location?.label ?? "",
+          customer: { connect: { id: customer.id } },
+          items: { create: items },
+        },
+        include: ORDER_INCLUDE,
+      });
     });
 
     const dto = toOrderDto(order);

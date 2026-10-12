@@ -115,11 +115,36 @@ model Order {
   locationLat   Float?
   locationLng   Float?
   locationLabel String  @default("")
+  /// The shopper who placed it. The contact fields above stay as a snapshot
+  /// of what was entered for this order.
+  customerId String?
+  customer   Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
   items     OrderItem[]
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
 
+  @@index([customerId])
   @@map("orders")
+}
+
+/// A shopper, identified by their normalized Egyptian mobile number. Created on
+/// their first order and refreshed with the details of each later one. Separate
+/// from `User`, which holds admin logins.
+model Customer {
+  id            String   @id @default(cuid())
+  phone         String   @unique
+  name          String
+  email         String   @default("")
+  city          String   @default("")
+  address       String   @default("")
+  locationLat   Float?
+  locationLng   Float?
+  locationLabel String   @default("")
+  orders        Order[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("customers")
 }
 
 model OrderItem {

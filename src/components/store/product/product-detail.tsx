@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts } from "@/hooks/use-products";
+import { trackAddToCart } from "@/lib/analytics";
 import { formatPrice, looksLikeHtml } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 import { useToastStore } from "@/stores/toast-store";
@@ -48,11 +49,13 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
 
   const handleAdd = () => {
     addItem(product.slug, qty, product.customizable ? note.trim() : "");
+    trackAddToCart(product, qty);
     showToast(t.added);
   };
 
   const handleBuyNow = () => {
     addItem(product.slug, qty, product.customizable ? note.trim() : "");
+    trackAddToCart(product, qty);
     router.push("/checkout");
   };
 

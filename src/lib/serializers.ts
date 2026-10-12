@@ -68,7 +68,16 @@ export function toPostDto(row: DbPost): Post {
   };
 }
 
-export function toOrderDto(row: DbOrder & { items: DbOrderItem[] }): Order {
+/** Order items include their product's slug (see `ORDER_INCLUDE`). */
+export const ORDER_INCLUDE = {
+  items: { include: { product: { select: { slug: true } } } },
+} as const;
+
+type OrderRow = DbOrder & {
+  items: (DbOrderItem & { product: { slug: string } | null })[];
+};
+
+export function toOrderDto(row: OrderRow): Order {
   return {
     no: row.no,
     date: row.createdAt.toISOString(),
@@ -80,6 +89,7 @@ export function toOrderDto(row: DbOrder & { items: DbOrderItem[] }): Order {
     total: row.total,
     items: row.items.map((item) => ({
       productId: item.productId ?? "",
+      productSlug: item.product?.slug ?? "",
       name: item.name,
       qty: item.qty,
       price: item.price,

@@ -98,6 +98,8 @@ export type OrderStatus = "new" | "casting" | "shipped" | "delivered";
 
 export interface OrderItem {
   productId: string;
+  /** Public product handle; empty if the product was deleted since. */
+  productSlug: string;
   name: string;
   qty: number;
   price: number;

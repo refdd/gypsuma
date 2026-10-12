@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { handleApiError, jsonError } from "@/lib/api-helpers";
 import { orderStatusBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
-import { toOrderDto } from "@/lib/serializers";
+import { ORDER_INCLUDE, toOrderDto } from "@/lib/serializers";
 
 type Context = { params: Promise<{ no: string }> };
 
@@ -11,7 +11,7 @@ export async function GET(_request: Request, { params }: Context) {
     const { no } = await params;
     const order = await prisma.order.findUnique({
       where: { no },
-      include: { items: true },
+      include: ORDER_INCLUDE,
     });
     if (!order) return jsonError("Order not found.", 404);
     return NextResponse.json(toOrderDto(order));
@@ -27,7 +27,7 @@ export async function PATCH(request: Request, { params }: Context) {
     const order = await prisma.order.update({
       where: { no },
       data: { status },
-      include: { items: true },
+      include: ORDER_INCLUDE,
     });
     return NextResponse.json(toOrderDto(order));
   } catch (error) {

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useDictionary } from "@/hooks/use-dictionary";
+import { trackAddToCart } from "@/lib/analytics";
 import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 import { useCartStore } from "@/stores/cart-store";
@@ -22,6 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
     e.preventDefault();
     e.stopPropagation();
     addItem(product.slug);
+    trackAddToCart(product, 1);
     showToast(t.added);
   };
 

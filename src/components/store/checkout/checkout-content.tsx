@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts } from "@/hooks/use-products";
 import { useSettings } from "@/hooks/use-settings";
+import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 import { apiSend } from "@/lib/api-client";
 import { computeCartTotals } from "@/lib/cart";
 import { PROMO_CODE } from "@/lib/i18n";
@@ -51,6 +52,22 @@ export function CheckoutContent() {
 
   const totals = computeCartTotals(items, products, promoApplied, settings);
 
+  // begin_checkout once per visit, after the persisted cart and the catalog
+  // (for prices) have both loaded. The ref survives re-renders and the
+  // Strict Mode double effect.
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (checkoutTracked.current || items.length === 0 || products.length === 0)
+      return;
+    const lines = items.flatMap((item) => {
+      const product = products.find((p) => p.slug === item.productSlug);
+      return product ? [{ product, qty: item.qty }] : [];
+    });
+    if (lines.length === 0) return;
+    checkoutTracked.current = true;
+    trackBeginCheckout(lines, totals.discount);
+  }, [items, products, totals.discount]);
+
   const onSubmit = async (values: CheckoutFormValues) => {
     if (deliveryClosed) {
       showToast(t.deliveryClosedShort);
@@ -81,6 +98,9 @@ export function CheckoutContent() {
           note: item.note,
         })),
       });
+      // Cash on delivery is confirmed once the server saves the order. Card
+      // payment has no gateway yet; its purchase must fire on payment success.
+      if (order.payment === "cod") trackPurchase(order);
       setLastOrderNo(order.no);
       clearCart();
       router.push("/success");
