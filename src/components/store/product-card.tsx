@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { trackAddToCart } from "@/lib/analytics";
 import { formatPrice } from "@/lib/utils";
@@ -18,6 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
   const { lang, t } = useDictionary();
   const addItem = useCartStore((state) => state.addItem);
   const showToast = useToastStore((state) => state.showToast);
+  const router = useRouter();
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -25,6 +27,20 @@ export function ProductCard({ product }: { product: Product }) {
     addItem(product.slug);
     trackAddToCart(product, 1);
     showToast(t.added);
+  };
+
+  // Personalised pieces need their note, which only the detail page collects,
+  // so those go there instead of skipping straight to checkout.
+  const handleBuyNow = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (product.customizable) {
+      router.push(`/product/${product.slug}`);
+      return;
+    }
+    addItem(product.slug);
+    trackAddToCart(product, 1);
+    router.push("/checkout");
   };
 
   return (
@@ -58,13 +74,22 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={handleAdd}
-        className="mt-3 w-full cursor-pointer rounded-[10px] border border-border-soft py-2 text-[12.5px] font-medium text-ink transition-colors duration-250 hover:border-ink hover:bg-ink hover:text-cream"
-      >
-        {t.addBtn}
-      </button>
+      <div className="mt-3 flex gap-1.5">
+        <button
+          type="button"
+          onClick={handleAdd}
+          className="flex-1 cursor-pointer whitespace-nowrap rounded-[10px] border border-border-soft py-2 text-[12.5px] font-medium text-ink transition-colors duration-250 hover:border-ink hover:bg-ink hover:text-cream"
+        >
+          {t.addBtn}
+        </button>
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          className="flex-1 cursor-pointer whitespace-nowrap rounded-[10px] border border-clay bg-clay py-2 text-[12.5px] font-semibold text-[#FFFDF9] transition-colors duration-250 hover:border-clay-deep hover:bg-clay-deep"
+        >
+          {t.buyNowBtn}
+        </button>
+      </div>
     </Link>
   );
 }
