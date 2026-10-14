@@ -8,6 +8,10 @@ import {
   orderConfirmationHtml,
   orderConfirmationSubject,
 } from "@/lib/email/order-confirmation";
+import {
+  ownerNotificationHtml,
+  ownerNotificationSubject,
+} from "@/lib/email/owner-notification";
 import { deliveryFor } from "@/lib/settings";
 import { getSettings } from "@/lib/settings-server";
 import { ORDER_INCLUDE, toOrderDto } from "@/lib/serializers";
@@ -109,7 +113,18 @@ export async function POST(request: Request) {
 
     const dto = toOrderDto(order);
 
-    // Optional email confirmation — never blocks or fails the order.
+    // Emails never block or fail the order.
+    // Owner alert on every order, to ORDER_NOTIFY_EMAIL.
+    const ownerEmail = process.env.ORDER_NOTIFY_EMAIL;
+    if (ownerEmail) {
+      sendEmail({
+        to: ownerEmail,
+        subject: ownerNotificationSubject(dto),
+        html: ownerNotificationHtml(dto),
+      }).catch((error) => console.error("Owner order email failed:", error));
+    }
+
+    // Customer confirmation only when they gave an email.
     if (dto.customer.email) {
       sendEmail({
         to: dto.customer.email,
