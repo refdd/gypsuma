@@ -56,7 +56,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
       <nav className="flex flex-col gap-1">
         {NAV_ITEMS.map(({ href, label }) => {
-          const active = pathname === href;
+          // Order detail pages keep "Orders" highlighted.
+          const active =
+            pathname === href ||
+            (href === "/admin/orders" && pathname.startsWith(`${href}/`));
           return (
             <Link
               key={href}

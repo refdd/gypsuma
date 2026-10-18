@@ -6,29 +6,16 @@ import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
-import { mutate } from "swr";
+import Link from "next/link";
 import { ORDER_STATUS_META } from "@/components/admin/theme";
-import { apiSend } from "@/lib/api-client";
-import type { Order, OrderStatus } from "@/lib/types";
+import type { Order } from "@/lib/types";
 import { formatEgyptPhoneDisplay } from "@/lib/phone";
 import { formatPrice } from "@/lib/utils";
-import { buildOrderReservedWhatsAppUrl } from "@/lib/whatsapp";
-import { useToastStore } from "@/stores/toast-store";
+import { OrderActions } from "./order-actions";
 
 export function OrderCard({ order }: { order: Order }) {
-  const showToast = useToastStore((state) => state.showToast);
-
-  const setStatus = async (no: string, status: OrderStatus) => {
-    try {
-      await apiSend(`/api/orders/${no}`, "PATCH", { status });
-      await mutate("/api/orders");
-    } catch (error) {
-      showToast(error instanceof Error ? error.message : "Update failed");
-    }
-  };
-
   const status = ORDER_STATUS_META[order.status];
-  const whatsAppUrl = buildOrderReservedWhatsAppUrl(order);
+  const detailsHref = `/admin/orders/${order.no}`;
   const dateStr = order.date
     ? new Date(order.date).toLocaleString("en-GB", {
         day: "numeric",
@@ -41,7 +28,12 @@ export function OrderCard({ order }: { order: Order }) {
   return (
     <div className="rounded-[20px] border border-line bg-paper px-4 py-4.5 sm:px-6.5 sm:py-5.5">
       <div className="flex flex-wrap items-center gap-4">
-        <div className="text-base font-semibold">{order.no}</div>
+        <Link
+          href={detailsHref}
+          className="text-base font-semibold underline-offset-4 hover:underline"
+        >
+          {order.no}
+        </Link>
         <div className="text-[13px] text-taupe">{dateStr}</div>
         <Chip
           label={status.label}
@@ -111,43 +103,15 @@ export function OrderCard({ order }: { order: Order }) {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        {whatsAppUrl && (
-          <Button
-            component="a"
-            href={whatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="small"
-            disableElevation
-            sx={{
-              px: 2,
-              bgcolor: "#25D366",
-              color: "#fff",
-              "&:hover": { bgcolor: "#1DA851" },
-            }}
-          >
-            WhatsApp — order reserved
-          </Button>
-        )}
-        {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((key) => {
-          const active = order.status === key;
-          return (
-            <Button
-              key={key}
-              size="small"
-              variant={active ? "contained" : "outlined"}
-              disableElevation
-              onClick={() => setStatus(order.no, key)}
-              sx={
-                active
-                  ? { px: 2 }
-                  : { px: 2, borderColor: "#DDD4C2", color: "#4A5578" }
-              }
-            >
-              {ORDER_STATUS_META[key].label}
-            </Button>
-          );
-        })}
+        <OrderActions order={order} />
+        <Button
+          component={Link}
+          href={detailsHref}
+          size="small"
+          sx={{ ms: "auto", px: 2 }}
+        >
+          View details →
+        </Button>
       </div>
     </div>
   );

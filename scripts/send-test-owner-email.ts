@@ -17,8 +17,8 @@ const sample: Order = {
   no: "GYP-TEST-001",
   date: new Date().toISOString(),
   items: [
-    { productId: "p1", productSlug: "name-plaque", name: "Custom Name Plaque", qty: 1, price: 450, note: "Mariam" },
-    { productId: "p2", productSlug: "wall-art", name: "Gypsum Wall Art", qty: 2, price: 300, note: "" },
+    { productId: "p1", productSlug: "name-plaque", productImg: "", name: "Custom Name Plaque", qty: 1, price: 450, note: "Mariam" },
+    { productId: "p2", productSlug: "wall-art", productImg: "", name: "Gypsum Wall Art", qty: 2, price: 300, note: "" },
   ],
   subtotal: 1050,
   discount: 105,

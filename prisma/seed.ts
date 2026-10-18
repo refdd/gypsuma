@@ -2,11 +2,7 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import {
-  BUILTIN_CATEGORIES,
-  BUILTIN_PRODUCTS,
-  FEATURED_IDS,
-} from "../src/lib/data/products";
+import { BUILTIN_CATEGORIES } from "../src/lib/data/products";
 import { BUILTIN_POSTS } from "../src/lib/data/posts";
 import { DEFAULT_SETTINGS, toSettingsRow } from "../src/lib/settings";
 import { slugify } from "../src/lib/slug";
@@ -23,31 +19,6 @@ async function main() {
       where: { id },
       update: { ...data, builtin: true },
       create: { id, ...data, builtin: true },
-    });
-  }
-
-  for (const p of BUILTIN_PRODUCTS) {
-    const data = {
-      // Same rule as scripts/migrate-slugs.ts so seeded rows match migrated ones.
-      slug: slugify(p.name.en),
-      nameEn: p.name.en,
-      nameAr: p.name.ar,
-      descEn: p.desc.en,
-      descAr: p.desc.ar,
-      badgeEn: p.badge?.en ?? null,
-      badgeAr: p.badge?.ar ?? null,
-      img: p.img,
-      gallery: [],
-      categoryId: p.cat,
-      price: p.price,
-      customizable: p.customizable,
-      isFeatured: FEATURED_IDS.includes(p.id),
-      builtin: true,
-    };
-    await prisma.product.upsert({
-      where: { id: p.id },
-      update: data,
-      create: { id: p.id, ...data },
     });
   }
 
@@ -97,7 +68,7 @@ async function main() {
     create: { id: "default", ...toSettingsRow(DEFAULT_SETTINGS) },
   });
 
-  console.log("Seeded products, posts, store settings and admin user.");
+  console.log("Seeded categories, posts, store settings and admin user.");
   console.log("Admin login: admin@gypsuma.com / gypsuma-admin");
 }
 

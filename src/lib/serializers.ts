@@ -68,13 +68,13 @@ export function toPostDto(row: DbPost): Post {
   };
 }
 
-/** Order items include their product's slug (see `ORDER_INCLUDE`). */
+/** Order items include their product's slug and photo (see `ORDER_INCLUDE`). */
 export const ORDER_INCLUDE = {
-  items: { include: { product: { select: { slug: true } } } },
+  items: { include: { product: { select: { slug: true, img: true } } } },
 } as const;
 
 type OrderRow = DbOrder & {
-  items: (DbOrderItem & { product: { slug: string } | null })[];
+  items: (DbOrderItem & { product: { slug: string; img: string } | null })[];
 };
 
 export function toOrderDto(row: OrderRow): Order {
@@ -90,6 +90,7 @@ export function toOrderDto(row: OrderRow): Order {
     items: row.items.map((item) => ({
       productId: item.productId ?? "",
       productSlug: item.product?.slug ?? "",
+      productImg: item.product?.img ?? "",
       name: item.name,
       qty: item.qty,
       price: item.price,

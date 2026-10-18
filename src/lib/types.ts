@@ -100,6 +100,8 @@ export interface OrderItem {
   productId: string;
   /** Public product handle; empty if the product was deleted since. */
   productSlug: string;
+  /** Current catalog photo; empty if the product was deleted since. */
+  productImg: string;
   name: string;
   qty: number;
   price: number;
