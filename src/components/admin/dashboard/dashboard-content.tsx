@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Button from "@mui/material/Button";
 import { useMounted } from "@/hooks/use-mounted";
-import { useAllPosts, useAllProducts, useOrders } from "@/hooks/use-products";
+import { useAdminProducts, useAllPosts, useOrders } from "@/hooks/use-products";
 import { formatPrice, todayLabel } from "@/lib/utils";
 import { CatalogBreakdown } from "./catalog-breakdown";
 import { RecentOrdersTable } from "./recent-orders-table";
@@ -11,7 +11,7 @@ import { StatCard } from "./stat-card";
 
 export function DashboardContent() {
   const { orders } = useOrders();
-  const products = useAllProducts();
+  const products = useAdminProducts();
   const posts = useAllPosts();
   const customProducts = products.filter((p) => !p.builtin);
   const customPosts = posts.filter((p) => !p.builtin);

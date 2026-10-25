@@ -40,11 +40,20 @@ export async function POST(request: Request) {
 
     // Prices and totals are computed server-side from the catalog.
     const products = await prisma.product.findMany({
-      where: { slug: { in: body.items.map((item) => item.productSlug) } },
+      where: {
+        slug: { in: body.items.map((item) => item.productSlug) },
+        isActive: true,
+      },
     });
+    // Unknown or deactivated products can't be ordered.
+    if (body.items.some((item) => !products.some((p) => p.slug === item.productSlug))) {
+      return jsonError(
+        "Some items in your cart are no longer available. Please remove them and try again.",
+        409,
+      );
+    }
     const items = body.items.map((item) => {
-      const product = products.find((p) => p.slug === item.productSlug);
-      if (!product) throw new Error(`Unknown product ${item.productSlug}`);
+      const product = products.find((p) => p.slug === item.productSlug)!;
       return {
         // OrderItem keeps the DB relation; the slug is only the public handle.
         productId: product.id,

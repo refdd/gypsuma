@@ -9,7 +9,7 @@ const EMPTY_POSTS: Post[] = [];
 const EMPTY_ORDERS: Order[] = [];
 const EMPTY_CATEGORIES: Category[] = [];
 
-/** Full catalog (built-in + admin-created) from the API. */
+/** Storefront catalog — active products only. */
 export function useAllProducts(): Product[] {
   const { data } = useSWR<Product[]>("/api/products", fetcher);
   return data ?? EMPTY_PRODUCTS;
@@ -18,6 +18,14 @@ export function useAllProducts(): Product[] {
 export function useProductsLoading(): boolean {
   const { isLoading } = useSWR<Product[]>("/api/products", fetcher);
   return isLoading;
+}
+
+/** Every product, active or not — admin screens only. */
+export const ADMIN_PRODUCTS_KEY = "/api/products?scope=admin";
+
+export function useAdminProducts(): Product[] {
+  const { data } = useSWR<Product[]>(ADMIN_PRODUCTS_KEY, fetcher);
+  return data ?? EMPTY_PRODUCTS;
 }
 
 /** Featured products for the homepage "Most loved pieces" section. */

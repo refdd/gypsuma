@@ -29,7 +29,8 @@ const getProduct = cache(async (slug: string) => {
     where: { slug },
     include: { category: true },
   });
-  return row ? toProductDto(row) : null;
+  // Inactive products 404 like missing ones.
+  return row?.isActive ? toProductDto(row) : null;
 });
 
 /** Old links used the DB id — resolve it so they land on the slug URL. */
@@ -37,9 +38,9 @@ const getLegacySlug = cache(async (id: string) => {
   try {
     const row = await prisma.product.findUnique({
       where: { id },
-      select: { slug: true },
+      select: { slug: true, isActive: true },
     });
-    return row?.slug ?? null;
+    return row?.isActive ? row.slug : null;
   } catch {
     return null;
   }

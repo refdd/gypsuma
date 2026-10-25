@@ -63,6 +63,8 @@ export interface Product {
   customizable: boolean;
   /** Highlighted in the homepage "Most loved pieces" section. */
   isFeatured: boolean;
+  /** Hidden from the storefront when false. */
+  isActive: boolean;
   badge: Localized | null;
   name: Localized;
   desc: Localized;

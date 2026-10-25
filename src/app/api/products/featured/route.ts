@@ -7,7 +7,7 @@ import { toProductDto } from "@/lib/serializers";
 export async function GET() {
   try {
     const products = await prisma.product.findMany({
-      where: { isFeatured: true },
+      where: { isFeatured: true, isActive: true },
       orderBy: { createdAt: "asc" },
       include: { category: true },
     });

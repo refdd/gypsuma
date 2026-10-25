@@ -11,6 +11,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import TextField from "@mui/material/TextField";
 import { z } from "zod";
 import { mutate } from "swr";
+import { ADMIN_PRODUCTS_KEY } from "@/hooks/use-products";
 import { apiSend } from "@/lib/api-client";
 import type { Category } from "@/lib/types";
 import { useToastStore } from "@/stores/toast-store";
@@ -68,7 +69,11 @@ export function CategoryDialog({
         showToast("Category created ✓");
       }
       // Product labels embed the category name, so refresh both lists.
-      await Promise.all([mutate("/api/categories"), mutate("/api/products")]);
+      await Promise.all([
+        mutate("/api/categories"),
+        mutate("/api/products"),
+        mutate(ADMIN_PRODUCTS_KEY),
+      ]);
       onClose();
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Save failed");

@@ -73,7 +73,12 @@ export function CheckoutContent() {
       showToast(t.deliveryClosedShort);
       return;
     }
-    if (items.length === 0) {
+    // Products hidden since they were added are invisible in the summary —
+    // don't send them (the server would reject the whole order).
+    const available = items.filter((item) =>
+      products.some((p) => p.slug === item.productSlug),
+    );
+    if (available.length === 0) {
       router.push("/cart");
       return;
     }
@@ -92,7 +97,7 @@ export function CheckoutContent() {
           notes: values.notes ?? "",
         },
         location,
-        items: items.map((item) => ({
+        items: available.map((item) => ({
           productSlug: item.productSlug,
           qty: item.qty,
           note: item.note,

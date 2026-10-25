@@ -13,6 +13,7 @@ import type { Category, Post, Product } from "@/lib/types";
 export const getAllProducts = cache(async (): Promise<Product[]> => {
   try {
     const rows = await prisma.product.findMany({
+      where: { isActive: true },
       orderBy: { createdAt: "asc" },
       include: { category: true },
     });
@@ -26,7 +27,7 @@ export const getAllProducts = cache(async (): Promise<Product[]> => {
 export const getFeaturedProducts = cache(async (): Promise<Product[]> => {
   try {
     const rows = await prisma.product.findMany({
-      where: { isFeatured: true },
+      where: { isFeatured: true, isActive: true },
       orderBy: { createdAt: "asc" },
       include: { category: true },
     });

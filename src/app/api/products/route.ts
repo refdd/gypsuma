@@ -1,13 +1,24 @@
 import { NextResponse } from "next/server";
-import { handleApiError, jsonError } from "@/lib/api-helpers";
+import {
+  getAdminSession,
+  handleApiError,
+  jsonError,
+} from "@/lib/api-helpers";
 import { productBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { revalidateProductPages } from "@/lib/revalidate";
 import { toProductDto } from "@/lib/serializers";
 
-export async function GET() {
+/** Storefront gets active products only; `?scope=admin` (signed in) gets all. */
+export async function GET(request: Request) {
   try {
+    const wantsAll =
+      new URL(request.url).searchParams.get("scope") === "admin";
+    if (wantsAll && !(await getAdminSession())) {
+      return jsonError("Unauthorized.", 401);
+    }
     const products = await prisma.product.findMany({
+      where: wantsAll ? undefined : { isActive: true },
       orderBy: { createdAt: "asc" },
       include: { category: true },
     });

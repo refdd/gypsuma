@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { handleApiError, jsonError } from "@/lib/api-helpers";
+import { z } from "zod";
+import {
+  getAdminSession,
+  handleApiError,
+  jsonError,
+} from "@/lib/api-helpers";
 import { productBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { revalidateProductPages } from "@/lib/revalidate";
@@ -14,7 +19,33 @@ export async function GET(_request: Request, { params }: Context) {
       where: { slug },
       include: { category: true },
     });
-    if (!product) return jsonError("Product not found.", 404);
+    // Inactive products exist only for the admin.
+    if (!product || (!product.isActive && !(await getAdminSession()))) {
+      return jsonError("Product not found.", 404);
+    }
+    return NextResponse.json(toProductDto(product));
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+const statusBodySchema = z.object({ isActive: z.boolean() });
+
+/** Show / hide a product on the storefront (admin table switch). */
+export async function PATCH(request: Request, { params }: Context) {
+  try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
+    const { slug } = await params;
+    const { isActive } = statusBodySchema.parse(await request.json());
+    const existing = await prisma.product.findUnique({ where: { slug } });
+    if (!existing) return jsonError("Product not found.", 404);
+
+    const product = await prisma.product.update({
+      where: { id: existing.id },
+      data: { isActive },
+      include: { category: true },
+    });
+    revalidateProductPages();
     return NextResponse.json(toProductDto(product));
   } catch (error) {
     return handleApiError(error);

@@ -14,7 +14,7 @@ import TextField from "@mui/material/TextField";
 import { mutate } from "swr";
 import { CustomTextEditor } from "@/components/admin/custom-text-editor";
 import { ImagePicker } from "@/components/admin/image-picker";
-import { useCategories } from "@/hooks/use-products";
+import { ADMIN_PRODUCTS_KEY, useCategories } from "@/hooks/use-products";
 import { apiSend } from "@/lib/api-client";
 import { SLUG_HINT, slugify } from "@/lib/slug";
 import { productFormSchema, type ProductFormValues } from "@/lib/validation";
@@ -141,7 +141,7 @@ export function ProductForm({ product }: ProductFormProps) {
         await apiSend("/api/products", "POST", body);
         showToast("Product published to the store ✓");
       }
-      await mutate("/api/products");
+      await Promise.all([mutate("/api/products"), mutate(ADMIN_PRODUCTS_KEY)]);
       router.push("/admin/products");
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Save failed");

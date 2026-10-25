@@ -14,7 +14,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let latest = new Date(0);
   try {
     const [products, posts] = await Promise.all([
-      prisma.product.findMany({ select: { slug: true, updatedAt: true } }),
+      prisma.product.findMany({
+        where: { isActive: true },
+        select: { slug: true, updatedAt: true },
+      }),
       prisma.post.findMany({ select: { slug: true, updatedAt: true } }),
     ]);
     for (const row of [...products, ...posts]) {
