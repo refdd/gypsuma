@@ -29,6 +29,7 @@ export function CheckoutContent() {
   const promoApplied = useCartStore((state) => state.promoApplied);
   const clearCart = useCartStore((state) => state.clear);
   const setLastOrderNo = useOrderStore((state) => state.setLastOrderNo);
+  const setReviewOptIn = useOrderStore((state) => state.setReviewOptIn);
   const showToast = useToastStore((state) => state.showToast);
   const [submitting, setSubmitting] = useState(false);
   const [location, setLocation] = useState<OrderLocation | null>(null);
@@ -107,6 +108,9 @@ export function CheckoutContent() {
       // payment has no gateway yet; its purchase must fire on payment success.
       if (order.payment === "cod") trackPurchase(order);
       setLastOrderNo(order.no);
+      // Google needs an email to send its review survey; ours is optional.
+      const email = order.customer.email.trim();
+      setReviewOptIn(email ? { orderNo: order.no, email } : null);
       clearCart();
       router.push("/success");
     } catch (error) {

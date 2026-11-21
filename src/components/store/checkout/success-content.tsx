@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { GoogleReviewsOptIn } from "@/components/store/checkout/google-reviews-opt-in";
 import { buttonVariants } from "@/components/ui/button";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useSettings } from "@/hooks/use-settings";
@@ -83,6 +84,7 @@ export function SuccessContent() {
           {t.backHome}
         </Link>
       </div>
+      <GoogleReviewsOptIn />
     </main>
   );
 }
