@@ -1,5 +1,11 @@
 import { phoneHref, socialLinks } from "@/lib/settings";
-import type { Lang, Post, Product, StoreSettings } from "@/lib/types";
+import type {
+  Lang,
+  Post,
+  PostSummary,
+  Product,
+  StoreSettings,
+} from "@/lib/types";
 import { stripHtml } from "@/lib/utils";
 import {
   LOGO_IMAGE,
@@ -374,7 +380,7 @@ export function buildShopJsonLd(products: Product[], lang: Lang) {
 }
 
 /** Blog index: Blog node listing the posts. */
-export function buildBlogJsonLd(posts: Post[], lang: Lang) {
+export function buildBlogJsonLd(posts: PostSummary[], lang: Lang) {
   const url = `${SITE_URL}/blog`;
   const description =
     "Workshop stories, styling ideas and care guides for handmade gypsum décor.";

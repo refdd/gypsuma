@@ -10,9 +10,9 @@ import { QuotesSection } from "@/components/store/home/quotes-section";
 import { StorySection } from "@/components/store/home/story-section";
 import {
   CATALOG_KEYS,
-  getAllPosts,
   getCategories,
   getFeaturedProducts,
+  getPostSummaries,
 } from "@/lib/catalog-server";
 import { buildHomeJsonLd } from "@/lib/schema";
 import { getSettingsSafe } from "@/lib/settings-server";
@@ -28,7 +28,7 @@ export default async function HomePage() {
   const [featured, categories, posts, settings] = await Promise.all([
     getFeaturedProducts(),
     getCategories(),
-    getAllPosts(),
+    getPostSummaries(),
     getSettingsSafe(),
   ]);
 
@@ -37,7 +37,7 @@ export default async function HomePage() {
       fallback={{
         [CATALOG_KEYS.featured]: featured,
         [CATALOG_KEYS.categories]: categories,
-        [CATALOG_KEYS.posts]: posts,
+        [CATALOG_KEYS.postSummaries]: posts,
       }}
     >
       <JsonLd data={buildHomeJsonLd(featured, settings.languages.default)} />

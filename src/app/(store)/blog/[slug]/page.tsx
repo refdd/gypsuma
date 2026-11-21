@@ -4,25 +4,33 @@ import { cache } from "react";
 import { JsonLd } from "@/components/store/json-ld";
 import { SwrFallback } from "@/components/providers/swr-fallback";
 import { PostDetail } from "@/components/store/blog/post-detail";
-import { CATALOG_KEYS, getAllPosts } from "@/lib/catalog-server";
+import {
+  CATALOG_KEYS,
+  getAllProducts,
+  getPostSummaries,
+} from "@/lib/catalog-server";
+import { relatedPosts, relatedProductsForPost } from "@/lib/related";
 import { buildPostJsonLd } from "@/lib/schema";
 import { getSettingsSafe } from "@/lib/settings-server";
 import { prisma } from "@/lib/db";
 import { toPostDto } from "@/lib/serializers";
 import { SITE_NAME } from "@/lib/seo";
 
-// Rendered per request; only product pages are cached (ISR).
-export const dynamic = "force-dynamic";
+// Cached (ISR) like product pages so crawlers get fast, static responses.
+// Pages build on first visit, refresh hourly, and admin edits revalidate them.
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
+// DB errors throw rather than return null: a failed regeneration keeps
+// serving the last good page instead of caching a 404.
 const getPost = cache(async (slug: string) => {
-  try {
-    const row = await prisma.post.findUnique({ where: { slug } });
-    return row ? toPostDto(row) : null;
-  } catch {
-    return null;
-  }
+  const row = await prisma.post.findUnique({ where: { slug } });
+  return row ? toPostDto(row) : null;
 });
 
 /** Old links used the DB id — resolve it so they land on the slug URL. */
@@ -82,16 +90,23 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  const [posts, settings] = await Promise.all([
-    getAllPosts(),
+  // Only this post's body ships with the page; the related links below need
+  // just card data.
+  const [posts, products, settings] = await Promise.all([
+    getPostSummaries(),
+    getAllProducts(),
     getSettingsSafe(),
   ]);
   const lang = settings.languages.default;
 
   return (
-    <SwrFallback fallback={{ [CATALOG_KEYS.posts]: posts }}>
+    <SwrFallback fallback={{ [CATALOG_KEYS.post(post.slug)]: post }}>
       <JsonLd data={buildPostJsonLd(post, lang)} />
-      <PostDetail postSlug={slug} />
+      <PostDetail
+        postSlug={post.slug}
+        relatedProducts={relatedProductsForPost(post, products)}
+        morePosts={relatedPosts(post, posts)}
+      />
     </SwrFallback>
   );
 }

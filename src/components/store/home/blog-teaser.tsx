@@ -5,11 +5,11 @@ import { FadeIn } from "@/components/store/fade-in";
 import { PostCard } from "@/components/store/post-card";
 import { Kicker } from "@/components/ui/kicker";
 import { useDictionary } from "@/hooks/use-dictionary";
-import { useAllPosts } from "@/hooks/use-products";
+import { usePostSummaries } from "@/hooks/use-products";
 
 export function BlogTeaser() {
   const { t } = useDictionary();
-  const posts = useAllPosts().slice(0, 3);
+  const posts = usePostSummaries().slice(0, 3);
 
   return (
     <section className="mx-auto max-w-[1240px] px-6 pb-10 pt-20">

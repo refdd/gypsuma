@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useDictionary } from "@/hooks/use-dictionary";
-import type { Post } from "@/lib/types";
+import type { PostSummary } from "@/lib/types";
 
 export function PostCard({
   post,
   showReadMore = false,
 }: {
-  post: Post;
+  post: PostSummary;
   showReadMore?: boolean;
 }) {
   const { lang, t } = useDictionary();

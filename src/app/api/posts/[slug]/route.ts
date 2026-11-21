@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { handleApiError, jsonError } from "@/lib/api-helpers";
 import { postBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
+import { revalidatePostPages } from "@/lib/revalidate";
 import { toPostDto } from "@/lib/serializers";
 import { stripHtml } from "@/lib/utils";
 
@@ -47,6 +48,7 @@ export async function PUT(request: Request, { params }: Context) {
         builtin: false,
       },
     });
+    revalidatePostPages();
     return NextResponse.json(toPostDto(post));
   } catch (error) {
     return handleApiError(error);
@@ -60,6 +62,7 @@ export async function DELETE(_request: Request, { params }: Context) {
     if (!existing) return jsonError("Post not found.", 404);
 
     await prisma.post.delete({ where: { id: existing.id } });
+    revalidatePostPages();
     return NextResponse.json({ ok: true });
   } catch (error) {
     return handleApiError(error);

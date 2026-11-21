@@ -87,6 +87,9 @@ export interface Post {
   builtin: boolean;
 }
 
+/** A post without its body — what cards and lists need. */
+export type PostSummary = Omit<Post, "paras">;
+
 export interface CartItem {
   productSlug: string;
   qty: number;

@@ -5,7 +5,13 @@ import type {
   Post as DbPost,
   Product as DbProduct,
 } from "@/generated/prisma/client";
-import type { Category, Order, Post, Product } from "@/lib/types";
+import type {
+  Category,
+  Order,
+  Post,
+  PostSummary,
+  Product,
+} from "@/lib/types";
 
 /** Maps DB rows to the localized shapes the frontend renders. */
 
@@ -48,6 +54,39 @@ export function toProductDto(
       care: { en: row.careEn, ar: row.careAr || row.careEn },
       delivery: { en: row.deliveryEn, ar: row.deliveryAr || row.deliveryEn },
     },
+  };
+}
+
+/** The columns a post card needs — pass as a Prisma `select` to skip the body. */
+export const POST_SUMMARY_SELECT = {
+  slug: true,
+  createdAt: true,
+  updatedAt: true,
+  img: true,
+  builtin: true,
+  tagEn: true,
+  tagAr: true,
+  dateEn: true,
+  dateAr: true,
+  titleEn: true,
+  titleAr: true,
+  excerptEn: true,
+  excerptAr: true,
+} as const;
+
+export function toPostSummaryDto(
+  row: Pick<DbPost, keyof typeof POST_SUMMARY_SELECT>,
+): PostSummary {
+  return {
+    slug: row.slug,
+    publishedAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+    img: row.img,
+    builtin: row.builtin,
+    tag: { en: row.tagEn, ar: row.tagAr || row.tagEn },
+    date: { en: row.dateEn, ar: row.dateAr || row.dateEn },
+    title: { en: row.titleEn, ar: row.titleAr || row.titleEn },
+    excerpt: { en: row.excerptEn, ar: row.excerptAr || row.excerptEn },
   };
 }
 

@@ -119,6 +119,8 @@ export interface Dictionary {
   blogPageSub: string;
   postBack: string;
   postCtaTitle: string;
+  postProductsTitle: string;
+  postMoreTitle: string;
   aboutKicker: string;
   aboutTitle: string;
   aboutP1: string;
@@ -304,6 +306,8 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       "Workshop stories, styling ideas and care guides for handmade gypsum.",
     postBack: "← All posts",
     postCtaTitle: "Bring a piece of the workshop home",
+    postProductsTitle: "Shop the pieces",
+    postMoreTitle: "Keep reading",
     aboutKicker: "About Gypsuma",
     aboutTitle: "Made of stone, patience and a little chaos",
     aboutP1:
@@ -583,6 +587,8 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     blogPageSub: "حكايات الورشة، أفكار التنسيق، وأدلة العناية بالجبس اليدوي.",
     postBack: "→ كل المقالات",
     postCtaTitle: "خذ قطعة من الورشة لبيتك",
+    postProductsTitle: "تسوّق القطع",
+    postMoreTitle: "اقرأ أيضًا",
     aboutKicker: "عن جيبسوما",
     aboutTitle: "مصنوعة من حجر وصبر وقليل من الفوضى",
     aboutP1:

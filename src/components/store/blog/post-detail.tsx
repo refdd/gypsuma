@@ -1,17 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import { PostCard } from "@/components/store/post-card";
+import { ProductGrid } from "@/components/store/product-grid";
 import { buttonVariants } from "@/components/ui/button";
 import { useDictionary } from "@/hooks/use-dictionary";
-import { useAllPosts } from "@/hooks/use-products";
+import { usePost } from "@/hooks/use-products";
+import type { PostSummary, Product } from "@/lib/types";
 import { looksLikeHtml } from "@/lib/utils";
 
-export function PostDetail({ postSlug }: { postSlug: string }) {
+export function PostDetail({
+  postSlug,
+  relatedProducts,
+  morePosts,
+}: {
+  postSlug: string;
+  /** Pieces the post is about — picked on the server. */
+  relatedProducts: Product[];
+  morePosts: PostSummary[];
+}) {
   const { lang, t } = useDictionary();
-  const posts = useAllPosts();
-  const post = posts.find((p) => p.slug === postSlug);
+  const post = usePost(postSlug);
 
-  // Posts still loading — render nothing yet.
+  // Post still loading — render nothing yet.
   if (!post) return <main className="min-h-[60vh]" />;
 
   return (
@@ -60,6 +71,32 @@ export function PostDetail({ postSlug }: { postSlug: string }) {
           {t.heroCta}
         </Link>
       </div>
+
+      {relatedProducts.length > 0 && (
+        <section className="mt-16">
+          <h2 className="mb-6.5 font-display text-[clamp(24px,3vw,32px)] font-semibold">
+            {t.postProductsTitle}
+          </h2>
+          <ProductGrid
+            products={relatedProducts}
+            mobile="slider"
+            className="lg:grid-cols-4"
+          />
+        </section>
+      )}
+
+      {morePosts.length > 0 && (
+        <section className="mt-16">
+          <h2 className="mb-6.5 font-display text-[clamp(24px,3vw,32px)] font-semibold">
+            {t.postMoreTitle}
+          </h2>
+          <div className="grid gap-5.5 sm:grid-cols-3">
+            {morePosts.map((other) => (
+              <PostCard key={other.slug} post={other} />
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

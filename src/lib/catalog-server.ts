@@ -1,7 +1,12 @@
 import { cache } from "react";
 import { prisma } from "@/lib/db";
-import { toCategoryDto, toPostDto, toProductDto } from "@/lib/serializers";
-import type { Category, Post, Product } from "@/lib/types";
+import {
+  POST_SUMMARY_SELECT,
+  toCategoryDto,
+  toPostSummaryDto,
+  toProductDto,
+} from "@/lib/serializers";
+import type { Category, PostSummary, Product } from "@/lib/types";
 
 /**
  * Server-side catalog loaders for pages. They return the same shapes as the
@@ -38,12 +43,19 @@ export const getFeaturedProducts = cache(async (): Promise<Product[]> => {
   }
 });
 
-export const getAllPosts = cache(async (): Promise<Post[]> => {
+/**
+ * Every post without its body. Lists and cards never show the body, and
+ * shipping it for every post made each blog page several hundred KB.
+ */
+export const getPostSummaries = cache(async (): Promise<PostSummary[]> => {
   try {
-    const rows = await prisma.post.findMany({ orderBy: { createdAt: "asc" } });
-    return rows.map(toPostDto);
+    const rows = await prisma.post.findMany({
+      orderBy: { createdAt: "asc" },
+      select: POST_SUMMARY_SELECT,
+    });
+    return rows.map(toPostSummaryDto);
   } catch (error) {
-    console.error("getAllPosts failed:", error);
+    console.error("getPostSummaries failed:", error);
     return [];
   }
 });
@@ -65,6 +77,7 @@ export const getCategories = cache(async (): Promise<Category[]> => {
 export const CATALOG_KEYS = {
   products: "/api/products",
   featured: "/api/products/featured",
-  posts: "/api/posts",
+  postSummaries: "/api/posts?view=summary",
+  post: (slug: string) => `/api/posts/${slug}`,
   categories: "/api/categories",
 } as const;

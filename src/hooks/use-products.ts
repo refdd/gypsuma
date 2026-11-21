@@ -2,10 +2,17 @@
 
 import useSWR from "swr";
 import { fetcher } from "@/lib/api-client";
-import type { Category, Order, Post, Product } from "@/lib/types";
+import type {
+  Category,
+  Order,
+  Post,
+  PostSummary,
+  Product,
+} from "@/lib/types";
 
 const EMPTY_PRODUCTS: Product[] = [];
 const EMPTY_POSTS: Post[] = [];
+const EMPTY_POST_SUMMARIES: PostSummary[] = [];
 const EMPTY_ORDERS: Order[] = [];
 const EMPTY_CATEGORIES: Category[] = [];
 
@@ -34,6 +41,19 @@ export function useFeaturedProducts(): Product[] {
   return data ?? EMPTY_PRODUCTS;
 }
 
+/** Posts without their bodies — storefront lists and cards. */
+export function usePostSummaries(): PostSummary[] {
+  const { data } = useSWR<PostSummary[]>("/api/posts?view=summary", fetcher);
+  return data ?? EMPTY_POST_SUMMARIES;
+}
+
+/** One full post, body included. */
+export function usePost(slug: string): Post | undefined {
+  const { data } = useSWR<Post>(`/api/posts/${slug}`, fetcher);
+  return data;
+}
+
+/** Every post with its body — admin screens only. */
 export function useAllPosts(): Post[] {
   const { data } = useSWR<Post[]>("/api/posts", fetcher);
   return data ?? EMPTY_POSTS;
