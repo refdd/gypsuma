@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { handleApiError, jsonError } from "@/lib/api-helpers";
+import { getAdminSession, handleApiError, jsonError } from "@/lib/api-helpers";
 import { orderStatusBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { ORDER_INCLUDE, toOrderDto } from "@/lib/serializers";
@@ -8,6 +8,7 @@ type Context = { params: Promise<{ no: string }> };
 
 export async function GET(_request: Request, { params }: Context) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const { no } = await params;
     const order = await prisma.order.findUnique({
       where: { no },
@@ -22,6 +23,7 @@ export async function GET(_request: Request, { params }: Context) {
 
 export async function PATCH(request: Request, { params }: Context) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const { no } = await params;
     const { status } = orderStatusBodySchema.parse(await request.json());
     const order = await prisma.order.update({

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { handleApiError, jsonError } from "@/lib/api-helpers";
+import { getAdminSession, handleApiError, jsonError } from "@/lib/api-helpers";
 import { postBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { revalidatePostPages } from "@/lib/revalidate";
@@ -21,6 +21,7 @@ export async function GET(_request: Request, { params }: Context) {
 
 export async function PUT(request: Request, { params }: Context) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const { slug } = await params;
     const existing = await prisma.post.findUnique({ where: { slug } });
     if (!existing) return jsonError("Post not found.", 404);
@@ -57,6 +58,7 @@ export async function PUT(request: Request, { params }: Context) {
 
 export async function DELETE(_request: Request, { params }: Context) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const { slug } = await params;
     const existing = await prisma.post.findUnique({ where: { slug } });
     if (!existing) return jsonError("Post not found.", 404);

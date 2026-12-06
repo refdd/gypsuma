@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { UploadApiResponse } from "cloudinary";
-import { handleApiError, jsonError } from "@/lib/api-helpers";
+import { getAdminSession, handleApiError, jsonError } from "@/lib/api-helpers";
 import { cloudinary, CLOUDINARY_FOLDER } from "@/lib/cloudinary";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
@@ -14,6 +14,7 @@ export interface UploadedImage {
 /** Upload a single image (multipart form field "file") to Cloudinary. */
 export async function POST(request: Request) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const formData = await request.formData();
     const file = formData.get("file");
     if (!(file instanceof File)) {

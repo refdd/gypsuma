@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { handleApiError, jsonError } from "@/lib/api-helpers";
+import { getAdminSession, handleApiError, jsonError } from "@/lib/api-helpers";
 import { orderBodySchema } from "@/lib/api-schemas";
 import { isValidPromo } from "@/lib/cart";
 import { prisma } from "@/lib/db";
@@ -20,6 +20,7 @@ import { generateOrderNo } from "@/lib/utils";
 
 export async function GET() {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const orders = await prisma.order.findMany({
       orderBy: { createdAt: "desc" },
       include: ORDER_INCLUDE,

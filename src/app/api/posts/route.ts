@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { handleApiError, jsonError } from "@/lib/api-helpers";
+import { getAdminSession, handleApiError, jsonError } from "@/lib/api-helpers";
 import { postBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { revalidatePostPages } from "@/lib/revalidate";
@@ -31,6 +31,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const body = postBodySchema.parse(await request.json());
 
     const clash = await prisma.post.findUnique({
