@@ -2,11 +2,14 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 import {
   POST_SUMMARY_SELECT,
+  CATEGORY_ORDER,
+  HERO_SLIDE_ORDER,
   toCategoryDto,
+  toHeroSlideDto,
   toPostSummaryDto,
   toProductDto,
 } from "@/lib/serializers";
-import type { Category, PostSummary, Product } from "@/lib/types";
+import type { Category, HeroSlide, PostSummary, Product } from "@/lib/types";
 
 /**
  * Server-side catalog loaders for pages. They return the same shapes as the
@@ -63,12 +66,27 @@ export const getPostSummaries = cache(async (): Promise<PostSummary[]> => {
 export const getCategories = cache(async (): Promise<Category[]> => {
   try {
     const rows = await prisma.category.findMany({
-      orderBy: { createdAt: "asc" },
+      orderBy: CATEGORY_ORDER,
       include: { _count: { select: { products: true } } },
     });
     return rows.map(toCategoryDto);
   } catch (error) {
     console.error("getCategories failed:", error);
+    return [];
+  }
+});
+
+/** Active hero slides, in display order. */
+export const getHeroSlides = cache(async (): Promise<HeroSlide[]> => {
+  try {
+    const rows = await prisma.heroSlide.findMany({
+      where: { isActive: true },
+      orderBy: HERO_SLIDE_ORDER,
+      include: { category: true },
+    });
+    return rows.map(toHeroSlideDto);
+  } catch (error) {
+    console.error("getHeroSlides failed:", error);
     return [];
   }
 });
@@ -80,4 +98,5 @@ export const CATALOG_KEYS = {
   postSummaries: "/api/posts?view=summary",
   post: (slug: string) => `/api/posts/${slug}`,
   categories: "/api/categories",
+  heroSlides: "/api/hero-slides",
 } as const;

@@ -14,6 +14,7 @@ import { useLangStore } from "@/stores/lang-store";
 const NAV_ITEMS = [
   { href: "/", key: "navHome" },
   { href: "/shop", key: "navShop" },
+  { href: "/shop?line=frames", key: "navFrames" },
   { href: "/blog", key: "navBlog" },
   { href: "/about", key: "navAbout" },
   { href: "/contact", key: "navContact" },
@@ -39,8 +40,12 @@ export function Header() {
     setMenuOpen(false);
   }
 
+  // Query links (the Frames shortcut) never claim the active state — "Shop"
+  // keeps it on /shop, so only one item is highlighted.
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === "/"
+      ? pathname === "/"
+      : !href.includes("?") && pathname.startsWith(href);
 
   return (
     <header className="sticky top-0 z-60 border-b border-line bg-cream/90 backdrop-blur-xl">

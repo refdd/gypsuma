@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       product.name.en,
       product.name.ar,
       product.category.name.en,
-      "handmade gypsum",
+      product.category.line === "frames" ? "framed wall art" : "handmade gypsum",
       SITE_NAME,
     ],
     alternates: { canonical: `/product/${product.slug}` },

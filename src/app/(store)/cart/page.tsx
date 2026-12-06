@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Your Cart",
-  description: "Review the handmade gypsum pieces in your Gypsuma cart.",
+  description: "Review the pieces in your Gypsuma cart.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/cart" },
 };

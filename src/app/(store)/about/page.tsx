@@ -8,14 +8,14 @@ import { getSettingsSafe } from "@/lib/settings-server";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About Us — Handmade Gypsum Studio in Cairo",
+  title: "About Us — Gypsum & Frames Studio in Cairo",
   description:
-    "Gypsuma is a small handmade gypsum studio in Cairo. Every tray, vase and letter is mixed, cast, sanded and splattered by hand — in small batches, never on a production line.",
+    "Gypsuma is a small gypsum and frames studio in Cairo. Every tray, vase and letter is cast and splattered by hand, and we make frames and wall art in the same warm palette.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Gypsuma — Handmade Gypsum Studio in Cairo",
+    title: "About Gypsuma — Gypsum & Frames Studio in Cairo",
     description:
-      "Every piece is mixed, cast, sanded and splattered by hand in our Cairo workshop.",
+      "Hand-cast gypsum pieces and framed wall art from our Cairo workshop.",
     url: "/about",
   },
 };

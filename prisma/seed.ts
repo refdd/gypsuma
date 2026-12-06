@@ -14,11 +14,11 @@ async function main() {
   // Built-in content is code-owned (the admin API blocks editing it), so the
   // seed force-updates it in place — re-running refreshes brand copy everywhere.
   for (const cat of BUILTIN_CATEGORIES) {
-    const { id, ...data } = cat;
+    const { id, nameEn, nameAr, ...card } = cat;
     await prisma.category.upsert({
       where: { id },
-      update: { ...data, builtin: true },
-      create: { id, ...data, builtin: true },
+      update: { nameEn, nameAr, builtin: true },
+      create: { id, nameEn, nameAr, ...card, builtin: true },
     });
   }
 

@@ -15,14 +15,14 @@ import { getSettingsSafe } from "@/lib/settings-server";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Shop Handmade Gypsum Décor",
+  title: "Shop Gypsum Décor & Frames",
   description:
-    "Browse the full Gypsuma collection — custom name trays, sculptural vases and bukhoor sets, hand-cast to order in 3–7 days and delivered across Egypt.",
+    "Browse the Gypsuma collection — hand-cast gypsum vases, name trays and gift sets, plus framed wall art, delivered across Egypt in 3–7 days.",
   alternates: { canonical: "/shop" },
   openGraph: {
-    title: "Shop Handmade Gypsum Décor | Gypsuma",
+    title: "Shop Gypsum Décor & Frames | Gypsuma",
     description:
-      "Custom name trays, sculptural vases and bukhoor sets, hand-cast to order and delivered across Egypt.",
+      "Hand-cast gypsum décor and framed wall art, delivered across Egypt.",
     url: "/shop",
   },
 };

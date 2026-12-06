@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { FadeIn } from "@/components/store/fade-in";
+import { buttonVariants } from "@/components/ui/button";
 import { Kicker } from "@/components/ui/kicker";
 import { useDictionary } from "@/hooks/use-dictionary";
 
@@ -40,6 +42,39 @@ export function AboutContent() {
           />
         </FadeIn>
       </div>
+
+      {/* Frames — the studio's second craft */}
+      <section className="mt-[90px] overflow-hidden rounded-[32px] border border-line-soft bg-linear-to-br from-paper to-cream-deep">
+        <div className="grid items-center gap-10 p-7 sm:p-10 md:grid-cols-[1.1fr_1fr] md:gap-14 md:p-14">
+          <FadeIn className="order-2 md:order-1">
+            <Kicker>{t.aboutFramesKicker}</Kicker>
+            <h2 className="mt-3.5 text-balance font-display text-[clamp(30px,3.8vw,46px)] font-semibold leading-[1.12]">
+              {t.aboutFramesTitle}
+            </h2>
+            <p className="mt-5 text-pretty text-[16.5px] leading-[1.85] text-coffee">
+              {t.aboutFramesP}
+            </p>
+            <Link
+              href="/shop?line=frames"
+              className={`${buttonVariants({ variant: "primary", size: "lg" })} mt-7`}
+            >
+              {t.aboutFramesCta}
+            </Link>
+          </FadeIn>
+          <FadeIn delay={0.1} className="order-1 md:order-2">
+            <div className="mx-auto max-w-[520px] rotate-[0.8deg] rounded-[5px] bg-[#2a2622] p-[2.4%] shadow-[0_40px_70px_-34px_rgba(36,30,22,0.6)]">
+              <div className="bg-paper p-[5.5%] shadow-[inset_0_2px_6px_rgba(0,0,0,0.16)]">
+                <img
+                  src="/images/frame-01.webp"
+                  alt={t.aboutFramesTitle}
+                  loading="lazy"
+                  className="block aspect-[16/10] w-full object-cover"
+                />
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
 
       <div className="mt-[90px]">
         <h2 className="mb-7.5 font-display text-[clamp(28px,3.4vw,42px)] font-semibold">

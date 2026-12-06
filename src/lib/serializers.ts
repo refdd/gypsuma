@@ -1,5 +1,7 @@
 import type {
+  Prisma,
   Category as DbCategory,
+  HeroSlide as DbHeroSlide,
   Order as DbOrder,
   OrderItem as DbOrderItem,
   Post as DbPost,
@@ -7,6 +9,7 @@ import type {
 } from "@/generated/prisma/client";
 import type {
   Category,
+  HeroSlide,
   Order,
   Post,
   PostSummary,
@@ -15,14 +18,55 @@ import type {
 
 /** Maps DB rows to the localized shapes the frontend renders. */
 
+/** Shared display order for categories (shop pills, home cards, admin). */
+export const CATEGORY_ORDER: Prisma.CategoryOrderByWithRelationInput[] = [
+  { sortOrder: "asc" },
+  { createdAt: "asc" },
+];
+
+/** Shared display order for hero slides. */
+export const HERO_SLIDE_ORDER: Prisma.HeroSlideOrderByWithRelationInput[] = [
+  { sortOrder: "asc" },
+  { createdAt: "asc" },
+];
+
 export function toCategoryDto(
   row: DbCategory & { _count?: { products: number } },
 ): Category {
   return {
     id: row.id,
     name: { en: row.nameEn, ar: row.nameAr || row.nameEn },
+    line: row.line,
+    desc: { en: row.descEn, ar: row.descAr || row.descEn },
+    img: row.img,
+    sortOrder: row.sortOrder,
     builtin: row.builtin,
     productCount: row._count?.products ?? 0,
+  };
+}
+
+export function toHeroSlideDto(
+  row: DbHeroSlide & { category: DbCategory | null },
+): HeroSlide {
+  return {
+    id: row.id,
+    title: { en: row.titleEn, ar: row.titleAr || row.titleEn },
+    desc: { en: row.descEn, ar: row.descAr || row.descEn },
+    cta: { en: row.ctaEn, ar: row.ctaAr || row.ctaEn },
+    img: row.img,
+    category: row.category
+      ? {
+          id: row.category.id,
+          name: {
+            en: row.category.nameEn,
+            ar: row.category.nameAr || row.category.nameEn,
+          },
+          line: row.category.line,
+        }
+      : null,
+    href: row.href,
+    sortOrder: row.sortOrder,
+    isActive: row.isActive,
   };
 }
 
@@ -37,6 +81,7 @@ export function toProductDto(
     category: {
       id: row.category.id,
       name: { en: row.category.nameEn, ar: row.category.nameAr || row.category.nameEn },
+      line: row.category.line,
     },
     price: row.price,
     customizable: row.customizable,

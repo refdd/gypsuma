@@ -59,6 +59,33 @@ const SPEC_ROWS = [
   placeholderAr: string;
 }[];
 
+/** Frames reuse the same four columns with frame-appropriate labels. */
+const FRAME_SPEC_OVERRIDES: Record<
+  (typeof SPEC_ROWS)[number]["label"],
+  { label: string; placeholderEn: string; placeholderAr: string }
+> = {
+  Material: {
+    label: "Material",
+    placeholderEn: "Framed canvas print, wooden frame",
+    placeholderAr: "طباعة كانفاس مؤطرة، برواز خشب",
+  },
+  Finish: {
+    label: "Size",
+    placeholderEn: "60 × 90 cm",
+    placeholderAr: "٦٠ × ٩٠ سم",
+  },
+  Care: {
+    label: "Care",
+    placeholderEn: "Dust with a soft, dry cloth",
+    placeholderAr: "تُمسح بقماشة ناعمة جافة",
+  },
+  Delivery: {
+    label: "Delivery",
+    placeholderEn: "3–7 days across Egypt",
+    placeholderAr: "٣–٧ أيام لكل مصر",
+  },
+};
+
 interface ProductFormProps {
   /** When set, the form edits an existing custom product. */
   product?: Product;
@@ -106,6 +133,12 @@ export function ProductForm({ product }: ProductFormProps) {
   const [slugTouched, setSlugTouched] = useState(editing);
   const nameEn = useWatch({ control, name: "nameEn" });
   const slugValue = useWatch({ control, name: "slug" });
+  const categoryIdValue = useWatch({ control, name: "categoryId" });
+  const isFrame =
+    categories.find((c) => c.id === categoryIdValue)?.line === "frames";
+  const specRows = SPEC_ROWS.map((row) =>
+    isFrame ? { ...row, ...FRAME_SPEC_OVERRIDES[row.label] } : row,
+  );
   useEffect(() => {
     if (slugTouched) return;
     setValue("slug", slugify(nameEn ?? ""), { shouldDirty: true });
@@ -239,7 +272,7 @@ export function ProductForm({ product }: ProductFormProps) {
               name="descEn"
               control={control}
               label="Description (English)"
-              placeholder="Hand-cast gypsum piece…"
+              placeholder={isFrame ? "Framed wall art…" : "Hand-cast gypsum piece…"}
             />
           </div>
           <div className="sm:col-span-2">
@@ -248,7 +281,7 @@ export function ProductForm({ product }: ProductFormProps) {
               control={control}
               label="Description (Arabic)"
               dir="rtl"
-              placeholder="قطعة جبس مصبوبة يدويًا…"
+              placeholder={isFrame ? "لوحة حائط مؤطرة…" : "قطعة جبس مصبوبة يدويًا…"}
             />
           </div>
 
@@ -356,12 +389,12 @@ export function ProductForm({ product }: ProductFormProps) {
             </div>
             <div className="mt-1 text-[12.5px] text-taupe">
               The four spec rows shown on the product page. Leave a row empty to
-              use the site default.
+              use the site default{isFrame ? " for frames" : ""}.
             </div>
           </div>
 
-          {SPEC_ROWS.map((row) => (
-            <Fragment key={row.label}>
+          {specRows.map((row) => (
+            <Fragment key={row.en}>
               <TextField
                 label={`${row.label} (English)`}
                 placeholder={row.placeholderEn}

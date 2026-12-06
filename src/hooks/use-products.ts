@@ -4,6 +4,7 @@ import useSWR from "swr";
 import { fetcher } from "@/lib/api-client";
 import type {
   Category,
+  HeroSlide,
   Order,
   Post,
   PostSummary,
@@ -67,4 +68,23 @@ export function useCategories(): Category[] {
 export function useOrders(): { orders: Order[]; isLoading: boolean } {
   const { data, isLoading } = useSWR<Order[]>("/api/orders", fetcher);
   return { orders: data ?? EMPTY_ORDERS, isLoading };
+}
+
+const EMPTY_SLIDES: HeroSlide[] = [];
+
+/** Active hero slides for the homepage slider. */
+export function useHeroSlides(): HeroSlide[] {
+  const { data } = useSWR<HeroSlide[]>("/api/hero-slides", fetcher);
+  return data ?? EMPTY_SLIDES;
+}
+
+/** Every hero slide, hidden ones included — admin screens only. */
+export const ADMIN_SLIDES_KEY = "/api/hero-slides?scope=admin";
+
+export function useAdminHeroSlides(): {
+  slides: HeroSlide[];
+  isLoading: boolean;
+} {
+  const { data, isLoading } = useSWR<HeroSlide[]>(ADMIN_SLIDES_KEY, fetcher);
+  return { slides: data ?? EMPTY_SLIDES, isLoading };
 }

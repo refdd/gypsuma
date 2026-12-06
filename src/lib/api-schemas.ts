@@ -16,7 +16,43 @@ export const slugField = z
 export const categoryBodySchema = z.object({
   nameEn: z.string().trim().min(1, "English name is required."),
   nameAr: z.string().trim().default(""),
+  line: z.enum(["cast", "frames"]).default("cast"),
+  descEn: z.string().trim().max(120).default(""),
+  descAr: z.string().trim().max(120).default(""),
+  img: z.string().trim().default(""),
+  sortOrder: z.number().int().min(0).max(999).default(0),
 });
+
+/** Internal paths ("/shop?cat=…") or absolute http(s) URLs only. */
+const linkOrEmpty = z
+  .string()
+  .trim()
+  .default("")
+  .refine(
+    (v) =>
+      v === "" || /^\/(?!\/)\S*$/.test(v) || /^https?:\/\/\S+$/i.test(v),
+    { message: "Link must start with / or http(s)://." },
+  );
+
+export const heroSlideBodySchema = z.object({
+  titleEn: z.string().trim().min(1, "English title is required.").max(90),
+  titleAr: z.string().trim().max(90).default(""),
+  descEn: z.string().trim().max(240).default(""),
+  descAr: z.string().trim().max(240).default(""),
+  ctaEn: z.string().trim().max(30).default(""),
+  ctaAr: z.string().trim().max(30).default(""),
+  img: z.string().trim().min(1, "Pick a slide photo."),
+  categoryId: z
+    .string()
+    .trim()
+    .nullish()
+    .transform((v) => v || null),
+  href: linkOrEmpty,
+  sortOrder: z.number().int().min(0).max(999).default(0),
+  isActive: z.boolean().default(true),
+});
+
+export type HeroSlideBody = z.infer<typeof heroSlideBodySchema>;
 
 export type CategoryBody = z.infer<typeof categoryBodySchema>;
 

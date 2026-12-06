@@ -56,6 +56,35 @@ export function CategoriesContent() {
       />
     );
 
+  const lineChip = (category: Category) =>
+    category.line === "frames" ? (
+      <Chip
+        label="Frames"
+        size="small"
+        sx={{ bgcolor: "#2a2622", color: "#FAF7F0" }}
+      />
+    ) : (
+      <Chip
+        label="Gypsum"
+        size="small"
+        sx={{ bgcolor: "#F2E6C8", color: "#7A5A1A" }}
+      />
+    );
+
+  const thumb = (category: Category) =>
+    category.img ? (
+      <img
+        src={category.img}
+        alt=""
+        className="h-10 w-10 shrink-0 rounded-[10px] object-cover"
+      />
+    ) : (
+      <div
+        title="No homepage card photo"
+        className="h-10 w-10 shrink-0 rounded-[10px] border border-dashed border-line-warm"
+      />
+    );
+
   const actions = (category: Category) => (
     <div className="flex gap-1.5 md:justify-end">
       <Button
@@ -112,9 +141,15 @@ export function CategoriesContent() {
             key={category.id}
             className="rounded-[18px] border border-line bg-paper p-4"
           >
-            <div className="text-[15px] font-medium">{category.name.en}</div>
-            <div dir="rtl" className="text-start text-[13px] text-taupe">
-              {category.name.ar}
+            <div className="flex items-center gap-3">
+              {thumb(category)}
+              <div className="min-w-0 flex-1">
+                <div className="text-[15px] font-medium">{category.name.en}</div>
+                <div dir="rtl" className="text-start text-[13px] text-taupe">
+                  {category.name.ar}
+                </div>
+              </div>
+              {lineChip(category)}
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sand pt-3 text-[13.5px]">
               <span className="text-coffee">
@@ -133,8 +168,11 @@ export function CategoriesContent() {
         <Table>
           <TableHead>
             <TableRow>
+              <TableCell width={64} />
               <TableCell>Name (English)</TableCell>
               <TableCell>Name (Arabic)</TableCell>
+              <TableCell>Line</TableCell>
+              <TableCell>Order</TableCell>
               <TableCell>Products</TableCell>
               <TableCell>Source</TableCell>
               <TableCell align="right">Actions</TableCell>
@@ -143,6 +181,7 @@ export function CategoriesContent() {
           <TableBody>
             {categories.map((category) => (
               <TableRow key={category.id} hover>
+                <TableCell>{thumb(category)}</TableCell>
                 <TableCell sx={{ fontWeight: 500 }}>
                   {category.name.en}
                 </TableCell>
@@ -151,6 +190,8 @@ export function CategoriesContent() {
                     {category.name.ar}
                   </span>
                 </TableCell>
+                <TableCell>{lineChip(category)}</TableCell>
+                <TableCell>{category.sortOrder}</TableCell>
                 <TableCell>{category.productCount}</TableCell>
                 <TableCell>{sourceChip(category.builtin)}</TableCell>
                 <TableCell align="right">{actions(category)}</TableCell>
@@ -162,7 +203,7 @@ export function CategoriesContent() {
 
       <div className="mt-3 text-[13px] text-stone">
         Categories with products can&apos;t be deleted — move or delete their
-        products first.
+        products first. Categories with a card photo appear on the homepage.
       </div>
 
       <CategoryDialog

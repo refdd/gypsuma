@@ -35,14 +35,17 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
     )
     .slice(0, 4);
 
-  // Spec rows: use the product's own value, falling back to the site default.
+  // Spec rows: use the product's own value, falling back to the default
+  // for its line (gypsum pieces and frames have different defaults).
+  const isFrame = product.category.line === "frames";
+  const specDefaults = isFrame ? t.metaFrames : t.meta;
   const specValues = [
     product.specs.material[lang],
     product.specs.finish[lang],
     product.specs.care[lang],
     product.specs.delivery[lang],
   ];
-  const specRows = t.meta.map((row, i) => ({
+  const specRows = specDefaults.map((row, i) => ({
     key: row.key,
     value: specValues[i]?.trim() || row.value,
   }));
@@ -104,11 +107,11 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
 
           {product.customizable && (
             <div className="mt-6">
-              <Label>{t.personalLabel}</Label>
+              <Label>{isFrame ? t.personalLabelFrames : t.personalLabel}</Label>
               <Input
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder={t.personalPh}
+                placeholder={isFrame ? t.personalPhFrames : t.personalPh}
                 className="max-w-[340px] bg-paper"
               />
             </div>

@@ -1,4 +1,13 @@
-import type { Lang } from "@/lib/types";
+import type { Lang, ProductLine } from "@/lib/types";
+
+/** Copy for one of the two crafts (home "Two crafts" panels, shop tabs). */
+export interface LineCopy {
+  /** Short tab / kicker label, e.g. "Gypsum". */
+  label: string;
+  title: string;
+  desc: string;
+  cta: string;
+}
 
 export interface LegalSection {
   heading: string;
@@ -10,6 +19,7 @@ export interface Dictionary {
   offerBar: string;
   navHome: string;
   navShop: string;
+  navFrames: string;
   navBlog: string;
   navAbout: string;
   navContact: string;
@@ -25,6 +35,24 @@ export interface Dictionary {
   heroImageTitle: string;
   heroImageSub: string;
   heroImageAlt: string;
+  /** Hero slider: default button label and control labels. */
+  heroSlideCta: string;
+  heroPrev: string;
+  heroNext: string;
+  /** `{n}` = slide number. */
+  heroGoTo: string;
+  /** Home "Two crafts" section. */
+  linesKicker: string;
+  linesTitle: string;
+  linesSub: string;
+  lines: Record<ProductLine, LineCopy>;
+  /** Shop tab that shows both lines. */
+  lineAll: string;
+  /** Shop: a category or line with no products yet. */
+  emptyTitle: string;
+  emptyBody: string;
+  emptyCta: string;
+  emptyWhatsMsg: string;
   addBtn: string;
   featuredKicker: string;
   featuredTitle: string;
@@ -58,6 +86,10 @@ export interface Dictionary {
   buyNowBtn: string;
   relatedTitle: string;
   meta: { key: string; value: string }[];
+  /** Spec-row defaults for frames (same row order as `meta`). */
+  metaFrames: { key: string; value: string }[];
+  personalLabelFrames: string;
+  personalPhFrames: string;
   cartTitle: string;
   emptyCart: string;
   emptyCartCta: string;
@@ -127,6 +159,11 @@ export interface Dictionary {
   aboutP2: string;
   aboutP3: string;
   valuesTitle: string;
+  /** About: the frames block. */
+  aboutFramesKicker: string;
+  aboutFramesTitle: string;
+  aboutFramesP: string;
+  aboutFramesCta: string;
   contactKicker: string;
   contactTitle: string;
   contactSub: string;
@@ -178,20 +215,21 @@ export interface Dictionary {
 export const PROMO_CODE = "GYPSUMA10";
 export const DICTIONARIES: Record<Lang, Dictionary> = {
   en: {
-    tagline: "Handmade Gypsum",
+    tagline: "Gypsum & Frames",
     offerBar:
       "Free delivery on orders over 1,500 EGP · 10% off your first order with code GYPSUMA10",
     navHome: "Home",
     navShop: "Shop",
+    navFrames: "Frames",
     navBlog: "Blog",
     navAbout: "About",
     navContact: "Contact",
     cart: "Cart",
     langLabel: "العربية",
-    heroKicker: "Handmade gypsum studio · Cairo",
+    heroKicker: "Gypsum & frames studio · Cairo",
     heroTitle: "Sculpted by hand. Cast for your home.",
     heroSub:
-      "Custom name trays, sculptural vases and bukhoor sets — hand-cast in small batches from natural gypsum and finished with our signature splatter.",
+      "Sculptural vases, name trays and gift sets hand-cast from natural gypsum — and frames made in our workshop in the same warm palette.",
     heroCta: "Shop the collection",
     heroCta2: "Our story",
     heroDrag: "Drag to spin the set",
@@ -199,6 +237,34 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     heroImageSub: "Cast in small batches · Cairo",
     heroImageAlt:
       "Navy gypsum vases, a lidded jar and an oval tray finished with white hand splatter",
+    heroSlideCta: "Shop now",
+    heroPrev: "Previous slide",
+    heroNext: "Next slide",
+    heroGoTo: "Go to slide {n}",
+    linesKicker: "Two crafts, one studio",
+    linesTitle: "Cast in gypsum. Framed for your walls.",
+    linesSub:
+      "Everything we make lives in one warm palette — so a vase on the console and a frame above it belong together.",
+    lines: {
+      cast: {
+        label: "Gypsum",
+        title: "Hand-cast gypsum",
+        desc: "Vases, name trays, candle holders and gift sets — mixed, cast, sanded and splattered by hand.",
+        cta: "Shop gypsum",
+      },
+      frames: {
+        label: "Frames",
+        title: "Frames & wall art",
+        desc: "Frames and wall art made in our workshop, in earthy tones and soft textures that sit beside our gypsum pieces.",
+        cta: "Shop frames",
+      },
+    },
+    lineAll: "Everything",
+    emptyTitle: "New pieces are on their way",
+    emptyBody:
+      "We are adding this collection right now. Message us and we will send you photos of what is available today.",
+    emptyCta: "Ask on WhatsApp",
+    emptyWhatsMsg: "Hello Gypsuma! I would like to see what is available in {name}.",
     addBtn: "Add",
     featuredKicker: "The edit",
     featuredTitle: "Most loved pieces",
@@ -207,7 +273,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     storyKicker: "Our story",
     storyTitle: "From a kitchen table in Cairo to homes across Egypt",
     storyP1:
-      "Gypsuma began with one silicone mould and a sack of gypsum. Today every tray, vase and letter is still mixed, cast, sanded and splattered by hand in our Cairo workshop — in small batches, never on a production line.",
+      "Gypsuma began with one silicone mould and a sack of gypsum. Today every tray, vase and letter is still mixed, cast, sanded and splattered by hand in our Cairo workshop — and we now frame wall art in the same palette, so your shelf and your wall tell one story.",
     storyP2:
       "Because each splatter is thrown by hand, no two pieces are ever identical. Yours is the only one like it in the world.",
     storyCta: "Read more about us",
@@ -229,7 +295,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     shopKicker: "The collection",
     shopTitle: "All pieces",
     shopSub:
-      "Hand-cast gypsum décor, made to order in 3–7 days. Every piece is splattered by hand and signed by the maker.",
+      "Hand-cast gypsum décor and framed wall art, delivered across Egypt in 3–7 days.",
     productBack: "← Back to shop",
     personalLabel: "Personalization — name to cast (optional)",
     personalPh: "e.g. GYPSUMA",
@@ -242,6 +308,14 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       { key: "Care", value: "Dry cloth only · dried flowers" },
       { key: "Delivery", value: "3–7 days across Egypt" },
     ],
+    metaFrames: [
+      { key: "Material", value: "Framed wall art" },
+      { key: "Size", value: "Message us for available sizes" },
+      { key: "Care", value: "Dust with a soft, dry cloth · keep out of direct sun" },
+      { key: "Delivery", value: "3–7 days across Egypt" },
+    ],
+    personalLabelFrames: "Special request — size or colour (optional)",
+    personalPhFrames: "e.g. 60×90 cm, gold frame",
     cartTitle: "Your cart",
     emptyCart: "Your cart is empty — for now.",
     emptyCartCta: "Browse the collection",
@@ -298,12 +372,12 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     successTitle: "Order received!",
     successOrderPrefix: "Order ",
     successSub:
-      "Thank you — we have started casting your pieces. We will call you to confirm delivery details within 24 hours.",
+      "Thank you — we have started preparing your order. We will call you to confirm delivery details within 24 hours.",
     keepShopping: "Keep shopping",
     backHome: "Back to home",
     blogPageTitle: "The Gypsuma journal",
     blogPageSub:
-      "Workshop stories, styling ideas and care guides for handmade gypsum.",
+      "Workshop stories, styling ideas and care guides for gypsum and frames.",
     postBack: "← All posts",
     postCtaTitle: "Bring a piece of the workshop home",
     postProductsTitle: "Shop the pieces",
@@ -315,8 +389,13 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     aboutP2:
       "Everything we sell is cast from natural gypsum stone, rested, sanded and sealed by hand. The splatter — our signature — is thrown freehand with a loaded brush, which means every piece carries one unrepeatable moment.",
     aboutP3:
-      "We make to order in small batches and deliver across all of Egypt. If you can name it, we can probably cast it.",
+      "We make to order in small batches and deliver across all of Egypt. If you can name it, we can probably cast it — and if it belongs on a wall, we can frame it.",
     valuesTitle: "What we believe",
+    aboutFramesKicker: "New · Frames",
+    aboutFramesTitle: "From the shelf to the wall",
+    aboutFramesP:
+      "Alongside our gypsum, we make frames and wall art in the same sand, clay and charcoal tones as our pieces — so the shelf and the wall above it belong together. Every frame is made, checked and packed in our workshop with the same care as everything we cast.",
+    aboutFramesCta: "See the frames",
     contactKicker: "Get in touch",
     contactTitle: "Talk to us",
     contactSub:
@@ -337,7 +416,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     lastUpdated: "Last updated: June 2026",
     privacyTitle: "Privacy Policy",
     footerTag:
-      "Handmade gypsum décor, cast in Cairo and delivered across Egypt.",
+      "Handmade gypsum décor and framed wall art from Cairo, delivered across Egypt.",
     footShop: "Shop",
     footPages: "Pages",
     footContact: "Contact",
@@ -351,7 +430,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     shareCopyLink: "Copy link",
     shareCopied: "Link copied ✓",
     shareNative: "More options",
-    shareText: "{name} — handmade gypsum décor by Gypsuma",
+    shareText: "{name} — by Gypsuma",
     pieces: "pieces",
     allPieces: "All pieces",
     cities: [
@@ -375,6 +454,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       "Natural gypsum",
       "Free delivery over 1,500 EGP",
       "Hand-painted splatter",
+      "Handmade frames",
     ],
     catCardSubs: {
       names: "Your name, in sculpted letters",
@@ -432,6 +512,10 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
         body: "Minor variations in splatter, tone and texture are not defects — they are the signature of a hand-cast piece and the reason yours is unique.",
       },
       {
+        heading: "Frames & wall art",
+        body: "Colours of framed artwork can look slightly different on screen than in daylight. Sizes are listed on each product or confirmed with you before delivery; frames are covered by the same transit-damage policy as our gypsum pieces.",
+      },
+      {
         heading: "Custom designs",
         body: "We may photograph commissioned pieces for our portfolio and social media. If your order is a surprise gift, tell us and we will keep it off our pages until your chosen date.",
       },
@@ -460,20 +544,21 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     ],
   },
   ar: {
-    tagline: "جبس يدوي",
+    tagline: "جبس وبراويز",
     offerBar:
       "توصيل مجاني للطلبات فوق ١٥٠٠ ج.م · خصم ١٠٪ على أول طلب بكود GYPSUMA10",
     navHome: "الرئيسية",
     navShop: "المتجر",
+    navFrames: "البراويز",
     navBlog: "المدونة",
     navAbout: "من نحن",
     navContact: "تواصل معنا",
     cart: "السلة",
     langLabel: "English",
-    heroKicker: "استوديو جبس يدوي · القاهرة",
+    heroKicker: "استوديو جبس وبراويز · القاهرة",
     heroTitle: "منحوتة بأيدينا. مصبوبة لبيتك.",
     heroSub:
-      "صواني أسماء حسب الطلب، فازات نحتية وأطقم مباخر — مصبوبة يدويًا بكميات صغيرة من الجبس الطبيعي، بلمسة السبلاش المميزة لنا.",
+      "فازات نحتية وصواني أسماء وأطقم هدايا مصبوبة يدويًا من الجبس الطبيعي — وبراويز نصنعها في ورشتنا بنفس الألوان الدافئة.",
     heroCta: "تسوّق المجموعة",
     heroCta2: "قصتنا",
     heroDrag: "اسحب لتدوير الطقم",
@@ -481,6 +566,34 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     heroImageSub: "يُصب بكميات صغيرة · القاهرة",
     heroImageAlt:
       "فازات جبس كحلية وعلبة بغطاء وصينية بيضاوية بلمسة رذاذ أبيض يدوي",
+    heroSlideCta: "تسوّق الآن",
+    heroPrev: "الشريحة السابقة",
+    heroNext: "الشريحة التالية",
+    heroGoTo: "اذهب للشريحة {n}",
+    linesKicker: "حرفتان، ورشة واحدة",
+    linesTitle: "جبس مصبوب. وبراويز لجدرانك.",
+    linesSub:
+      "كل ما نصنعه بنفس الألوان الدافئة — فتبقى الفازة على الكونسول والبرواز فوقها قطعتين من حكاية واحدة.",
+    lines: {
+      cast: {
+        label: "الجبس",
+        title: "جبس مصبوب يدويًا",
+        desc: "فازات وصواني أسماء وحاملات شموع وأطقم هدايا — تُخلط وتُصب وتُصنفر وتُرش يدويًا.",
+        cta: "تسوّق الجبس",
+      },
+      frames: {
+        label: "البراويز",
+        title: "براويز ولوحات حائط",
+        desc: "براويز ولوحات حائط نصنعها في ورشتنا، بألوان ترابية وملمس هادئ يليق بجانب قطع الجبس.",
+        cta: "تسوّق البراويز",
+      },
+    },
+    lineAll: "الكل",
+    emptyTitle: "قطع جديدة في الطريق",
+    emptyBody:
+      "نضيف هذه المجموعة الآن. راسلنا وسنرسل لك صور المتاح اليوم.",
+    emptyCta: "اسأل على واتساب",
+    emptyWhatsMsg: "مرحبًا جيبسوما! أود أن أرى المتاح في {name}.",
     addBtn: "أضف",
     featuredKicker: "المختارات",
     featuredTitle: "القطع الأكثر حبًا",
@@ -489,7 +602,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     storyKicker: "قصتنا",
     storyTitle: "من طاولة مطبخ في القاهرة إلى بيوت في كل مصر",
     storyP1:
-      "بدأت جيبسوما بقالب سيليكون واحد وكيس جبس. واليوم ما زالت كل صينية وفازة وحرف تُخلط وتُصب وتُصنفر وتُرش يدويًا في ورشتنا بالقاهرة — بكميات صغيرة، وليس على خط إنتاج.",
+      "بدأت جيبسوما بقالب سيليكون واحد وكيس جبس. واليوم ما زالت كل صينية وفازة وحرف تُخلط وتُصب وتُصنفر وتُرش يدويًا في ورشتنا بالقاهرة — وأضفنا البراويز بنفس الألوان، ليحكي الرف والجدار قصة واحدة.",
     storyP2:
       "لأن كل سبلاش يُرمى باليد، لا توجد قطعتان متطابقتان أبدًا. قطعتك هي الوحيدة من نوعها في العالم.",
     storyCta: "اقرأ المزيد عنا",
@@ -511,7 +624,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     shopKicker: "المجموعة",
     shopTitle: "كل القطع",
     shopSub:
-      "ديكور جبس مصبوب يدويًا، يُصنع حسب الطلب خلال ٣–٧ أيام. كل قطعة تُرش يدويًا وتحمل توقيع صانعها.",
+      "ديكور جبس مصبوب يدويًا وبراويز ولوحات حائط، توصل لكل مصر خلال ٣–٧ أيام.",
     productBack: "→ الرجوع للمتجر",
     personalLabel: "التخصيص — الاسم المطلوب (اختياري)",
     personalPh: "مثال: جيبسوما",
@@ -524,6 +637,14 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       { key: "العناية", value: "قماشة جافة فقط · ورد مجفف" },
       { key: "التوصيل", value: "٣–٧ أيام لكل مصر" },
     ],
+    metaFrames: [
+      { key: "الخامة", value: "لوحة حائط مؤطرة" },
+      { key: "المقاس", value: "راسلنا لمعرفة المقاسات المتاحة" },
+      { key: "العناية", value: "تُمسح بقماشة ناعمة جافة · بعيدًا عن الشمس المباشرة" },
+      { key: "التوصيل", value: "٣–٧ أيام لكل مصر" },
+    ],
+    personalLabelFrames: "طلب خاص — المقاس أو اللون (اختياري)",
+    personalPhFrames: "مثال: ٦٠×٩٠ سم، برواز ذهبي",
     cartTitle: "سلتك",
     emptyCart: "سلتك فارغة — حتى الآن.",
     emptyCartCta: "تصفح المجموعة",
@@ -580,11 +701,11 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     successTitle: "تم استلام طلبك!",
     successOrderPrefix: "طلب رقم ",
     successSub:
-      "شكرًا لك — بدأنا في صب قطعك. سنتصل بك لتأكيد تفاصيل التوصيل خلال ٢٤ ساعة.",
+      "شكرًا لك — بدأنا في تجهيز طلبك. سنتصل بك لتأكيد تفاصيل التوصيل خلال ٢٤ ساعة.",
     keepShopping: "مواصلة التسوق",
     backHome: "الرئيسية",
     blogPageTitle: "مدونة جيبسوما",
-    blogPageSub: "حكايات الورشة، أفكار التنسيق، وأدلة العناية بالجبس اليدوي.",
+    blogPageSub: "حكايات الورشة، أفكار التنسيق، وأدلة العناية بالجبس والبراويز.",
     postBack: "→ كل المقالات",
     postCtaTitle: "خذ قطعة من الورشة لبيتك",
     postProductsTitle: "تسوّق القطع",
@@ -596,8 +717,13 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     aboutP2:
       "كل ما نبيعه مصبوب من حجر الجبس الطبيعي، يرتاح ويُصنفر ويُعزل يدويًا. السبلاش — توقيعنا — يُرمى بحرية بفرشاة محملة باللون، ما يعني أن كل قطعة تحمل لحظة لا تتكرر.",
     aboutP3:
-      "نصنع حسب الطلب بكميات صغيرة ونوصل لكل محافظات مصر. لو تقدر تسميه، غالبًا نقدر نصبه.",
+      "نصنع حسب الطلب بكميات صغيرة ونوصل لكل محافظات مصر. لو تقدر تسميه، غالبًا نقدر نصبه — ولو مكانه على الجدار، نقدر نبروزه.",
     valuesTitle: "ما نؤمن به",
+    aboutFramesKicker: "جديد · البراويز",
+    aboutFramesTitle: "من الرف إلى الجدار",
+    aboutFramesP:
+      "إلى جانب الجبس، نصنع البراويز ولوحات الحائط بنفس درجات الرملي والطيني والفحمي التي تميز قطعنا — ليكون الرف والجدار فوقه قطعة واحدة متناسقة. كل برواز يُصنع ويُفحص ويُغلف في ورشتنا بنفس العناية التي نصب بها كل قطعة.",
+    aboutFramesCta: "شاهد البراويز",
     contactKicker: "تواصل معنا",
     contactTitle: "كلمنا",
     contactSub:
@@ -617,7 +743,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     termsTitle: "الشروط والأحكام",
     lastUpdated: "آخر تحديث: يونيو ٢٠٢٦",
     privacyTitle: "سياسة الخصوصية",
-    footerTag: "ديكور جبس يدوي، يُصب في القاهرة ويُوصَّل لكل مصر.",
+    footerTag: "ديكور جبس يدوي وبراويز من القاهرة، يُوصَّل لكل مصر.",
     footShop: "المتجر",
     footPages: "الصفحات",
     footContact: "تواصل",
@@ -631,7 +757,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     shareCopyLink: "نسخ الرابط",
     shareCopied: "تم نسخ الرابط ✓",
     shareNative: "خيارات أخرى",
-    shareText: "{name} — ديكور جبس يدوي من جيبسوما",
+    shareText: "{name} — من جيبسوما",
     pieces: "قطعة",
     allPieces: "كل القطع",
     cities: [
@@ -655,6 +781,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       "جبس طبيعي",
       "توصيل مجاني فوق ١٥٠٠ ج.م",
       "سبلاش مرسوم يدويًا",
+      "براويز ولوحات حائط",
     ],
     catCardSubs: {
       names: "اسمك، بحروف منحوتة",
@@ -709,6 +836,10 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       {
         heading: "طبيعة المنتج اليدوي",
         body: "الاختلافات البسيطة في السبلاش والدرجة والملمس ليست عيوبًا — بل هي توقيع القطعة المصبوبة يدويًا وسبب تفرّد قطعتك.",
+      },
+      {
+        heading: "البراويز ولوحات الحائط",
+        body: "قد تظهر ألوان اللوحات على الشاشة مختلفة قليلًا عن ضوء النهار. المقاسات مذكورة في كل منتج أو نؤكدها معك قبل التوصيل؛ وتشمل البراويز نفس سياسة تلف الشحن الخاصة بقطع الجبس.",
       },
       {
         heading: "التصاميم الخاصة",

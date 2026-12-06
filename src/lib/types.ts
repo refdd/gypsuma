@@ -33,12 +33,39 @@ export interface StoreSettings {
   };
 }
 
+/** The studio's two crafts — hand-cast gypsum and framed wall art. */
+export type ProductLine = "cast" | "frames";
+
+export const PRODUCT_LINES: ProductLine[] = ["cast", "frames"];
+
 /** Managed in the admin panel; the four built-in ids are seeded. */
 export interface Category {
   id: string;
   name: Localized;
+  line: ProductLine;
+  /** Subtitle on the home category card. */
+  desc: Localized;
+  /** Card photo; empty keeps the category off the homepage. */
+  img: string;
+  sortOrder: number;
   builtin: boolean;
   productCount: number;
+}
+
+/** A homepage hero slide. */
+export interface HeroSlide {
+  id: string;
+  title: Localized;
+  desc: Localized;
+  /** Button label; empty = the dictionary's default. */
+  cta: Localized;
+  img: string;
+  /** Linked category, if any — its line also picks the slide's frame style. */
+  category: { id: string; name: Localized; line: ProductLine } | null;
+  /** Custom link, used when no category is linked. */
+  href: string;
+  sortOrder: number;
+  isActive: boolean;
 }
 
 /** Per-product spec rows (Material/Finish/Care/Delivery). Empty = site default. */
@@ -57,7 +84,7 @@ export interface Product {
   /** Extra gallery photos shown after the main image, in order. */
   gallery: string[];
   categoryId: string;
-  category: { id: string; name: Localized };
+  category: { id: string; name: Localized; line: ProductLine };
   price: number;
   /** Buyer can enter a name to cast on the piece. */
   customizable: boolean;

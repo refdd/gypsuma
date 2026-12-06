@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Order Received",
-  description: "Your Gypsuma order has been received — we have started casting.",
+  description: "Your Gypsuma order has been received — we have started preparing it.",
   robots: { index: false, follow: false },
 };
 

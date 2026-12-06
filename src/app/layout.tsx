@@ -77,7 +77,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — handmade gypsum décor`,
+        alt: `${SITE_NAME} — handmade gypsum décor & frames`,
       },
     ],
   },

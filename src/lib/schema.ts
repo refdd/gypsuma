@@ -225,7 +225,9 @@ export function buildProductJsonLd(
     category: product.category.name.en,
     brand: { "@type": "Brand", name: SITE_NAME },
     manufacturer: { "@id": ORG_ID },
-    material: product.specs.material.en || "Gypsum",
+    material:
+      product.specs.material.en ||
+      (product.category.line === "frames" ? "Framed wall art" : "Gypsum"),
     isFamilyFriendly: true,
     offers: {
       "@type": "Offer",
@@ -342,7 +344,7 @@ export function buildPostJsonLd(post: Post, lang: Lang) {
 export function buildShopJsonLd(products: Product[], lang: Lang) {
   const url = `${SITE_URL}/shop`;
   const description =
-    "Browse the full Gypsuma collection — custom name trays, sculptural vases and bukhoor sets.";
+    "Browse the Gypsuma collection — hand-cast gypsum décor and framed wall art.";
 
   const list = {
     "@type": "ItemList",
@@ -370,7 +372,7 @@ export function buildShopJsonLd(products: Product[], lang: Lang) {
     crumbs,
     webPageNode({
       url,
-      name: "Shop Handmade Gypsum Décor",
+      name: "Shop Gypsum Décor & Frames",
       description,
       lang,
       hasBreadcrumb: true,
@@ -461,7 +463,7 @@ export function buildContactJsonLd(lang: Lang) {
 export function buildAboutJsonLd(lang: Lang) {
   const url = `${SITE_URL}/about`;
   const description =
-    "Gypsuma is a small handmade gypsum studio in Cairo. Every piece is mixed, cast, sanded and splattered by hand.";
+    "Gypsuma is a small gypsum and frames studio in Cairo: hand-cast gypsum décor and framed wall art.";
   const crumbs = breadcrumbNode(
     [
       { name: lang === "ar" ? "الرئيسية" : "Home", path: "/" },

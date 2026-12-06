@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { handleApiError, jsonError } from "@/lib/api-helpers";
+import { getAdminSession, handleApiError, jsonError } from "@/lib/api-helpers";
 import { categoryBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
 import { revalidateProductPages } from "@/lib/revalidate";
@@ -23,6 +23,7 @@ export async function GET(_request: Request, { params }: Context) {
 
 export async function PUT(request: Request, { params }: Context) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const { id } = await params;
     const body = categoryBodySchema.parse(await request.json());
     const existing = await prisma.category.findUnique({ where: { id } });
@@ -42,6 +43,7 @@ export async function PUT(request: Request, { params }: Context) {
 
 export async function DELETE(_request: Request, { params }: Context) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const { id } = await params;
     const existing = await prisma.category.findUnique({
       where: { id },

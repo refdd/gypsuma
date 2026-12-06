@@ -86,7 +86,7 @@ export function buildOrderReservedMessage(order: Order): string {
     "We will contact you soon to confirm and start casting your pieces.",
     "",
     "شكرًا لاختيارك جيبسوما ✨",
-    "Handmade gypsum · صنع يدوي من الجبس",
+    "Gypsum & frames · جبس وبراويز",
     "— Gypsuma Team",
   );
 

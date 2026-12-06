@@ -7,16 +7,58 @@ datasource db {
   provider = "postgresql"
 }
 
+/// The two crafts the studio sells. Every category belongs to one line.
+enum ProductLine {
+  /// Hand-cast gypsum: name trays, vases, sets, candle holders…
+  cast
+  /// Framed and canvas wall art.
+  frames
+}
+
 model Category {
-  id        String    @id @default(cuid())
-  nameEn    String
-  nameAr    String
-  builtin   Boolean   @default(false)
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  products  Product[]
+  id         String      @id @default(cuid())
+  nameEn     String
+  nameAr     String
+  line       ProductLine @default(cast)
+  /// Short line under the name on the home category cards.
+  descEn     String      @default("")
+  descAr     String      @default("")
+  /// Card photo. Only categories with a photo appear on the homepage.
+  img        String      @default("")
+  /// Lower numbers come first in shop pills and home cards.
+  sortOrder  Int         @default(0)
+  builtin    Boolean     @default(false)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  products   Product[]
+  heroSlides HeroSlide[]
 
   @@map("categories")
+}
+
+/// A slide in the homepage hero slider, managed in the admin panel.
+model HeroSlide {
+  id         String    @id @default(cuid())
+  titleEn    String
+  titleAr    String    @default("")
+  descEn     String    @default("")
+  descAr     String    @default("")
+  /// Button label; empty falls back to "Shop now".
+  ctaEn      String    @default("")
+  ctaAr      String    @default("")
+  img        String
+  /// Button target: a category (opens the shop filtered to it)…
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  /// …or a custom link ("/about", "https://…"), used when no category is set.
+  href       String    @default("")
+  sortOrder  Int       @default(0)
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([categoryId])
+  @@map("hero_slides")
 }
 
 enum PaymentMethod {

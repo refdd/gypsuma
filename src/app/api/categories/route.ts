@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { handleApiError } from "@/lib/api-helpers";
+import { getAdminSession, handleApiError, jsonError } from "@/lib/api-helpers";
 import { categoryBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
-import { toCategoryDto } from "@/lib/serializers";
+import { CATEGORY_ORDER, toCategoryDto } from "@/lib/serializers";
 
 export async function GET() {
   try {
     const categories = await prisma.category.findMany({
-      orderBy: { createdAt: "asc" },
+      orderBy: CATEGORY_ORDER,
       include: { _count: { select: { products: true } } },
     });
     return NextResponse.json(categories.map(toCategoryDto));
@@ -18,6 +18,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const body = categoryBodySchema.parse(await request.json());
     const category = await prisma.category.create({
       data: { ...body, builtin: false },

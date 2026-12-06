@@ -11,7 +11,7 @@ const STRINGS = {
   en: {
     subject: (no: string) => `Order ${no} received — Gypsuma`,
     preheader: "We have started casting your pieces.",
-    tagline: "HANDMADE GYPSUM",
+    tagline: "GYPSUM & FRAMES",
     title: "Order received!",
     greeting: (name: string) => `Dear ${name},`,
     intro:
@@ -29,13 +29,13 @@ const STRINGS = {
     payCod: "Cash on delivery — pay the courier when your order arrives",
     payCard: "Card",
     noteLabel: "Name to cast",
-    footerTag: "Handmade gypsum décor, cast in Cairo and delivered across Egypt.",
+    footerTag: "Handmade gypsum décor and framed wall art from Cairo, delivered across Egypt.",
     footerRights: "© 2026 Gypsuma. All rights reserved.",
   },
   ar: {
     subject: (no: string) => `تم استلام طلبك ${no} — جيبسوما`,
     preheader: "بدأنا في صب قطعك.",
-    tagline: "جبس يدوي",
+    tagline: "جبس وبراويز",
     title: "تم استلام طلبك!",
     greeting: (name: string) => `عزيزنا ${name}،`,
     intro:
@@ -53,7 +53,7 @@ const STRINGS = {
     payCod: "الدفع عند الاستلام — ادفع للمندوب عند وصول طلبك",
     payCard: "بطاقة بنكية",
     noteLabel: "الاسم المطلوب",
-    footerTag: "ديكور جبس يدوي، يُصب في القاهرة ويُوصَّل لكل مصر.",
+    footerTag: "ديكور جبس يدوي وبراويز من القاهرة، يُوصَّل لكل مصر.",
     footerRights: "© ٢٠٢٦ جيبسوما. جميع الحقوق محفوظة.",
   },
 } as const;
