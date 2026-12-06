@@ -6,6 +6,7 @@ import type {
   OrderItem as DbOrderItem,
   Post as DbPost,
   Product as DbProduct,
+  ProductVariant as DbProductVariant,
 } from "@/generated/prisma/client";
 import type {
   Category,
@@ -70,8 +71,14 @@ export function toHeroSlideDto(
   };
 }
 
+/** Every product query loads its category and its sizes, in order. */
+export const PRODUCT_INCLUDE = {
+  category: true,
+  variants: { orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] },
+} satisfies Prisma.ProductInclude;
+
 export function toProductDto(
-  row: DbProduct & { category: DbCategory },
+  row: DbProduct & { category: DbCategory; variants: DbProductVariant[] },
 ): Product {
   return {
     slug: row.slug,
@@ -84,6 +91,11 @@ export function toProductDto(
       line: row.category.line,
     },
     price: row.price,
+    variants: row.variants.map((v) => ({
+      id: v.id,
+      label: { en: v.labelEn, ar: v.labelAr || v.labelEn },
+      price: v.price,
+    })),
     customizable: row.customizable,
     isFeatured: row.isFeatured,
     isActive: row.isActive,
@@ -177,6 +189,8 @@ export function toOrderDto(row: OrderRow): Order {
       productSlug: item.product?.slug ?? "",
       productImg: item.product?.img ?? "",
       name: item.name,
+      variantId: item.variantId ?? "",
+      variant: item.variantLabel,
       qty: item.qty,
       price: item.price,
       note: item.note,

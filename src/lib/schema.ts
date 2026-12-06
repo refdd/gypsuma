@@ -230,10 +230,11 @@ export function buildProductJsonLd(
       (product.category.line === "frames" ? "Framed wall art" : "Gypsum"),
     isFamilyFriendly: true,
     offers: {
-      "@type": "Offer",
+      // Several sizes at different prices → a price range (AggregateOffer
+      // is an Offer, so the shipping/return fields below still apply).
+      ...priceFields(product),
       "@id": `${url}#offer`,
       url,
-      price: product.price,
       priceCurrency: "EGP",
       availability: enabled
         ? "https://schema.org/InStock"
@@ -277,6 +278,19 @@ export function buildProductJsonLd(
       type: "ItemPage",
     }),
   ]);
+}
+
+function priceFields(product: Product) {
+  const prices = product.variants.map((v) => v.price);
+  if (prices.length > 1 && new Set(prices).size > 1) {
+    return {
+      "@type": "AggregateOffer",
+      lowPrice: Math.min(...prices),
+      highPrice: Math.max(...prices),
+      offerCount: prices.length,
+    };
+  }
+  return { "@type": "Offer", price: prices[0] ?? product.price };
 }
 
 /** One year out, which is how long a made-to-order price is quoted for. */

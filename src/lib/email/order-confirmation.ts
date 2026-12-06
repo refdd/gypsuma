@@ -29,6 +29,7 @@ const STRINGS = {
     payCod: "Cash on delivery — pay the courier when your order arrives",
     payCard: "Card",
     noteLabel: "Name to cast",
+    variantLabel: "Size",
     footerTag: "Handmade gypsum décor and framed wall art from Cairo, delivered across Egypt.",
     footerRights: "© 2026 Gypsuma. All rights reserved.",
   },
@@ -53,6 +54,7 @@ const STRINGS = {
     payCod: "الدفع عند الاستلام — ادفع للمندوب عند وصول طلبك",
     payCard: "بطاقة بنكية",
     noteLabel: "الاسم المطلوب",
+    variantLabel: "المقاس",
     footerTag: "ديكور جبس يدوي وبراويز من القاهرة، يُوصَّل لكل مصر.",
     footerRights: "© ٢٠٢٦ جيبسوما. جميع الحقوق محفوظة.",
   },
@@ -98,6 +100,11 @@ export function orderConfirmationHtml(
         <td style="padding:12px 0;border-bottom:1px solid #E6DFD0;font:14px ${SANS};color:#242E52;text-align:${align};">
           ${escapeHtml(item.name)}
           <span style="color:#8590AA;">&nbsp;×&nbsp;${item.qty}</span>
+          ${
+            item.variant
+              ? `<br><span style="font-size:12px;color:#4A5578;">${s.variantLabel}: ${escapeHtml(item.variant)}</span>`
+              : ""
+          }
           ${
             item.note
               ? `<br><span style="font-size:12px;color:#D5AD58;">${s.noteLabel}: &ldquo;${escapeHtml(item.note)}&rdquo;</span>`

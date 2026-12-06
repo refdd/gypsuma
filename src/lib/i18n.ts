@@ -80,6 +80,12 @@ export interface Dictionary {
   shopTitle: string;
   shopSub: string;
   productBack: string;
+  /** Product sizes/options. `{price}` = formatted price. */
+  variantLabel: string;
+  variantPick: string;
+  priceFrom: string;
+  /** Cart line whose size was removed by the store. */
+  variantGone: string;
   personalLabel: string;
   personalPh: string;
   addToCartBtn: string;
@@ -297,6 +303,10 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     shopSub:
       "Hand-cast gypsum décor and framed wall art, delivered across Egypt in 3–7 days.",
     productBack: "← Back to shop",
+    variantLabel: "Size",
+    variantPick: "Please choose a size first.",
+    priceFrom: "From {price}",
+    variantGone: "This size is no longer available — please remove it.",
     personalLabel: "Personalization — name to cast (optional)",
     personalPh: "e.g. GYPSUMA",
     addToCartBtn: "Add to cart",
@@ -626,6 +636,10 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     shopSub:
       "ديكور جبس مصبوب يدويًا وبراويز ولوحات حائط، توصل لكل مصر خلال ٣–٧ أيام.",
     productBack: "→ الرجوع للمتجر",
+    variantLabel: "المقاس",
+    variantPick: "من فضلك اختر المقاس أولًا.",
+    priceFrom: "يبدأ من {price}",
+    variantGone: "هذا المقاس لم يعد متاحًا — من فضلك احذفه.",
     personalLabel: "التخصيص — الاسم المطلوب (اختياري)",
     personalPh: "مثال: جيبسوما",
     addToCartBtn: "أضف إلى السلة",

@@ -44,6 +44,7 @@ export async function POST(request: Request) {
         slug: { in: body.items.map((item) => item.productSlug) },
         isActive: true,
       },
+      include: { variants: true },
     });
     // Unknown or deactivated products can't be ordered.
     if (body.items.some((item) => !products.some((p) => p.slug === item.productSlug))) {
@@ -52,13 +53,29 @@ export async function POST(request: Request) {
         409,
       );
     }
-    const items = body.items.map((item) => {
+    // Products with sizes must name one of their current sizes; the price
+    // always comes from that size, never from the client.
+    const resolved = body.items.map((item) => {
       const product = products.find((p) => p.slug === item.productSlug)!;
+      if (product.variants.length === 0) return { item, product, variant: null };
+      const variant = product.variants.find((v) => v.id === item.variantId);
+      return variant ? { item, product, variant } : null;
+    });
+    if (resolved.some((line) => line === null)) {
+      return jsonError(
+        "A size in your cart is no longer available. Please pick the size again and retry.",
+        409,
+      );
+    }
+    const items = resolved.map((line) => {
+      const { item, product, variant } = line!;
       return {
         // OrderItem keeps the DB relation; the slug is only the public handle.
         productId: product.id,
+        variantId: variant?.id ?? null,
         name: product.nameEn,
-        price: product.price,
+        variantLabel: variant?.labelEn ?? "",
+        price: variant?.price ?? product.price,
         qty: item.qty,
         note: item.note,
       };

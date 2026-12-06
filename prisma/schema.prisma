@@ -113,8 +113,28 @@ model Product {
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   orderItems   OrderItem[]
+  /// Optional sizes/options, each with its own price. When present,
+  /// `price` mirrors the cheapest one (the "from" price on cards).
+  variants     ProductVariant[]
 
   @@map("products")
+}
+
+/// One purchasable option of a product (e.g. a frame size), with its own price.
+model ProductVariant {
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  labelEn    String
+  labelAr    String      @default("")
+  price      Int
+  sortOrder  Int         @default(0)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  orderItems OrderItem[]
+
+  @@index([productId])
+  @@map("product_variants")
 }
 
 model Post {
@@ -197,8 +217,13 @@ model OrderItem {
   order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
   productId String?
   product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  /// The size/option bought, if the product has variants.
+  variantId String?
+  variant   ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
   /// Snapshot of the product name/price at order time.
   name      String
+  /// Snapshot of the variant label at order time ("" = no variant).
+  variantLabel String @default("")
   price     Int
   qty       Int
   note      String   @default("")

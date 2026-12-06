@@ -9,7 +9,7 @@ import { useAllProducts } from "@/hooks/use-products";
 import { useSettings } from "@/hooks/use-settings";
 import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 import { apiSend } from "@/lib/api-client";
-import { computeCartTotals } from "@/lib/cart";
+import { computeCartTotals, lineAvailable, lineVariant } from "@/lib/cart";
 import { PROMO_CODE } from "@/lib/i18n";
 import { buildCheckoutSchema, type CheckoutFormValues } from "@/lib/validation";
 import type { Order, OrderLocation } from "@/lib/types";
@@ -61,8 +61,10 @@ export function CheckoutContent() {
     if (checkoutTracked.current || items.length === 0 || products.length === 0)
       return;
     const lines = items.flatMap((item) => {
-      const product = products.find((p) => p.slug === item.productSlug);
-      return product ? [{ product, qty: item.qty }] : [];
+      const product = lineAvailable(products, item);
+      if (!product) return [];
+      const variant = lineVariant(product, item.variantId) ?? undefined;
+      return [{ product, qty: item.qty, variant }];
     });
     if (lines.length === 0) return;
     checkoutTracked.current = true;
@@ -74,11 +76,10 @@ export function CheckoutContent() {
       showToast(t.deliveryClosedShort);
       return;
     }
-    // Products hidden since they were added are invisible in the summary —
-    // don't send them (the server would reject the whole order).
-    const available = items.filter((item) =>
-      products.some((p) => p.slug === item.productSlug),
-    );
+    // Products hidden — or sizes removed — since they were added are
+    // invisible in the summary; don't send them (the server would reject
+    // the whole order).
+    const available = items.filter((item) => lineAvailable(products, item));
     if (available.length === 0) {
       router.push("/cart");
       return;
@@ -100,6 +101,7 @@ export function CheckoutContent() {
         location,
         items: available.map((item) => ({
           productSlug: item.productSlug,
+          variantId: item.variantId,
           qty: item.qty,
           note: item.note,
         })),

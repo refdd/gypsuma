@@ -2,7 +2,7 @@
 
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts } from "@/hooks/use-products";
-import type { CartTotals } from "@/lib/cart";
+import { lineAvailable, lineVariant, type CartTotals } from "@/lib/cart";
 import { formatPrice } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 
@@ -32,8 +32,11 @@ export function OrderSummaryPanel({
 
       <div className="flex max-h-[260px] flex-col gap-3 overflow-auto">
         {items.map((item, index) => {
-          const product = products.find((p) => p.slug === item.productSlug);
+          // Hidden products and removed sizes are not sent with the order.
+          const product = lineAvailable(products, item);
           if (!product) return null;
+          const variant = lineVariant(product, item.variantId);
+          const unitPrice = variant?.price ?? product.price;
           return (
             <div key={index} className="flex items-center gap-3">
               <img
@@ -43,9 +46,14 @@ export function OrderSummaryPanel({
               />
               <div className="flex-1 text-sm">
                 {product.name[lang]} × {item.qty}
+                {variant && (
+                  <div className="text-[12.5px] text-gold-soft">
+                    {t.variantLabel}: {variant.label[lang]}
+                  </div>
+                )}
               </div>
               <div className="text-sm text-gold">
-                {formatPrice(product.price * item.qty, lang)}
+                {formatPrice(unitPrice * item.qty, lang)}
               </div>
             </div>
           );

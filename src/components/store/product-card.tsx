@@ -20,26 +20,40 @@ export function ProductCard({ product }: { product: Product }) {
   const addItem = useCartStore((state) => state.addItem);
   const showToast = useToastStore((state) => state.showToast);
   const router = useRouter();
+  // One size is picked for you; several need the product page's picker.
+  const onlyVariant =
+    product.variants.length === 1 ? product.variants[0] : undefined;
+  const needsPicker = product.variants.length > 1;
+  const hasRange =
+    needsPicker &&
+    new Set(product.variants.map((v) => v.price)).size > 1;
+  const priceLabel = hasRange
+    ? t.priceFrom.replace("{price}", formatPrice(product.price, lang))
+    : formatPrice(onlyVariant?.price ?? product.price, lang);
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem(product.slug);
-    trackAddToCart(product, 1);
-    showToast(t.added);
-  };
-
-  // Personalised pieces need their note, which only the detail page collects,
-  // so those go there instead of skipping straight to checkout.
-  const handleBuyNow = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (product.customizable) {
+    if (needsPicker) {
       router.push(`/product/${product.slug}`);
       return;
     }
-    addItem(product.slug);
-    trackAddToCart(product, 1);
+    addItem(product.slug, onlyVariant?.id ?? "");
+    trackAddToCart(product, 1, onlyVariant);
+    showToast(t.added);
+  };
+
+  // Personalised pieces need their note and multi-size pieces their size,
+  // which only the detail page collects, so those go there instead.
+  const handleBuyNow = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (product.customizable || needsPicker) {
+      router.push(`/product/${product.slug}`);
+      return;
+    }
+    addItem(product.slug, onlyVariant?.id ?? "");
+    trackAddToCart(product, 1, onlyVariant);
     router.push("/checkout");
   };
 
@@ -70,7 +84,7 @@ export function ProductCard({ product }: { product: Product }) {
           {product.category.name[lang]}
         </div>
         <div className="mt-1 text-[13.5px] font-semibold text-ink">
-          {formatPrice(product.price, lang)}
+          {priceLabel}
         </div>
       </div>
 

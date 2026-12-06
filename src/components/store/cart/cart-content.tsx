@@ -41,7 +41,7 @@ export function CartContent() {
               if (!product) return null;
               return (
                 <CartItemRow
-                  key={`${item.productSlug}-${item.note}-${index}`}
+                  key={`${item.productSlug}-${item.variantId}-${item.note}-${index}`}
                   item={item}
                   index={index}
                   product={product}

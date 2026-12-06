@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import {
   POST_SUMMARY_SELECT,
   CATEGORY_ORDER,
+  PRODUCT_INCLUDE,
   HERO_SLIDE_ORDER,
   toCategoryDto,
   toHeroSlideDto,
@@ -23,7 +24,7 @@ export const getAllProducts = cache(async (): Promise<Product[]> => {
     const rows = await prisma.product.findMany({
       where: { isActive: true },
       orderBy: { createdAt: "asc" },
-      include: { category: true },
+      include: PRODUCT_INCLUDE,
     });
     return rows.map(toProductDto);
   } catch (error) {
@@ -37,7 +38,7 @@ export const getFeaturedProducts = cache(async (): Promise<Product[]> => {
     const rows = await prisma.product.findMany({
       where: { isFeatured: true, isActive: true },
       orderBy: { createdAt: "asc" },
-      include: { category: true },
+      include: PRODUCT_INCLUDE,
     });
     return rows.map(toProductDto);
   } catch (error) {

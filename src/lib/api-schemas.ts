@@ -56,6 +56,14 @@ export type HeroSlideBody = z.infer<typeof heroSlideBodySchema>;
 
 export type CategoryBody = z.infer<typeof categoryBodySchema>;
 
+/** One size/option row from the admin form. `id` is set for existing rows. */
+export const variantBodySchema = z.object({
+  id: z.string().trim().optional(),
+  labelEn: z.string().trim().min(1, "Each size needs an English label.").max(60),
+  labelAr: z.string().trim().max(60).default(""),
+  price: z.number().int().positive("Each size needs a valid price."),
+});
+
 export const productBodySchema = z.object({
   slug: slugField,
   nameEn: z.string().trim().min(1, "English name is required."),
@@ -76,6 +84,16 @@ export const productBodySchema = z.object({
   careAr: z.string().trim().default(""),
   deliveryEn: z.string().trim().default(""),
   deliveryAr: z.string().trim().default(""),
+  /** Empty = the product has one price (`price`). */
+  variants: z
+    .array(variantBodySchema)
+    .max(30, "Up to 30 sizes per product.")
+    .default([])
+    .refine(
+      (vs) =>
+        new Set(vs.map((v) => v.labelEn.toLowerCase())).size === vs.length,
+      { message: "Two sizes have the same English label." },
+    ),
 });
 
 export type ProductBody = z.infer<typeof productBodySchema>;
@@ -122,6 +140,7 @@ export const orderBodySchema = z.object({
     .array(
       z.object({
         productSlug: z.string().min(1),
+        variantId: z.string().trim().default(""),
         qty: z.number().int().min(1).max(50),
         note: z.string().trim().default(""),
       }),

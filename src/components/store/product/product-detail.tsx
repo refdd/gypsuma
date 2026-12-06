@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts } from "@/hooks/use-products";
 import { trackAddToCart } from "@/lib/analytics";
-import { formatPrice, looksLikeHtml } from "@/lib/utils";
+import { cn, formatPrice, looksLikeHtml } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 import { useToastStore } from "@/stores/toast-store";
 import { ProductShare } from "./product-share";
@@ -24,6 +24,8 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
   const showToast = useToastStore((state) => state.showToast);
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
+  const [pickedId, setPickedId] = useState("");
+  const [sizeError, setSizeError] = useState(false);
   const product = products.find((p) => p.slug === productSlug);
 
   // Catalog still loading (or genuinely empty) — render nothing yet.
@@ -45,21 +47,53 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
     product.specs.care[lang],
     product.specs.delivery[lang],
   ];
+  // Frames with sizes: the default "Size" row lists them instead of
+  // telling the buyer to ask.
+  if (isFrame && product.variants.length > 0 && !specValues[1]?.trim()) {
+    specValues[1] = product.variants.map((v) => v.label[lang]).join(" · ");
+  }
   const specRows = specDefaults.map((row, i) => ({
     key: row.key,
     value: specValues[i]?.trim() || row.value,
   }));
 
+  // Sizes: a single size is chosen for the buyer; with several they pick.
+  const variants = product.variants;
+  const variant =
+    variants.length === 1
+      ? variants[0]
+      : variants.find((v) => v.id === pickedId);
+  const needsSize = variants.length > 0 && !variant;
+  const hasRange = new Set(variants.map((v) => v.price)).size > 1;
+  const priceText = variant
+    ? formatPrice(variant.price, lang)
+    : hasRange
+      ? t.priceFrom.replace("{price}", formatPrice(product.price, lang))
+      : formatPrice(variants[0]?.price ?? product.price, lang);
+
+  /** Adds the current selection; false when a size still has to be picked. */
+  const add = () => {
+    if (needsSize) {
+      setSizeError(true);
+      showToast(t.variantPick);
+      return false;
+    }
+    addItem(
+      product.slug,
+      variant?.id ?? "",
+      qty,
+      product.customizable ? note.trim() : "",
+    );
+    trackAddToCart(product, qty, variant);
+    return true;
+  };
+
   const handleAdd = () => {
-    addItem(product.slug, qty, product.customizable ? note.trim() : "");
-    trackAddToCart(product, qty);
-    showToast(t.added);
+    if (add()) showToast(t.added);
   };
 
   const handleBuyNow = () => {
-    addItem(product.slug, qty, product.customizable ? note.trim() : "");
-    trackAddToCart(product, qty);
-    router.push("/checkout");
+    if (add()) router.push("/checkout");
   };
 
   return (
@@ -91,8 +125,11 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
           <h1 className="mt-2.5 text-balance font-display text-[clamp(34px,4.4vw,54px)] font-semibold leading-[1.1]">
             {product.name[lang]}
           </h1>
-          <div className="mt-4.5 text-[26px] font-semibold text-clay">
-            {formatPrice(product.price, lang)}
+          <div
+            aria-live="polite"
+            className="mt-4.5 text-[26px] font-semibold text-clay"
+          >
+            {priceText}
           </div>
           {looksLikeHtml(product.desc[lang]) ? (
             <div
@@ -103,6 +140,63 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
             <p className="mt-4.5 text-pretty leading-[1.8] text-coffee">
               {product.desc[lang]}
             </p>
+          )}
+
+          {variants.length > 0 && (
+            <fieldset className="mt-6">
+              <legend className="mb-2.5 text-[13.5px] font-medium text-coffee">
+                {t.variantLabel}
+                {variant && (
+                  <span className="ms-2 font-normal text-taupe">
+                    · {variant.label[lang]}
+                  </span>
+                )}
+              </legend>
+              <div
+                className={cn(
+                  "flex flex-wrap gap-2.5 rounded-2xl transition-shadow",
+                  sizeError && needsSize && "ring-2 ring-clay ring-offset-4 ring-offset-cream",
+                )}
+              >
+                {variants.map((v) => {
+                  const selected = variant?.id === v.id;
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        setPickedId(v.id);
+                        setSizeError(false);
+                      }}
+                      className={cn(
+                        "flex min-w-[96px] cursor-pointer flex-col items-start rounded-[14px] border px-4 py-2.5 text-start transition-colors",
+                        selected
+                          ? "border-ink bg-ink text-cream"
+                          : "border-border-soft bg-paper text-ink hover:border-ink",
+                      )}
+                    >
+                      <span className="text-[14.5px] font-medium">
+                        {v.label[lang]}
+                      </span>
+                      {hasRange && (
+                        <span
+                          className={cn(
+                            "text-[12.5px]",
+                            selected ? "text-gold-soft" : "text-taupe",
+                          )}
+                        >
+                          {formatPrice(v.price, lang)}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {sizeError && needsSize && (
+                <div className="mt-2 text-[13px] text-rust">{t.variantPick}</div>
+              )}
+            </fieldset>
           )}
 
           {product.customizable && (

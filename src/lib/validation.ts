@@ -69,13 +69,31 @@ export function buildContactSchema(t: Dictionary) {
 
 export type ContactFormValues = z.infer<ReturnType<typeof buildContactSchema>>;
 
-export const productFormSchema = z.object({
+/**
+ * An empty number input arrives as NaN; accept it here and check the price
+ * in superRefine, only for single-price products (with sizes it's unused).
+ */
+const priceField = z.number({ message: "Enter a valid price." }).or(z.nan());
+
+export const productFormSchema = z
+  .object({
   slug: slugFormField,
   nameEn: z.string().trim().min(1, "English name is required."),
   nameAr: z.string().trim().optional(),
-  price: z
-    .number({ message: "Enter a valid price." })
-    .positive("Enter a valid price."),
+  /** Used only when the product has no sizes. */
+  price: priceField.optional(),
+  /** On = the product is sold in several sizes, each with its own price. */
+  hasVariants: z.boolean(),
+  // Rows are checked in superRefine, and only while sizes are on — rows
+  // left behind after switching sizes off must not block saving.
+  variants: z.array(
+    z.object({
+      id: z.string().optional(),
+      labelEn: z.string(),
+      labelAr: z.string().optional(),
+      price: z.number().or(z.nan()),
+    }),
+  ),
   categoryId: z.string().min(1, "Pick a category."),
   descEn: z.string().trim().optional(),
   descAr: z.string().trim().optional(),
@@ -91,7 +109,47 @@ export const productFormSchema = z.object({
   careAr: z.string().trim().optional(),
   deliveryEn: z.string().trim().optional(),
   deliveryAr: z.string().trim().optional(),
-});
+  })
+  .superRefine((v, ctx) => {
+    if (!v.hasVariants) {
+      if (v.price === undefined || !Number.isFinite(v.price) || v.price <= 0) {
+        ctx.addIssue({ code: "custom", path: ["price"], message: "Enter a valid price." });
+      }
+      return;
+    }
+    if (v.variants.length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["variants"],
+        message: "Add at least one size, or turn sizes off.",
+      });
+    }
+    const seen = new Map<string, number>();
+    v.variants.forEach((row, i) => {
+      const key = row.labelEn.trim().toLowerCase();
+      if (!key) {
+        ctx.addIssue({ code: "custom", path: ["variants", i, "labelEn"], message: "Required." });
+      } else if (key.length > 60) {
+        ctx.addIssue({ code: "custom", path: ["variants", i, "labelEn"], message: "Max 60 characters." });
+      }
+      if (!Number.isInteger(row.price) || row.price <= 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["variants", i, "price"],
+          message: "Enter a price (whole pounds).",
+        });
+      }
+      if (!key) return;
+      if (seen.has(key)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["variants", i, "labelEn"],
+          message: "Duplicate size.",
+        });
+      }
+      seen.set(key, i);
+    });
+  });
 
 export type ProductFormValues = z.infer<typeof productFormSchema>;
 

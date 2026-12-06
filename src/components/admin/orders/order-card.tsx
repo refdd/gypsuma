@@ -57,7 +57,11 @@ export function OrderCard({ order }: { order: Order }) {
             {order.items.map((item, i) => (
               <TableRow key={i} sx={{ "&:last-child td": { border: 0 } }}>
                 <TableCell sx={{ px: 0 }}>
-                  {item.name} <span className="text-taupe">× {item.qty}</span>
+                  {item.name}
+                  {item.variant && (
+                    <span className="text-coffee"> · {item.variant}</span>
+                  )}{" "}
+                  <span className="text-taupe">× {item.qty}</span>
                   {item.note && (
                     <span className="text-clay">
                       {" "}

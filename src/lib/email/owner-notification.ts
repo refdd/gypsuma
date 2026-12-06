@@ -39,6 +39,7 @@ export function ownerNotificationHtml(order: Order): string {
       <tr>
         <td style="padding:8px 0;border-bottom:1px solid #E6DFD0;font:14px ${SANS};color:#242E52;">
           ${escapeHtml(item.name)} <span style="color:#8590AA;">× ${item.qty}</span>
+          ${item.variant ? `<br><span style="font-size:12px;color:#4A5578;">Size: ${escapeHtml(item.variant)}</span>` : ""}
           ${item.note ? `<br><span style="font-size:12px;color:#A97F2C;">Name to cast: &ldquo;${escapeHtml(item.note)}&rdquo;</span>` : ""}
         </td>
         <td style="padding:8px 0;border-bottom:1px solid #E6DFD0;font:600 14px ${SANS};color:#242E52;text-align:right;white-space:nowrap;">

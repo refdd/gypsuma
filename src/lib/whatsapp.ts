@@ -29,7 +29,8 @@ export function buildOrderReservedMessage(order: Order): string {
 
   const itemLines = order.items
     .map((item) => {
-      const line = `• ${item.name} × ${item.qty} — ${formatPrice(item.price * item.qty, "ar")}`;
+      const size = item.variant ? ` (المقاس: ${item.variant})` : "";
+      const line = `• ${item.name}${size} × ${item.qty} — ${formatPrice(item.price * item.qty, "ar")}`;
       return item.note ? `${line}\n  _"${item.note}"_` : line;
     })
     .join("\n");

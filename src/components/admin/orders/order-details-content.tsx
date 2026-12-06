@@ -115,6 +115,11 @@ export function OrderDetailsContent({ orderNo }: { orderNo: string }) {
                   <div className="text-[14.5px] font-medium leading-snug">
                     {item.name}
                   </div>
+                  {item.variant && (
+                    <div className="mt-1 inline-block rounded-full bg-sand px-2.5 py-0.5 text-[12.5px] font-medium text-ink">
+                      Size: {item.variant}
+                    </div>
+                  )}
                   <div className="mt-1 text-[13px] text-coffee">
                     {formatPrice(item.price, "en")} × {item.qty}
                   </div>

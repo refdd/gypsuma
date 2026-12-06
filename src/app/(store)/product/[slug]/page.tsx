@@ -8,7 +8,7 @@ import { CATALOG_KEYS, getAllProducts } from "@/lib/catalog-server";
 import { buildProductJsonLd } from "@/lib/schema";
 import { getSettingsSafe } from "@/lib/settings-server";
 import { prisma } from "@/lib/db";
-import { toProductDto } from "@/lib/serializers";
+import { PRODUCT_INCLUDE, toProductDto } from "@/lib/serializers";
 import { SITE_NAME } from "@/lib/seo";
 import { stripHtml } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ export async function generateStaticParams() {
 const getProduct = cache(async (slug: string) => {
   const row = await prisma.product.findUnique({
     where: { slug },
-    include: { category: true },
+    include: PRODUCT_INCLUDE,
   });
   // Inactive products 404 like missing ones.
   return row?.isActive ? toProductDto(row) : null;

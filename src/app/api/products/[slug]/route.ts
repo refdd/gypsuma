@@ -7,8 +7,9 @@ import {
 } from "@/lib/api-helpers";
 import { productBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
+import { splitProductBody, syncVariants } from "@/lib/product-write";
 import { revalidateProductPages } from "@/lib/revalidate";
-import { toProductDto } from "@/lib/serializers";
+import { PRODUCT_INCLUDE, toProductDto } from "@/lib/serializers";
 
 type Context = { params: Promise<{ slug: string }> };
 
@@ -17,7 +18,7 @@ export async function GET(_request: Request, { params }: Context) {
     const { slug } = await params;
     const product = await prisma.product.findUnique({
       where: { slug },
-      include: { category: true },
+      include: PRODUCT_INCLUDE,
     });
     // Inactive products exist only for the admin.
     if (!product || (!product.isActive && !(await getAdminSession()))) {
@@ -43,7 +44,7 @@ export async function PATCH(request: Request, { params }: Context) {
     const product = await prisma.product.update({
       where: { id: existing.id },
       data: { isActive },
-      include: { category: true },
+      include: PRODUCT_INCLUDE,
     });
     revalidateProductPages();
     return NextResponse.json(toProductDto(product));
@@ -54,6 +55,7 @@ export async function PATCH(request: Request, { params }: Context) {
 
 export async function PUT(request: Request, { params }: Context) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const { slug } = await params;
     const existing = await prisma.product.findUnique({ where: { slug } });
     if (!existing) return jsonError("Product not found.", 404);
@@ -74,10 +76,14 @@ export async function PUT(request: Request, { params }: Context) {
       if (clash) return jsonError("This slug is already in use. Pick another one.", 409);
     }
 
-    const product = await prisma.product.update({
-      where: { id: existing.id },
-      data: body,
-      include: { category: true },
+    const { product: data, variants } = splitProductBody(body);
+    const product = await prisma.$transaction(async (tx) => {
+      await tx.product.update({ where: { id: existing.id }, data });
+      await syncVariants(tx, existing.id, variants);
+      return tx.product.findUniqueOrThrow({
+        where: { id: existing.id },
+        include: PRODUCT_INCLUDE,
+      });
     });
     revalidateProductPages();
     return NextResponse.json(toProductDto(product));
@@ -88,6 +94,7 @@ export async function PUT(request: Request, { params }: Context) {
 
 export async function DELETE(_request: Request, { params }: Context) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const { slug } = await params;
     const existing = await prisma.product.findUnique({ where: { slug } });
     if (!existing) return jsonError("Product not found.", 404);

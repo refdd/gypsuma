@@ -6,8 +6,9 @@ import {
 } from "@/lib/api-helpers";
 import { productBodySchema } from "@/lib/api-schemas";
 import { prisma } from "@/lib/db";
+import { splitProductBody, syncVariants } from "@/lib/product-write";
 import { revalidateProductPages } from "@/lib/revalidate";
-import { toProductDto } from "@/lib/serializers";
+import { PRODUCT_INCLUDE, toProductDto } from "@/lib/serializers";
 
 /** Storefront gets active products only; `?scope=admin` (signed in) gets all. */
 export async function GET(request: Request) {
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
     const products = await prisma.product.findMany({
       where: wantsAll ? undefined : { isActive: true },
       orderBy: { createdAt: "asc" },
-      include: { category: true },
+      include: PRODUCT_INCLUDE,
     });
     return NextResponse.json(products.map(toProductDto));
   } catch (error) {
@@ -30,6 +31,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    if (!(await getAdminSession())) return jsonError("Unauthorized.", 401);
     const body = productBodySchema.parse(await request.json());
     const category = await prisma.category.findUnique({
       where: { id: body.categoryId },
@@ -42,9 +44,16 @@ export async function POST(request: Request) {
     });
     if (clash) return jsonError("This slug is already in use. Pick another one.", 409);
 
-    const product = await prisma.product.create({
-      data: { ...body, builtin: false },
-      include: { category: true },
+    const { product: data, variants } = splitProductBody(body);
+    const product = await prisma.$transaction(async (tx) => {
+      const created = await tx.product.create({
+        data: { ...data, builtin: false },
+      });
+      await syncVariants(tx, created.id, variants);
+      return tx.product.findUniqueOrThrow({
+        where: { id: created.id },
+        include: PRODUCT_INCLUDE,
+      });
     });
     revalidateProductPages();
     return NextResponse.json(toProductDto(product), { status: 201 });

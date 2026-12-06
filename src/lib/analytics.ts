@@ -1,4 +1,4 @@
-import type { Order, Product } from "@/lib/types";
+import type { Order, Product, ProductVariant } from "@/lib/types";
 
 /**
  * GA4-style ecommerce events pushed to GTM's `window.dataLayer`. GTM maps them
@@ -13,6 +13,8 @@ export interface EcommerceItem {
   /** Product slug — matches the content ids the ViewContent tag sends. */
   item_id: string;
   item_name: string;
+  /** Size/option label, when the product has sizes. */
+  item_variant?: string;
   price: number;
   quantity: number;
 }
@@ -41,11 +43,16 @@ function pushEcommerce(event: string, ecommerce: Ecommerce) {
   window.dataLayer.push({ event, ecommerce });
 }
 
-function itemFromProduct(product: Product, quantity: number): EcommerceItem {
+function itemFromProduct(
+  product: Product,
+  quantity: number,
+  variant?: ProductVariant,
+): EcommerceItem {
   return {
     item_id: product.slug,
     item_name: product.name.en,
-    price: product.price,
+    ...(variant ? { item_variant: variant.label.en } : {}),
+    price: variant?.price ?? product.price,
     quantity,
   };
 }
@@ -54,8 +61,12 @@ function sumItems(items: EcommerceItem[]): number {
   return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 
-export function trackAddToCart(product: Product, quantity: number) {
-  const items = [itemFromProduct(product, quantity)];
+export function trackAddToCart(
+  product: Product,
+  quantity: number,
+  variant?: ProductVariant,
+) {
+  const items = [itemFromProduct(product, quantity, variant)];
   pushEcommerce("add_to_cart", {
     currency: CURRENCY,
     value: sumItems(items),
@@ -65,10 +76,12 @@ export function trackAddToCart(product: Product, quantity: number) {
 
 /** `value` is the item subtotal after discount, excluding delivery. */
 export function trackBeginCheckout(
-  lines: { product: Product; qty: number }[],
+  lines: { product: Product; qty: number; variant?: ProductVariant }[],
   discount: number,
 ) {
-  const items = lines.map((line) => itemFromProduct(line.product, line.qty));
+  const items = lines.map((line) =>
+    itemFromProduct(line.product, line.qty, line.variant),
+  );
   pushEcommerce("begin_checkout", {
     currency: CURRENCY,
     value: sumItems(items) - discount,
@@ -98,6 +111,7 @@ export function trackPurchase(order: Order) {
   const items: EcommerceItem[] = order.items.map((item) => ({
     item_id: item.productSlug,
     item_name: item.name,
+    ...(item.variant ? { item_variant: item.variant } : {}),
     price: item.price,
     quantity: item.qty,
   }));

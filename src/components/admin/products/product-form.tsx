@@ -14,6 +14,7 @@ import TextField from "@mui/material/TextField";
 import { mutate } from "swr";
 import { CustomTextEditor } from "@/components/admin/custom-text-editor";
 import { ImagePicker } from "@/components/admin/image-picker";
+import { VariantsEditor } from "./variants-editor";
 import { ADMIN_PRODUCTS_KEY, useCategories } from "@/hooks/use-products";
 import { apiSend } from "@/lib/api-client";
 import { SLUG_HINT, slugify } from "@/lib/slug";
@@ -102,6 +103,7 @@ export function ProductForm({ product }: ProductFormProps) {
     control,
     handleSubmit,
     setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
@@ -110,6 +112,15 @@ export function ProductForm({ product }: ProductFormProps) {
       nameEn: product?.name.en ?? "",
       nameAr: product?.name.ar ?? "",
       price: product?.price,
+      hasVariants: (product?.variants.length ?? 0) > 0,
+      variants:
+        product?.variants.map((v) => ({
+          id: v.id,
+          labelEn: v.label.en,
+          // The DTO falls back to English; only show a real Arabic label.
+          labelAr: v.label.ar !== v.label.en ? v.label.ar : "",
+          price: v.price,
+        })) ?? [],
       categoryId: product?.categoryId ?? "names",
       descEn: product?.desc.en ?? "",
       descAr: product?.desc.ar ?? "",
@@ -134,6 +145,7 @@ export function ProductForm({ product }: ProductFormProps) {
   const nameEn = useWatch({ control, name: "nameEn" });
   const slugValue = useWatch({ control, name: "slug" });
   const categoryIdValue = useWatch({ control, name: "categoryId" });
+  const hasVariants = useWatch({ control, name: "hasVariants" });
   const isFrame =
     categories.find((c) => c.id === categoryIdValue)?.line === "frames";
   const specRows = SPEC_ROWS.map((row) =>
@@ -145,11 +157,23 @@ export function ProductForm({ product }: ProductFormProps) {
   }, [nameEn, slugTouched, setValue]);
 
   const onSubmit = async (values: ProductFormValues) => {
+    const variants = values.hasVariants
+      ? values.variants.map((v) => ({
+          ...(v.id ? { id: v.id } : {}),
+          labelEn: v.labelEn,
+          labelAr: v.labelAr ?? "",
+          price: v.price,
+        }))
+      : [];
     const body = {
       slug: values.slug,
       nameEn: values.nameEn,
       nameAr: values.nameAr ?? "",
-      price: values.price,
+      // With sizes the server stores the cheapest as the "from" price.
+      price: variants.length
+        ? Math.min(...variants.map((v) => v.price))
+        : values.price,
+      variants,
       categoryId: values.categoryId,
       descEn: values.descEn ?? "",
       descAr: values.descAr ?? "",
@@ -234,11 +258,16 @@ export function ProductForm({ product }: ProductFormProps) {
             />
           </div>
           <TextField
-            label="Price (EGP) *"
-            placeholder="950"
+            label={hasVariants ? "Price (EGP)" : "Price (EGP) *"}
+            placeholder={hasVariants ? "Set per size below" : "950"}
+            disabled={hasVariants}
             slotProps={{ htmlInput: { inputMode: "numeric" } }}
-            error={Boolean(errors.price)}
-            helperText={errors.price?.message}
+            error={!hasVariants && Boolean(errors.price)}
+            helperText={
+              hasVariants
+                ? "Each size has its own price — see Sizes & prices."
+                : errors.price?.message
+            }
             {...register("price", { valueAsNumber: true })}
           />
           <Controller
@@ -343,6 +372,55 @@ export function ProductForm({ product }: ProductFormProps) {
                 />
               )}
             />
+          </div>
+
+          <div className="rounded-[16px] border border-line bg-cream/60 p-4 sm:col-span-2 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="font-display text-lg font-semibold">
+                  Sizes &amp; prices
+                </div>
+                <div className="mt-0.5 max-w-[520px] text-[12.5px] leading-[1.6] text-taupe">
+                  {isFrame
+                    ? "Sell this frame in several sizes, each with its own price. Leave off for a single size."
+                    : "Sell this piece in several sizes or options, each with its own price. Leave off for a single price."}
+                </div>
+              </div>
+              <Controller
+                name="hasVariants"
+                control={control}
+                render={({ field }) => (
+                  <FormControlLabel
+                    control={
+                      <Switch
+                        checked={field.value}
+                        onChange={(e) => {
+                          field.onChange(e.target.checked);
+                          // Start with one empty row the first time it's on.
+                          if (e.target.checked && getValues("variants").length === 0) {
+                            setValue("variants", [
+                              { labelEn: "", labelAr: "", price: Number.NaN },
+                            ]);
+                          }
+                        }}
+                        color="secondary"
+                      />
+                    }
+                    label={field.value ? "Has sizes" : "Single price"}
+                  />
+                )}
+              />
+            </div>
+            {hasVariants && (
+              <div className="mt-4">
+                <VariantsEditor
+                  control={control}
+                  register={register}
+                  errors={errors}
+                  isFrame={isFrame}
+                />
+              </div>
+            )}
           </div>
 
           <div className="sm:col-span-2">

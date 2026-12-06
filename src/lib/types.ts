@@ -76,6 +76,13 @@ export interface ProductSpecs {
   delivery: Localized;
 }
 
+/** A size/option of a product with its own price. */
+export interface ProductVariant {
+  id: string;
+  label: Localized;
+  price: number;
+}
+
 export interface Product {
   /** Unique, URL-safe identifier — used in every route and lookup instead of the DB id. */
   slug: string;
@@ -85,7 +92,10 @@ export interface Product {
   gallery: string[];
   categoryId: string;
   category: { id: string; name: Localized; line: ProductLine };
+  /** Single price, or the cheapest variant's price when there are variants. */
   price: number;
+  /** Sizes/options in display order; empty = one price for the product. */
+  variants: ProductVariant[];
   /** Buyer can enter a name to cast on the piece. */
   customizable: boolean;
   /** Highlighted in the homepage "Most loved pieces" section. */
@@ -119,6 +129,8 @@ export type PostSummary = Omit<Post, "paras">;
 
 export interface CartItem {
   productSlug: string;
+  /** Chosen size/option; "" for products without variants. */
+  variantId: string;
   qty: number;
   /** Personalization note (name to cast). */
   note: string;
@@ -135,6 +147,9 @@ export interface OrderItem {
   /** Current catalog photo; empty if the product was deleted since. */
   productImg: string;
   name: string;
+  variantId: string;
+  /** Size/option label at order time; "" when the product had none. */
+  variant: string;
   qty: number;
   price: number;
   note: string;
