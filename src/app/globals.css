@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Gypsuma palette — midnight blue (#242E52), warm gold (#D5AD58),
+     ivory (#FAF7F0). Token names are kept from the previous terracotta
+     scheme so every component inherits the rebrand without edits:
+     `ink`/`coffee`/`mocha` are the blue text ramp, `clay`/`rust` are the
+     gold accent ramp, `cream`/`sand`/`linen` are the ivory ramp. */
+
+  /* Ivory — backgrounds */
+  --color-cream: #faf7f0;
+  --color-cream-soft: #f5f0e5;
+  --color-cream-deep: #efe8d9;
+  --color-paper: #fffdf9;
+  --color-sand: #f2ebdc;
+  --color-linen: #f0e9db;
+
+  /* Midnight blue — logo, text, surfaces */
+  --color-ink: #242e52;
+  --color-ink-soft: #37416a;
+  --color-ink-mute: #2c3760;
+  --color-coffee: #4a5578;
+  --color-mocha: #5b6688;
+  --color-taupe: #8590aa;
+  --color-stone: #99a2b8;
+
+  /* Warm gold — accents, dots, prices */
+  --color-clay: #d5ad58;
+  --color-clay-deep: #bd9440;
+  --color-clay-soft: #e5c98e;
+  --color-rust: #a97f2c;
+  --color-khaki: #c9b485;
+  --color-gold: #d5ad58;
+  --color-gold-soft: #e0cfa8;
+
+  /* Hairlines & field borders */
+  --color-line: #e6dfd0;
+  --color-line-soft: #ddd4c2;
+  --color-line-warm: #d4cab5;
+  --color-border-soft: #d2c8b4;
+  --color-border-field: #ddd4c2;
+
+  --color-admin-bg: #f2eee4;
+
+  --font-sans: var(--font-jost), var(--font-tajawal), sans-serif;
+  --font-display: var(--font-cormorant), var(--font-amiri), serif;
+
+  --animate-marquee: kd-marquee 26s linear infinite;
+  --animate-float: kd-float 3.2s ease-in-out infinite;
+
+  @keyframes kd-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes kd-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+html {
+  /* A stray wide element must never make the whole page scroll sideways;
+     sections that scroll horizontally (product sliders) opt in themselves. */
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* RTL marquee should still scroll the duplicated strip */
+[dir="rtl"] .kd-marquee {
+  direction: ltr;
+}
+
+/* Rendered rich-text (TinyMCE HTML) from products/posts. Restores the
+   spacing and list styling that Tailwind's preflight resets. */
+.rich-content :where(p) {
+  margin-bottom: 1.1em;
+}
+.rich-content :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 1.4em 0 0.5em;
+}
+.rich-content :where(h1) {
+  font-size: 1.9em;
+}
+.rich-content :where(h2) {
+  font-size: 1.55em;
+}
+.rich-content :where(h3) {
+  font-size: 1.3em;
+}
+.rich-content :where(ul, ol) {
+  margin: 0 0 1.1em;
+  padding-inline-start: 1.5em;
+}
+.rich-content :where(ul) {
+  list-style: disc;
+}
+.rich-content :where(ol) {
+  list-style: decimal;
+}
+.rich-content :where(li) {
+  margin-bottom: 0.4em;
+}
+.rich-content :where(a) {
+  color: var(--color-rust);
+  text-decoration: underline;
+}
+.rich-content :where(strong, b) {
+  font-weight: 600;
+}
+.rich-content :where(em, i) {
+  font-style: italic;
+}
+.rich-content :where(u) {
+  text-decoration: underline;
+}
+.rich-content :where(blockquote) {
+  margin: 0 0 1.1em;
+  padding-inline-start: 1em;
+  border-inline-start: 3px solid var(--color-line-warm);
+  color: var(--color-mocha);
+  font-style: italic;
+}
+.rich-content :where(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 0.6em 0;
+}
+.rich-content :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.1em;
+}
+.rich-content :where(th, td) {
+  border: 1px solid var(--color-line);
+  padding: 0.5em 0.7em;
+  text-align: start;
+}
+.rich-content > :last-child,
+.rich-content > :last-child :where(p, ul, ol):last-child {
+  margin-bottom: 0;
+}

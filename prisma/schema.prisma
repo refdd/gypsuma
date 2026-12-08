@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// The two crafts the studio sells. Every category belongs to one line.
+enum ProductLine {
+  /// Hand-cast gypsum: name trays, vases, sets, candle holders…
+  cast
+  /// Framed and canvas wall art.
+  frames
+}
+
+model Category {
+  id         String      @id @default(cuid())
+  nameEn     String
+  nameAr     String
+  line       ProductLine @default(cast)
+  /// Short line under the name on the home category cards.
+  descEn     String      @default("")
+  descAr     String      @default("")
+  /// Card photo. Only categories with a photo appear on the homepage.
+  img        String      @default("")
+  /// Lower numbers come first in shop pills and home cards.
+  sortOrder  Int         @default(0)
+  builtin    Boolean     @default(false)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  products   Product[]
+  heroSlides HeroSlide[]
+
+  @@map("categories")
+}
+
+/// A slide in the homepage hero slider, managed in the admin panel.
+model HeroSlide {
+  id         String    @id @default(cuid())
+  titleEn    String
+  titleAr    String    @default("")
+  descEn     String    @default("")
+  descAr     String    @default("")
+  /// Button label; empty falls back to "Shop now".
+  ctaEn      String    @default("")
+  ctaAr      String    @default("")
+  img        String
+  /// Button target: a category (opens the shop filtered to it)…
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  /// …or a custom link ("/about", "https://…"), used when no category is set.
+  href       String    @default("")
+  sortOrder  Int       @default(0)
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([categoryId])
+  @@map("hero_slides")
+}
+
+enum PaymentMethod {
+  cod
+  card
+}
+
+enum OrderStatus {
+  new
+  casting
+  shipped
+  delivered
+}
+
+enum UserRole {
+  admin
+  staff
+}
+
+model Product {
+  id           String      @id @default(cuid())
+  /// URL-safe identifier used everywhere on the site instead of the id.
+  slug         String      @unique
+  nameEn       String
+  nameAr       String
+  descEn       String      @default("")
+  descAr       String      @default("")
+  badgeEn      String?
+  badgeAr      String?
+  /// Main catalog photo — product alone on a pure-white background.
+  img          String
+  /// Extra photos shown in the product gallery, in display order.
+  gallery      String[]
+  categoryId   String
+  category     Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  price        Int
+  customizable Boolean     @default(false)
+  /// Shown in the "Most loved pieces" section on the homepage.
+  isFeatured   Boolean     @default(false)
+  /// Per-product spec rows shown on the detail page (empty = use site default).
+  materialEn   String      @default("")
+  materialAr   String      @default("")
+  finishEn     String      @default("")
+  finishAr     String      @default("")
+  careEn       String      @default("")
+  careAr       String      @default("")
+  deliveryEn   String      @default("")
+  deliveryAr   String      @default("")
+  /// Inactive products are hidden from the storefront and cannot be ordered.
+  isActive     Boolean     @default(true)
+  builtin      Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  orderItems   OrderItem[]
+  /// Optional sizes/options, each with its own price. When present,
+  /// `price` mirrors the cheapest one (the "from" price on cards).
+  variants     ProductVariant[]
+
+  @@map("products")
+}
+
+/// One purchasable option of a product (e.g. a frame size), with its own price.
+model ProductVariant {
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  labelEn    String
+  labelAr    String      @default("")
+  price      Int
+  sortOrder  Int         @default(0)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  orderItems OrderItem[]
+
+  @@index([productId])
+  @@map("product_variants")
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  /// URL-safe identifier used everywhere on the site instead of the id.
+  slug      String   @unique
+  titleEn   String
+  titleAr   String
+  tagEn     String   @default("News")
+  tagAr     String   @default("أخبار")
+  /// Display label, e.g. "May 28, 2026" / "٢٨ مايو ٢٠٢٦".
+  dateEn    String
+  dateAr    String
+  excerptEn String   @default("")
+  excerptAr String   @default("")
+  parasEn   String[]
+  parasAr   String[]
+  img       String
+  builtin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("posts")
+}
+
+model Order {
+  id        String        @id @default(cuid())
+  no        String        @unique
+  status    OrderStatus   @default(new)
+  payment   PaymentMethod @default(cod)
+  subtotal  Int
+  discount  Int           @default(0)
+  delivery  Int           @default(0)
+  total     Int
+  name      String
+  phone     String
+  email     String        @default("")
+  city      String
+  address   String
+  notes     String        @default("")
+  /// Optional pinned delivery location from the checkout map.
+  locationLat   Float?
+  locationLng   Float?
+  locationLabel String  @default("")
+  /// The shopper who placed it. The contact fields above stay as a snapshot
+  /// of what was entered for this order.
+  customerId String?
+  customer   Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  items     OrderItem[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([customerId])
+  @@map("orders")
+}
+
+/// A shopper, identified by their normalized Egyptian mobile number. Created on
+/// their first order and refreshed with the details of each later one. Separate
+/// from `User`, which holds admin logins.
+model Customer {
+  id            String   @id @default(cuid())
+  phone         String   @unique
+  name          String
+  email         String   @default("")
+  city          String   @default("")
+  address       String   @default("")
+  locationLat   Float?
+  locationLng   Float?
+  locationLabel String   @default("")
+  orders        Order[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("customers")
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  /// The size/option bought, if the product has variants.
+  variantId String?
+  variant   ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  /// Snapshot of the product name/price at order time.
+  name      String
+  /// Snapshot of the variant label at order time ("" = no variant).
+  variantLabel String @default("")
+  price     Int
+  qty       Int
+  note      String   @default("")
+
+  @@map("order_items")
+}
+
+enum Lang {
+  en
+  ar
+}
+
+/// Store-wide settings edited in the admin panel. Single row, id "default".
+model StoreSettings {
+  id                    String   @id @default("default")
+  /// When off, checkout is paused and the API refuses new orders.
+  deliveryEnabled       Boolean  @default(true)
+  /// Flat delivery fee in EGP.
+  deliveryFee           Int      @default(60)
+  /// Free delivery above a threshold can be switched off independently.
+  freeDeliveryEnabled   Boolean  @default(true)
+  /// Orders at or above this amount (after discount) ship free.
+  freeDeliveryThreshold Int      @default(1500)
+  /// Public phone number, as displayed (e.g. +20 10 12088779).
+  phone                 String   @default("")
+  /// WhatsApp number that receives customer chats and order follow-ups.
+  whatsapp              String   @default("")
+  email                 String   @default("")
+  instagram             String   @default("")
+  facebook              String   @default("")
+  tiktok                String   @default("")
+  /// Language a first-time visitor sees.
+  defaultLang           Lang     @default(ar)
+  enabledEn             Boolean  @default(true)
+  enabledAr             Boolean  @default(true)
+  updatedAt             DateTime @updatedAt
+
+  @@map("store_settings")
+}
+
+/// Admin users — table only for now; login comes later.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         UserRole @default(admin)
+  createdAt    DateTime @default(now())
+
+  @@map("users")
+}
