@@ -1,11 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { Toast } from "@/components/store/toast";
 import { cn } from "@/lib/utils";
 import { Sidebar } from "./sidebar";
+
+// Desktop rail collapsed state, persisted in localStorage. Read through
+// useSyncExternalStore so the server render (expanded) hydrates cleanly.
+const COLLAPSE_KEY = "admin-sidebar-collapsed";
+const collapseListeners = new Set<() => void>();
+
+function subscribeCollapse(listener: () => void) {
+  collapseListeners.add(listener);
+  return () => {
+    collapseListeners.delete(listener);
+  };
+}
+
+function getCollapsed() {
+  try {
+    return localStorage.getItem(COLLAPSE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setCollapsed(value: boolean) {
+  try {
+    localStorage.setItem(COLLAPSE_KEY, value ? "1" : "0");
+  } catch {
+    // Storage unavailable (private mode etc.) — state just won't persist.
+  }
+  collapseListeners.forEach((l) => l());
+}
 
 /**
  * Admin dashboard shell. The sidebar is a fixed rail from `lg` up; below that
@@ -15,6 +43,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const [lastPath, setLastPath] = useState(pathname);
+  const collapsed = useSyncExternalStore(
+    subscribeCollapse,
+    getCollapsed,
+    () => false,
+  );
 
   // Close the drawer whenever the route changes (React's "adjust state during
   // render" pattern, not an effect).
@@ -28,8 +61,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     if (!menuOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
@@ -37,10 +75,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-admin-bg font-sans text-ink">
       {/* Desktop rail */}
       <div className="hidden lg:block">
-        <Sidebar />
+        <Sidebar
+          collapsed={collapsed}
+          onToggleCollapse={() => setCollapsed(!collapsed)}
+        />
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile/tablet: always-visible icon rail; its toggle opens the full
+          panel as an overlay drawer. */}
+      <div className="sticky top-0 z-50 h-screen shrink-0 lg:hidden">
+        <Sidebar collapsed onToggleCollapse={() => setMenuOpen(true)} />
+      </div>
+
+      {/* Mobile drawer (full panel) */}
       <div
         className={cn(
           "fixed inset-0 z-70 lg:hidden",
@@ -66,48 +113,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               : "-translate-x-full rtl:translate-x-full",
           )}
         >
-          <Sidebar onNavigate={() => setMenuOpen(false)} />
+          <Sidebar
+            onNavigate={() => setMenuOpen(false)}
+            onClose={() => setMenuOpen(false)}
+          />
         </div>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Mobile top bar */}
-        <header className="sticky top-0 z-50 flex items-center gap-3 border-b border-line bg-admin-bg/95 px-4 py-3 backdrop-blur-md lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-paper text-ink"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              className="h-[22px] w-[22px]"
-              aria-hidden="true"
-            >
-              <line x1="3.5" y1="7" x2="20.5" y2="7" />
-              <line x1="3.5" y1="12" x2="20.5" y2="12" />
-              <line x1="3.5" y1="17" x2="20.5" y2="17" />
-            </svg>
-          </button>
-          <Image
-            src="/images/logo-without-background.png"
-            alt="Gypsuma"
-            width={866}
-            height={288}
-            loading="eager"
-            className="h-7 w-auto"
-          />
-          <span className="text-[10.5px] uppercase tracking-[0.22em] text-stone">
-            Admin
-          </span>
-        </header>
-
-        <div className="min-w-0 flex-1 px-4 pb-12 pt-5 sm:px-6 lg:px-9.5 lg:pb-15 lg:pt-8.5">
+        <div className="min-w-0 flex-1 px-3.5 pb-12 pt-5 sm:px-6 lg:px-9.5 lg:pb-15 lg:pt-8.5">
           {children}
         </div>
       </div>
