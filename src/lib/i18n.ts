@@ -80,6 +80,14 @@ export interface Dictionary {
   shopTitle: string;
   shopSub: string;
   productBack: string;
+  /** Product photo gallery and its full-screen viewer. `{n}` = photo number. */
+  galleryOpen: string;
+  galleryClose: string;
+  galleryPrev: string;
+  galleryNext: string;
+  galleryZoomIn: string;
+  galleryZoomOut: string;
+  galleryThumb: string;
   /** Product sizes/options. `{price}` = formatted price. */
   variantLabel: string;
   variantPick: string;
@@ -303,6 +311,13 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     shopSub:
       "Hand-cast gypsum décor and framed wall art, delivered across Egypt in 3–7 days.",
     productBack: "← Back to shop",
+    galleryOpen: "View photo full screen",
+    galleryClose: "Close",
+    galleryPrev: "Previous photo",
+    galleryNext: "Next photo",
+    galleryZoomIn: "Zoom in",
+    galleryZoomOut: "Zoom out",
+    galleryThumb: "Show photo {n}",
     variantLabel: "Size",
     variantPick: "Please choose a size first.",
     priceFrom: "From {price}",
@@ -636,6 +651,13 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     shopSub:
       "ديكور جبس مصبوب يدويًا وبراويز ولوحات حائط، توصل لكل مصر خلال ٣–٧ أيام.",
     productBack: "→ الرجوع للمتجر",
+    galleryOpen: "عرض الصورة بملء الشاشة",
+    galleryClose: "إغلاق",
+    galleryPrev: "الصورة السابقة",
+    galleryNext: "الصورة التالية",
+    galleryZoomIn: "تكبير",
+    galleryZoomOut: "تصغير",
+    galleryThumb: "عرض الصورة {n}",
     variantLabel: "المقاس",
     variantPick: "من فضلك اختر المقاس أولًا.",
     priceFrom: "يبدأ من {price}",

@@ -1,136 +1,159 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface ProductZoomImageProps {
   src: string;
   alt: string;
-  /** Rendered over the image (the product badge). */
+  /** Width / height of the stage, so every photo of the product shares it. */
+  aspect: number;
+  /** Opens the full-screen viewer. */
+  onOpen: () => void;
+  /** Swipe on touch: -1 = previous photo, 1 = next. Omit for a single photo. */
+  onSwipe?: (step: -1 | 1) => void;
+  rtl: boolean;
+  openLabel: string;
+  /** Rendered over the stage, outside the zoomed layer (badge, arrows). */
   children?: React.ReactNode;
-  /** How much the panel magnifies the photo. */
-  zoom?: number;
 }
 
-/** Cursor position over the image, as a 0–1 fraction of its box. */
+/** Cursor position over the photo, as a 0–1 fraction of its own box. */
 interface Spot {
   x: number;
   y: number;
 }
 
-const LENS_FRACTION = 0.42;
+const SWIPE_MIN = 40;
 
 /**
- * Amazon-style hover zoom. On a fine pointer (mouse/trackpad), hovering shows
- * a lens over the photo and a magnified panel beside it. Touch and
- * coarse-pointer devices get the plain image, since the panel has nowhere to
- * go and pinch-to-zoom already works there.
+ * The product photo, always shown whole on a linen mat — never cropped.
+ * A mouse hover magnifies it in place, centred on the cursor and capped at
+ * the file's real resolution so the zoom stays sharp. Click (or tap, or
+ * Enter) opens the full-screen viewer; on touch, a sideways swipe changes
+ * the photo.
  */
 export function ProductZoomImage({
   src,
   alt,
+  aspect,
+  onOpen,
+  onSwipe,
+  rtl,
+  openLabel,
   children,
-  zoom = 2.6,
 }: ProductZoomImageProps) {
-  const frameRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [spot, setSpot] = useState<Spot | null>(null);
+  const [zoom, setZoom] = useState(2.2);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
 
-  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Only a real pointer gets the zoom; a finger would sit under the lens.
+  const handleMove = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
-    const frame = frameRef.current;
-    if (!frame) return;
-    const rect = frame.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    if (x < 0 || x > 1 || y < 0 || y > 1) {
-      setSpot(null);
-      return;
-    }
-    setSpot({ x, y });
+    const img = imgRef.current;
+    if (!img || !img.offsetWidth) return;
+    // offsetLeft/Top are layout positions inside the button, unaffected by
+    // the zoom transform, so the origin never drifts while magnified.
+    const box = e.currentTarget.getBoundingClientRect();
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    setSpot({
+      x: clamp((e.clientX - box.left - img.offsetLeft) / img.offsetWidth),
+      y: clamp((e.clientY - box.top - img.offsetTop) / img.offsetHeight),
+    });
   };
 
-  // Keep the lens fully inside the photo, and point the panel at its centre.
-  const half = LENS_FRACTION / 2;
-  const clamp = (v: number) => Math.min(1 - half, Math.max(half, v));
-  const lensX = spot ? clamp(spot.x) : 0.5;
-  const lensY = spot ? clamp(spot.y) : 0.5;
+  const handleLoad = () => {
+    const img = imgRef.current;
+    if (!img || !img.offsetWidth) return;
+    // Magnify up to the photo's real pixels, but always enough to be useful.
+    const native = img.naturalWidth / img.offsetWidth;
+    setZoom(Math.min(3, Math.max(1.8, native)));
+  };
+
+  const handleDown = (e: React.PointerEvent) => {
+    swiped.current = false;
+    if (e.pointerType === "mouse" || !onSwipe) return;
+    swipe.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleUp = (e: React.PointerEvent) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start || !onSwipe) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    swiped.current = true;
+    // Swiping toward the reading direction's start brings the next photo.
+    const forward = rtl ? dx > 0 : dx < 0;
+    onSwipe(forward ? 1 : -1);
+  };
 
   return (
-    // `isolate` + the clip below keep the zoom panel from ever widening the
-    // page: it is drawn inside this column's own stacking context.
-    <div className="relative isolate">
-      <div
-        ref={frameRef}
+    <div
+      className="relative isolate overflow-hidden rounded-[28px] bg-linen"
+      style={{ aspectRatio: aspect }}
+    >
+      <button
+        type="button"
+        aria-label={`${openLabel}: ${alt}`}
+        onClick={() => {
+          if (swiped.current) return;
+          onOpen();
+        }}
+        onPointerDown={handleDown}
+        onPointerUp={handleUp}
+        onPointerCancel={() => (swipe.current = null)}
         onPointerMove={handleMove}
         onPointerLeave={() => setSpot(null)}
-        className="relative overflow-hidden rounded-[28px] bg-linen"
+        className="absolute inset-0 flex cursor-zoom-in touch-pan-y items-center justify-center p-[5.5%] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
       >
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
-          className="block aspect-square w-full object-cover"
+          draggable={false}
+          onLoad={handleLoad}
+          className={cn(
+            "block max-h-full max-w-full select-none rounded-[3px] object-contain",
+            "shadow-[0_1px_2px_rgba(36,46,82,0.12),0_18px_40px_-18px_rgba(36,46,82,0.45)]",
+            "transition-transform duration-300 ease-out motion-reduce:transition-none",
+          )}
+          style={{
+            transform: spot ? `scale(${zoom})` : undefined,
+            transformOrigin: spot
+              ? `${spot.x * 100}% ${spot.y * 100}%`
+              : "50% 50%",
+          }}
         />
+      </button>
 
-        {/* Lens: shows which part of the photo the panel is magnifying. */}
-        {spot && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute rounded-2xl border border-paper/70 bg-paper/20 shadow-[0_0_0_9999px_rgba(36,46,82,0.18)] backdrop-blur-[1px]"
-            style={{
-              width: `${LENS_FRACTION * 100}%`,
-              height: `${LENS_FRACTION * 100}%`,
-              left: `${(lensX - half) * 100}%`,
-              top: `${(lensY - half) * 100}%`,
-            }}
-          />
+      {children}
+
+      {/* Real button to the full-screen viewer; fades while magnifying. */}
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={openLabel}
+        className={cn(
+          "absolute bottom-4 end-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-paper/90 text-ink shadow-[0_6px_18px_-8px_rgba(36,46,82,0.5)] backdrop-blur-sm transition-opacity duration-200 hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+          spot && "opacity-0",
         )}
-
-        {children}
-
-        {/* Hint, hidden once the pointer is over the image. */}
-        <div
-          className={`pointer-events-none absolute bottom-4 end-4 hidden items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-[11.5px] text-cream transition-opacity duration-200 min-[860px]:flex ${
-            spot ? "opacity-0" : "opacity-100"
-          }`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-[18px] w-[18px]"
+          aria-hidden="true"
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            className="h-3.5 w-3.5"
-            aria-hidden="true"
-          >
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <line x1="15.5" y1="15.5" x2="20.5" y2="20.5" />
-            <line x1="10.5" y1="7.8" x2="10.5" y2="13.2" />
-            <line x1="7.8" y1="10.5" x2="13.2" y2="10.5" />
-          </svg>
-        </div>
-      </div>
-
-      {/* Magnified panel — overlays the column next to the photo. Its width is
-          capped to the space actually left beside the image, so it can never
-          reach past the viewport and widen the page. */}
-      {spot && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 start-[calc(100%+27px)] z-30 hidden w-[min(560px,46vw)] max-w-[calc(100vw-100%-54px)] overflow-hidden rounded-[28px] border border-line bg-paper shadow-[0_28px_70px_-30px_rgba(36,46,82,0.45)] min-[860px]:block"
-        >
-          {/* Opaque layer under the zoom so page text can't show through. */}
-          <div className="absolute inset-0 bg-linen" />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url(${src})`,
-              backgroundRepeat: "no-repeat",
-              backgroundSize: `${zoom * 100}% ${zoom * 100}%`,
-              backgroundPosition: `${lensX * 100}% ${lensY * 100}%`,
-            }}
-          />
-        </div>
-      )}
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+        </svg>
+      </button>
     </div>
   );
 }
