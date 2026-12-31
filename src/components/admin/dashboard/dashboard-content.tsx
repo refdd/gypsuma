@@ -3,7 +3,12 @@
 import Link from "next/link";
 import Button from "@mui/material/Button";
 import { useMounted } from "@/hooks/use-mounted";
-import { useAdminProducts, useAllPosts, useOrders } from "@/hooks/use-products";
+import {
+  useAdminProducts,
+  useAllPosts,
+  useOrders,
+  useWhatsappClickStats,
+} from "@/hooks/use-products";
 import { formatPrice, todayLabel } from "@/lib/utils";
 import { CatalogBreakdown } from "./catalog-breakdown";
 import { RecentOrdersTable } from "./recent-orders-table";
@@ -13,6 +18,7 @@ export function DashboardContent() {
   const { orders } = useOrders();
   const products = useAdminProducts();
   const posts = useAllPosts();
+  const whatsapp = useWhatsappClickStats();
   const customProducts = products.filter((p) => !p.builtin);
   const customPosts = posts.filter((p) => !p.builtin);
 
@@ -62,12 +68,21 @@ export function DashboardContent() {
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
         <StatCard
           label="Orders"
           value={String(orders.length)}
           sub={`${newOrdersCount} awaiting action`}
           highlight={newOrdersCount > 0}
+        />
+        <StatCard
+          label="WhatsApp potential orders"
+          value={whatsapp ? String(whatsapp.total) : "—"}
+          sub={
+            whatsapp
+              ? `Clicks from ${whatsapp.shoppers} shopper${whatsapp.shoppers === 1 ? "" : "s"} · ${whatsapp.bySource.product} product, ${whatsapp.bySource.cart} cart`
+              : "Clicks on Order on WhatsApp"
+          }
         />
         <StatCard
           label="Revenue"

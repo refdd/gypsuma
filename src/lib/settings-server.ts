@@ -19,6 +19,7 @@ export function toSettingsDto(row: DbStoreSettings): StoreSettings {
       whatsapp: row.whatsapp,
       email: row.email,
     },
+    ordering: { whatsapp: row.whatsappOrderEnabled },
     social: {
       instagram: row.instagram,
       facebook: row.facebook,

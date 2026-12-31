@@ -251,6 +251,8 @@ model StoreSettings {
   phone                 String   @default("")
   /// WhatsApp number that receives customer chats and order follow-ups.
   whatsapp              String   @default("")
+  /// Shows "Order on WhatsApp" on product pages and in the cart.
+  whatsappOrderEnabled  Boolean  @default(false)
   email                 String   @default("")
   instagram             String   @default("")
   facebook              String   @default("")
@@ -262,6 +264,24 @@ model StoreSettings {
   updatedAt             DateTime @updatedAt
 
   @@map("store_settings")
+}
+
+enum WhatsappClickSource {
+  product
+  cart
+}
+
+/// One click on "Order on WhatsApp" — a potential order, counted in the admin.
+model WhatsappOrderClick {
+  id        String              @id @default(cuid())
+  source    WhatsappClickSource
+  /// Random id kept in the shopper's browser, to count people as well as
+  /// clicks. Not linked to any customer details.
+  visitorId String
+  createdAt DateTime            @default(now())
+
+  @@index([visitorId])
+  @@map("whatsapp_order_clicks")
 }
 
 /// Admin users — table only for now; login comes later.

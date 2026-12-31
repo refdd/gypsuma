@@ -118,6 +118,12 @@ export interface Dictionary {
   /** Success page: chat with the store about the order. `{no}` = order number. */
   whatsappOrderBtn: string;
   whatsappOrderMsg: string;
+  /** "Order on WhatsApp" button and the message it writes. */
+  waOrderBtn: string;
+  waOrderIntro: string;
+  waOrderNote: string;
+  waOrderQty: string;
+  waOrderDiscount: string;
   discount: string;
   total: string;
   promoPh: string;
@@ -355,6 +361,11 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     whatsappOrderBtn: "Confirm on WhatsApp",
     whatsappOrderMsg:
       "Hello Gypsuma! I just placed order {no} on your website and would like to confirm it.",
+    waOrderBtn: "Order on WhatsApp",
+    waOrderIntro: "Hello Gypsuma! I would like to order:",
+    waOrderNote: "Note",
+    waOrderQty: "Quantity",
+    waOrderDiscount: "Discount",
     discount: "Discount (GYPSUMA10)",
     total: "Total",
     promoPh: "Promo code",
@@ -695,6 +706,11 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
     whatsappOrderBtn: "تأكيد الطلب عبر واتساب",
     whatsappOrderMsg:
       "مرحبًا جيبسوما! أتممت الطلب رقم {no} عبر موقعكم وأرغب في تأكيده.",
+    waOrderBtn: "اطلب عبر واتساب",
+    waOrderIntro: "مرحبًا جيبسوما! أرغب في طلب:",
+    waOrderNote: "ملاحظة",
+    waOrderQty: "الكمية",
+    waOrderDiscount: "الخصم",
     discount: "الخصم (GYPSUMA10)",
     total: "الإجمالي",
     promoPh: "كود الخصم",

@@ -9,6 +9,7 @@ import type {
   Post,
   PostSummary,
   Product,
+  WhatsappClickStats,
 } from "@/lib/types";
 
 const EMPTY_PRODUCTS: Product[] = [];
@@ -68,6 +69,12 @@ export function useCategories(): Category[] {
 export function useOrders(): { orders: Order[]; isLoading: boolean } {
   const { data, isLoading } = useSWR<Order[]>("/api/orders", fetcher);
   return { orders: data ?? EMPTY_ORDERS, isLoading };
+}
+
+/** "Order on WhatsApp" clicks — admin screens only. */
+export function useWhatsappClickStats(): WhatsappClickStats | undefined {
+  const { data } = useSWR<WhatsappClickStats>("/api/whatsapp-clicks", fetcher);
+  return data;
 }
 
 const EMPTY_SLIDES: HeroSlide[] = [];

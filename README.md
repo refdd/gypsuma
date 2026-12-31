@@ -42,6 +42,7 @@ npm run dev             # http://localhost:3000
 | GET / DELETE         | `/api/posts/[slug]`    | built-in posts are read-only           |
 | GET / POST           | `/api/orders`        | totals & promo computed server-side    |
 | GET / PATCH          | `/api/orders/[no]`   | PATCH `{ status }` for the workflow    |
+| GET / POST           | `/api/whatsapp-clicks` | count (admin) / record "Order on WhatsApp" clicks |
 
 A `users` table exists (seeded with `admin@gypsuma.com`, bcrypt-hashed
 password `gypsuma-admin`) for admin login at `/admin/login`.

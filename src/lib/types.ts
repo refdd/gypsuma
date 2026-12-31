@@ -21,6 +21,10 @@ export interface StoreSettings {
     whatsapp: string;
     email: string;
   };
+  ordering: {
+    /** Shows "Order on WhatsApp" on product pages and in the cart. */
+    whatsapp: boolean;
+  };
   social: {
     instagram: string;
     facebook: string;
@@ -31,6 +35,17 @@ export interface StoreSettings {
     /** Which storefront languages visitors can use. At least one is true. */
     enabled: Record<Lang, boolean>;
   };
+}
+
+/** Where "Order on WhatsApp" was clicked. */
+export type WhatsappClickSource = "product" | "cart";
+
+/** Clicks on "Order on WhatsApp" — potential orders. */
+export interface WhatsappClickStats {
+  total: number;
+  /** Distinct browsers that clicked. */
+  shoppers: number;
+  bySource: Record<WhatsappClickSource, number>;
 }
 
 /** The studio's two crafts — hand-cast gypsum and framed wall art. */

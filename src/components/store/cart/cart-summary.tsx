@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { WhatsappOrderButton } from "@/components/store/whatsapp-order-button";
 import { buttonVariants } from "@/components/ui/button";
 import { useDictionary } from "@/hooks/use-dictionary";
 import { useAllProducts } from "@/hooks/use-products";
@@ -97,6 +98,12 @@ export function CartSummary() {
       >
         {t.checkoutBtn}
       </Link>
+      <WhatsappOrderButton
+        items={items}
+        source="cart"
+        promoApplied={promoApplied}
+        className="mt-2.5 w-full"
+      />
       <Link
         href="/shop"
         className="mt-2.5 block w-full p-2 text-center text-sm font-medium text-stone transition-colors hover:text-ink"

@@ -31,7 +31,7 @@ export function Footer() {
 
   return (
     <footer className="bg-ink text-gold-soft">
-      <div className="mx-auto max-w-[1240px] px-6 pb-7.5 pt-[70px]">
+      <div className="mx-auto max-w-[1240px] px-6 pb-24 pt-[70px]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-10">
           <div>
             <Image

@@ -188,6 +188,31 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
       </Section>
 
       <Section
+        title="WhatsApp ordering"
+        hint="Adds an “Order on WhatsApp” button to product pages and the cart. It opens a chat with your WhatsApp number and the full order written out. Clicks are counted on the dashboard as potential orders."
+      >
+        <Controller
+          control={control}
+          name="ordering.whatsapp"
+          render={({ field }) => (
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={field.value}
+                  onChange={(e) => field.onChange(e.target.checked)}
+                />
+              }
+              label={
+                field.value
+                  ? "Order on WhatsApp — on"
+                  : "Order on WhatsApp — off"
+              }
+            />
+          )}
+        />
+      </Section>
+
+      <Section
         title="Social links"
         hint="Leave a field empty to hide that network from the site."
       >

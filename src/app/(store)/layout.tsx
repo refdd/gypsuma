@@ -1,6 +1,7 @@
 import { Footer } from "@/components/store/footer";
 import { Header } from "@/components/store/header";
 import { Toast } from "@/components/store/toast";
+import { WhatsappButton } from "@/components/store/whatsapp-button";
 
 export default function StoreLayout({
   children,
@@ -12,6 +13,7 @@ export default function StoreLayout({
       <Header />
       <div className="flex-1">{children}</div>
       <Footer />
+      <WhatsappButton />
       <Toast />
     </div>
   );

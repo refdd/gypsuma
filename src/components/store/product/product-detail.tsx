@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ProductGrid } from "@/components/store/product-grid";
+import { WhatsappOrderButton } from "@/components/store/whatsapp-order-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -71,13 +72,17 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
       ? t.priceFrom.replace("{price}", formatPrice(product.price, lang))
       : formatPrice(variants[0]?.price ?? product.price, lang);
 
+  /** False, with a prompt to the buyer, while a size still has to be picked. */
+  const checkSize = () => {
+    if (!needsSize) return true;
+    setSizeError(true);
+    showToast(t.variantPick);
+    return false;
+  };
+
   /** Adds the current selection; false when a size still has to be picked. */
   const add = () => {
-    if (needsSize) {
-      setSizeError(true);
-      showToast(t.variantPick);
-      return false;
-    }
+    if (!checkSize()) return false;
     addItem(
       product.slug,
       variant?.id ?? "",
@@ -244,6 +249,19 @@ export function ProductDetail({ productSlug }: { productSlug: string }) {
             >
               {t.buyNowBtn}
             </Button>
+            <WhatsappOrderButton
+              items={[
+                {
+                  productSlug: product.slug,
+                  variantId: variant?.id ?? "",
+                  qty,
+                  note: product.customizable ? note.trim() : "",
+                },
+              ]}
+              source="product"
+              onBeforeOrder={checkSize}
+              className="basis-full"
+            />
           </div>
 
           <ProductShare slug={product.slug} name={product.name[lang]} />

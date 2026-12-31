@@ -13,6 +13,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     whatsapp: "+20 10 12088779",
     email: "hello@gypsuma.com",
   },
+  ordering: { whatsapp: false },
   social: {
     instagram: "https://instagram.com/gypsuma",
     facebook: "https://facebook.com/gypsuma",
@@ -93,6 +94,7 @@ export function toSettingsRow(settings: StoreSettings) {
     freeDeliveryThreshold: settings.delivery.freeThreshold,
     phone: settings.contact.phone,
     whatsapp: settings.contact.whatsapp,
+    whatsappOrderEnabled: settings.ordering.whatsapp,
     email: settings.contact.email,
     instagram: settings.social.instagram,
     facebook: settings.social.facebook,

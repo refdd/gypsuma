@@ -154,6 +154,11 @@ export const orderStatusBodySchema = z.object({
   status: z.enum(["new", "casting", "shipped", "delivered"]),
 });
 
+export const whatsappClickBodySchema = z.object({
+  source: z.enum(["product", "cart"]),
+  visitorId: z.uuid(),
+});
+
 const urlOrEmpty = z
   .string()
   .trim()
@@ -184,6 +189,7 @@ export const settingsBodySchema = z
           message: "Enter a valid email address.",
         }),
     }),
+    ordering: z.object({ whatsapp: z.boolean() }),
     social: z.object({
       instagram: urlOrEmpty,
       facebook: urlOrEmpty,
